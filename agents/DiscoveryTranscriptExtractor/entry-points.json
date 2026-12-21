@@ -1,0 +1,204 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "/content/agent.json",
+      "uniqueId": "45f38325-430e-4e9f-b3de-4127c789e689",
+      "type": "agent",
+      "input": {
+        "type": "object",
+        "properties": {
+          "emailSubject": {
+            "type": "string",
+            "description": "Subject of the email that carried the transcript"
+          },
+          "emailFrom": {
+            "type": "string",
+            "description": "Sender of the email"
+          },
+          "emailBody": {
+            "type": "string",
+            "description": "Plain-text email body; may hold the pasted transcript, notes, or nothing useful"
+          },
+          "attachments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/job-attachment"
+            },
+            "description": "Transcript files attached to the email (.vtt, .txt, .docx, .pdf); may be empty"
+          }
+        },
+        "required": [
+          "emailSubject",
+          "emailBody"
+        ],
+        "definitions": {
+          "job-attachment": {
+            "type": "object",
+            "properties": {
+              "ID": {
+                "type": "string",
+                "description": "Orchestrator attachment key"
+              },
+              "FullName": {
+                "type": "string",
+                "description": "File name"
+              },
+              "MimeType": {
+                "type": "string",
+                "description": "MIME type, e.g. \"application/pdf\", \"image/png\""
+              },
+              "Metadata": {
+                "type": "object",
+                "description": "Dictionary<string, string> of metadata",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "ID"
+            ],
+            "x-uipath-resource-kind": "JobAttachment"
+          }
+        }
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "kyc": {
+            "type": "object",
+            "description": "Customer details from the call; empty strings when not stated",
+            "properties": {
+              "organisation": {
+                "type": "string",
+                "description": "Customer organisation"
+              },
+              "businessUnit": {
+                "type": "string",
+                "description": "Business unit or team"
+              },
+              "contactName": {
+                "type": "string",
+                "description": "Main customer contact"
+              },
+              "contactEmail": {
+                "type": "string",
+                "description": "Contact email if stated, never guessed"
+              },
+              "industry": {
+                "type": "string",
+                "description": "Industry"
+              },
+              "region": {
+                "type": "string",
+                "description": "Region or country"
+              },
+              "uipathFootprint": {
+                "type": "string",
+                "description": "Current UiPath products, robots or licences in use"
+              },
+              "dealStage": {
+                "type": "string",
+                "description": "Deal stage"
+              }
+            },
+            "required": [
+              "organisation",
+              "businessUnit",
+              "contactName",
+              "contactEmail",
+              "industry",
+              "region",
+              "uipathFootprint",
+              "dealStage"
+            ]
+          },
+          "meetingSummary": {
+            "type": "string",
+            "description": "3-5 sentences: attendees, goals, ideas discussed"
+          },
+          "ideas": {
+            "type": "array",
+            "description": "One entry per distinct automation idea discussed",
+            "items": {
+              "type": "object",
+              "properties": {
+                "track": {
+                  "type": "string",
+                  "enum": [
+                    "agentic",
+                    "rpa",
+                    "testing"
+                  ],
+                  "description": "agentic = judgement over unstructured content; rpa = rule-based repetitive work; testing = test automation of an application"
+                },
+                "ideaName": {
+                  "type": "string",
+                  "description": "Name of the process, use case or test suite"
+                },
+                "businessFunction": {
+                  "type": "string",
+                  "description": "Business function (from the list) or application area"
+                },
+                "description": {
+                  "type": "string",
+                  "description": "2-4 sentences: trigger, key steps, outcome, pain points"
+                },
+                "ftes": {
+                  "type": "string",
+                  "description": "FTEs on this work as a number, or empty"
+                },
+                "answers": {
+                  "type": "array",
+                  "description": "One entry per question key of the chosen track",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "type": "string",
+                        "description": "Question key from the questionnaire"
+                      },
+                      "answer": {
+                        "type": "string",
+                        "description": "Exact option text, a plain number, or empty when not discussed"
+                      },
+                      "justification": {
+                        "type": "string",
+                        "description": "Starts with 'Stated:', 'Inferred:' or 'Assumed:', then why; or exactly 'Not discussed' when there is no basis"
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "answer",
+                      "justification"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "track",
+                "ideaName",
+                "businessFunction",
+                "description",
+                "ftes",
+                "answers"
+              ]
+            }
+          },
+          "discoveryReport": {
+            "type": "string",
+            "description": "Markdown discovery report: customer context, current state, proposed approach, stated vs assumed, gaps, next steps"
+          }
+        },
+        "required": [
+          "kyc",
+          "meetingSummary",
+          "discoveryReport",
+          "ideas"
+        ]
+      }
+    }
+  ]
+}

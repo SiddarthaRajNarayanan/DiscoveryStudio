@@ -1,0 +1,138 @@
+{
+  "version": "2.0",
+  "resources": [
+    {
+      "resource": "asset",
+      "key": "DiscoveryIntakeNotifyTo",
+      "id": "assetDiscoveryIntakeNotifyTo",
+      "value": {
+        "name": {
+          "defaultValue": "DiscoveryIntakeNotifyTo",
+          "isExpression": false,
+          "displayName": "Orchestrator asset"
+        },
+        "folderPath": {
+          "defaultValue": "",
+          "isExpression": false,
+          "displayName": "Folder path"
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true",
+        "subType": "stringAsset"
+      }
+    },
+    {
+      "resource": "connection",
+      "key": "4222a81a-9ab5-45cc-8061-d45f76340300",
+      "id": "connection4222a81a-9ab5-45cc-8061-d45f76340300",
+      "value": {
+        "ConnectionId": {
+          "defaultValue": "4222a81a-9ab5-45cc-8061-d45f76340300",
+          "isExpression": false,
+          "displayName": "uipath-microsoft-outlook365 connection"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Email Received",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "uipath-microsoft-outlook365 connection",
+        "UseConnectionService": "true",
+        "Connector": "uipath-microsoft-outlook365"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "cecff2aa-9cfe-49ff-b9da-c96625b0a29b",
+      "id": "processcecff2aa-9cfe-49ff-b9da-c96625b0a29b",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "DiscoveryTranscriptExtractor",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "extract",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true",
+        "subType": "Agent"
+      }
+    },
+    {
+      "resource": "process",
+      "key": "4d26c5f3-1647-4c66-aca9-78ae88a9c651",
+      "id": "process4d26c5f3-1647-4c66-aca9-78ae88a9c651",
+      "value": {
+        "folderPath": {
+          "isExpression": false,
+          "displayName": "Folder path"
+        },
+        "name": {
+          "defaultValue": "DiscoveryIdeaAssessor",
+          "isExpression": false,
+          "displayName": "Process name"
+        }
+      },
+      "metadata": {
+        "ActivityName": "assess",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "name",
+        "SolutionsSupport": "true",
+        "subType": "Agent"
+      }
+    },
+    {
+      "resource": "EventTrigger",
+      "key": "4222a81a-9ab5-45cc-8061-d45f76340300_75869734-0102-4007-8000-7484d9130102",
+      "id": "EventTrigger4222a81a-9ab5-45cc-8061-d45f76340300_75869734-0102-4007-8000-7484d9130102",
+      "value": {
+        "ConnectionId": {
+          "defaultValue": "4222a81a-9ab5-45cc-8061-d45f76340300",
+          "isExpression": false
+        },
+        "EntryPointUniqueId": {
+          "defaultValue": "75869734-0102-4007-8000-7484d9130102",
+          "isExpression": false
+        }
+      },
+      "metadata": {
+        "UseConnectionService": "true",
+        "Connector": "uipath-microsoft-outlook365",
+        "ActivityName": "Email Received",
+        "BindingsVersion": "2.2",
+        "ObjectName": "Message",
+        "Operation": "EMAIL_RECEIVED",
+        "FilterExpression": "parentFolderId == 'AAMkADYxZmY0Y2Y0LWEwODAtNGQxNC1iMjAyLTQ1ODcwMDhkNzBjNAAuAAAAAAC7YNB8edl4T5wClbXzWKKNAQB5LJrSBS1nTKspqQjZNFCVAAPHIqIbAAA='"
+      }
+    },
+    {
+      "resource": "Property",
+      "key": "EMAIL_RECEIVED_75869734-0102-4007-8000-7484d9130102",
+      "value": {
+        "parentFolderId": {
+          "defaultValue": "AAMkADYxZmY0Y2Y0LWEwODAtNGQxNC1iMjAyLTQ1ODcwMDhkNzBjNAAuAAAAAAC7YNB8edl4T5wClbXzWKKNAQB5LJrSBS1nTKspqQjZNFCVAAPHIqIbAAA=",
+          "isExpression": false
+        }
+      },
+      "activityDisplayName": "connector-activity",
+      "metadata": {
+        "ActivityName": "Email Received",
+        "BindingsVersion": "2.2",
+        "ObjectName": "Message",
+        "Operation": "EMAIL_RECEIVED",
+        "ParentResourceKey": "EventTrigger.4222a81a-9ab5-45cc-8061-d45f76340300_75869734-0102-4007-8000-7484d9130102",
+        "TriggerCreateParameters": "parentFolderId",
+        "DebugQueryParameters": "parentFolderId"
+      },
+      "id": "Property_75869734-0102-4007-8000-7484d9130102"
+    }
+  ]
+}

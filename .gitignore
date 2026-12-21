@@ -10,3 +10,7 @@ agents/dist/
 dist-staging/
 agents/userProfile/
 agents/**/.uipath/
+agents/**/.flow-sdk/connectors-local/
+agents/**/.flow-sdk/*.pipeline.mjs
+agents/resources/solution_folder/connection/
+agents/resources/solution_folder/process/flow/DiscoveryEmailIntakeFlow.json

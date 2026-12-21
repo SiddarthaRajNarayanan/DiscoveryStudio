@@ -1,0 +1,23 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "DiscoveryEmailIntakeFlow",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "bd68ac7d-3674-479e-8d53-7387a1b044fe",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "DiscoveryEmailIntakeFlow"
+    },
+    "locks": [],
+    "key": "b35ba4c1-ed94-4c6e-9109-538fad4bf789",
+    "files": []
+  }
+}

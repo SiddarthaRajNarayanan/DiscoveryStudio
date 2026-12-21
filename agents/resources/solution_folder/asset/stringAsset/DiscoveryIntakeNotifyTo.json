@@ -1,0 +1,26 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "DiscoveryIntakeNotifyTo",
+    "kind": "asset",
+    "type": "stringAsset",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "DiscoveryIntakeNotifyTo",
+      "type": "Text",
+      "scope": "Global",
+      "value": ""
+    },
+    "locks": [],
+    "key": "9248f806-393e-460e-9ea7-853569266716",
+    "files": []
+  }
+}

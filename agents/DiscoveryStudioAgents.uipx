@@ -12,6 +12,16 @@
       "Type": "Flow",
       "ProjectRelativePath": "DiscoveryIdeaAssessmentFlow/project.uiproj",
       "Id": "1604bf68-361d-47fd-899b-76d49956839e"
+    },
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "DiscoveryTranscriptExtractor/project.uiproj",
+      "Id": "698e4ea6-41ba-4109-991d-3976ba2e5d53"
+    },
+    {
+      "Type": "Flow",
+      "ProjectRelativePath": "DiscoveryEmailIntakeFlow/project.uiproj",
+      "Id": "bd68ac7d-3674-479e-8d53-7387a1b044fe"
     }
   ]
 }

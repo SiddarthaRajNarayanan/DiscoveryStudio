@@ -31,6 +31,17 @@ uip codedapp deploy --name discovery-studio --display-name "UiPath Discovery Stu
 - Caution: `publish` writes `.uipath/app.config.json` even with `--uipath-dir`, and `deploy` reads it. Ship one environment at a time: publish then deploy, and after a staging deploy move `.uipath/app.config.json` into `.uipath-staging/`.
 - Agents solution: `uip solution publish agents/dist/<zip> --wait --profile staging`, then `uip solution deploy run ... --parent-folder-key d7f56794-62c1-4613-bcf5-0fe24ecb7f47 --profile staging` (first install) or upgrade the existing deployment.
 
+## Email intake (since 1.3.0, solution 1.2.1)
+Drop an email into the Outlook folder **Inbox/Discovery** of the connected mailbox: a Zoom/Teams transcript (pasted or attached as .vtt, .txt, .docx, .pdf, .md) or just a written summary of the opportunity.
+- `DiscoveryEmailIntakeFlow` (Maestro Flow, Outlook 365 "email received" trigger, runs as robot account `discovery-robot`): reads the email, downloads transcript attachments, moves the email to **Inbox/Discovery/Archive**, then runs `DiscoveryTranscriptExtractor`.
+- `DiscoveryTranscriptExtractor` (low-code agent, Analyze Files tool) returns customer details (KYC), every idea with an answer to every questionnaire question labelled Stated / Inferred / Assumed with a justification, a meeting summary and a Markdown discovery report. When only FTEs are known it derives volume and handling time from them, labelled as assumptions.
+- Each idea is scored with the web app's own code (`public/scoring.js`, embedded in the flow by `agents/build-intake.mjs`), saved to DiscoveryIdea (`Source` = Email), assessed by `DiscoveryIdeaAssessor`, and a summary email (table plus discovery report) is sent to the address in the Orchestrator asset `DiscoveryIntakeNotifyTo`.
+- After changing the questionnaire or scoring in `public/scoring.js`, or `agents/intake/prepare.js`, run `node agents/build-intake.mjs`, recompile the flow (Node 22: `uip maestro flow compile .flow-sdk/DiscoveryEmailIntakeFlow.flow.ts -o DiscoveryEmailIntakeFlow.flow`), then pack, publish and upgrade the solution.
+- Setup per tenant: an Outlook 365 connection in the solution folder (made by the mailbox owner), the robot account in the folder with Automation User plus the tenant role Allow to be Automation User, and Data Fabric access (Read, Create, Update on DiscoveryIdea) granted in Data Fabric. Folder roles alone do not grant access to a tenant-level entity.
+- Deploy with `uip solution deploy config get` → `config link` the existing Outlook connection (otherwise a new unauthenticated copy is created) → set `DiscoveryIntakeNotifyTo` and enable the trigger → `deploy upgrade --config-file`. Upgrades keep the trigger's robot target.
+- Pinning the trigger to a robot: Orchestrator's `ApiTriggers(<id>)/UiPath.Server.Configuration.OData.UpdateEventTrigger` action. Always send `eventParams` (connection, operation, object, filter, parentFolderId parameter) together with `jobParams`, because sending `jobParams` alone clears the trigger's mailbox filter.
+- Moving an email back into Discovery does not retrigger it (the trigger looks at the received time): forward it to yourself instead.
+
 ## Repo layout
 - `index.html`, `src/cloud.ts`: the coded app (Vite). `npm install && npm run build`.
 - `agents/`: UiPath solution DiscoveryStudioAgents (agent + flow). Ship with `uip solution pack/publish/deploy` from that folder.
@@ -47,7 +58,7 @@ uip codedapp deploy --name discovery-studio --display-name "UiPath Discovery Stu
 
 Both environments run the same version (1.2.0) with their own Data Fabric table, agent + flow and OAuth client.
 
-Package name `discovery-studio`, display name "UiPath Discovery Studio", current version 1.2.2 (deployed 2026-12-21 to ILTTrainings and to staging).
+Package name `discovery-studio`, display name "UiPath Discovery Studio", current version 1.3.0 (deployed 2026-12-21 to ILTTrainings and to staging).
 
 ## Access (ILTTrainings)
 Custom folder role **App Viewer** (key e5fc89d1-1a56-461c-ad4b-64ab10095385, only `Apps.View`), granted on Shared to:

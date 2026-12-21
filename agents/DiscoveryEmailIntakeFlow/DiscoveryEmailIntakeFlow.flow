@@ -1,0 +1,4680 @@
+{
+  "id": "469f3b03-815e-4d7f-9faa-f09d25e2390e",
+  "version": "1.9",
+  "name": "DiscoveryEmailIntakeFlow",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "uipath.connector.trigger.uipath-microsoft-outlook365.email-received",
+      "typeVersion": "1.0.0",
+      "ui": {
+        "position": {
+          "x": 256,
+          "y": 144
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false,
+        "placeholder": {
+          "x": 256,
+          "y": 144
+        }
+      },
+      "display": {
+        "label": "Email Received",
+        "icon": "https://cloud.uipath.com/bdb730cc-64a3-4cd0-863e-610c55bdd91b/studio_/typecache/icons/160499b52f7cea190b530fe6f40da7ee03455a8d3fb72dd7f4f68d61e7865a3a.svg"
+      },
+      "model": {
+        "type": "bpmn:StartEvent",
+        "entryPointId": true,
+        "serviceType": "Intsvc.EventTrigger",
+        "eventDefinition": "bpmn:MessageEventDefinition",
+        "bindings": {
+          "resource": "connection",
+          "resourceKey": "",
+          "values": [
+            {
+              "name": "uipath-microsoft-outlook365 connection",
+              "propertyAttribute": "ConnectionId"
+            },
+            {
+              "name": "FolderKey",
+              "propertyAttribute": "FolderKey"
+            }
+          ]
+        },
+        "context": [
+          {
+            "name": "connectorKey",
+            "type": "string",
+            "value": "uipath-microsoft-outlook365"
+          },
+          {
+            "name": "operation",
+            "value": "EMAIL_RECEIVED",
+            "type": "string"
+          },
+          {
+            "name": "objectName",
+            "value": "Message",
+            "type": "string"
+          },
+          {
+            "name": "method",
+            "type": "string"
+          },
+          {
+            "name": "connection",
+            "type": "string",
+            "value": "<bindings.uipath-microsoft-outlook365 connection>"
+          },
+          {
+            "name": "folderKey",
+            "type": "string",
+            "value": "<bindings.FolderKey>"
+          },
+          {
+            "name": "activityConfigurationVersion",
+            "type": "string",
+            "value": "v1"
+          },
+          {
+            "name": "metadata",
+            "body": {
+              "telemetryData": {
+                "connectorKey": "uipath-microsoft-outlook365",
+                "connectorName": "Email Received"
+              },
+              "inputMetadata": {},
+              "errorState": {
+                "hasError": true
+              }
+            },
+            "type": "json"
+          }
+        ]
+      },
+      "outputs": {
+        "output": {
+          "type": "object",
+          "description": "The return value of the connector trigger.",
+          "source": "=result.response",
+          "var": "output"
+        }
+      },
+      "inputs": {
+        "entryPointId": "75869734-0102-4007-8000-7484d9130102",
+        "isDefaultEntryPoint": true,
+        "detail": {
+          "connector": "uipath-microsoft-outlook365",
+          "connectionId": "4222a81a-9ab5-45cc-8061-d45f76340300",
+          "connectionResourceId": "4222a81a-9ab5-45cc-8061-d45f76340300",
+          "connectionFolderKey": "12cde8d0-11dd-44e4-b2b7-7b7e6fb6b04d",
+          "eventParameters": {
+            "parentFolderId": "AAMkADYxZmY0Y2Y0LWEwODAtNGQxNC1iMjAyLTQ1ODcwMDhkNzBjNAAuAAAAAAC7YNB8edl4T5wClbXzWKKNAQB5LJrSBS1nTKspqQjZNFCVAAPHIqIbAAA="
+          },
+          "objectName": "Message",
+          "eventType": "EMAIL_RECEIVED",
+          "eventMode": "polling",
+          "filterExpression": "parentFolderId == 'AAMkADYxZmY0Y2Y0LWEwODAtNGQxNC1iMjAyLTQ1ODcwMDhkNzBjNAAuAAAAAAC7YNB8edl4T5wClbXzWKKNAQB5LJrSBS1nTKspqQjZNFCVAAPHIqIbAAA='",
+          "configuration": "=jsonString:{\"essentialConfiguration\":{\"instanceParameters\":{\"connectorKey\":\"uipath-microsoft-outlook365\",\"objectName\":\"Message\",\"activityType\":\"CuratedTrigger\",\"version\":\"1.0.0\",\"eventOperation\":\"EMAIL_RECEIVED\",\"eventMode\":\"polling\",\"supportsStreaming\":false},\"objectName\":\"Message\",\"packageVersion\":\"1.0.0\",\"connectorVersion\":null,\"executionType\":null,\"httpMethod\":null,\"path\":null,\"filter\":null}}",
+          "uiPathActivityTypeId": "d76ca053-6e7e-3472-b98c-3094b802d83c",
+          "bindings": [
+            {
+              "resource": "Property",
+              "key": "EMAIL_RECEIVED",
+              "value": {
+                "parentFolderId": {
+                  "defaultValue": "AAMkADYxZmY0Y2Y0LWEwODAtNGQxNC1iMjAyLTQ1ODcwMDhkNzBjNAAuAAAAAAC7YNB8edl4T5wClbXzWKKNAQB5LJrSBS1nTKspqQjZNFCVAAPHIqIbAAA=",
+                  "isExpression": false
+                }
+              },
+              "activityDisplayName": "connector-activity",
+              "metadata": {
+                "ActivityName": "connector-activity",
+                "BindingsVersion": "2.2",
+                "ObjectName": "Message",
+                "Operation": "EMAIL_RECEIVED",
+                "ParentResourceKey": "EventTrigger.4222a81a-9ab5-45cc-8061-d45f76340300",
+                "TriggerCreateParameters": "parentFolderId",
+                "DebugQueryParameters": "parentFolderId"
+              }
+            }
+          ],
+          "errorState": {
+            "issues": []
+          }
+        }
+      }
+    },
+    {
+      "id": "readEmail",
+      "type": "core.action.script",
+      "typeVersion": "1.0.0",
+      "ui": {
+        "position": {
+          "x": 448,
+          "y": 144
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false,
+        "placeholder": {
+          "x": 448,
+          "y": 144
+        }
+      },
+      "display": {
+        "label": "readEmail",
+        "icon": "code"
+      },
+      "model": {
+        "type": "bpmn:ScriptTask"
+      },
+      "outputs": {
+        "output": {
+          "type": "object",
+          "description": "The return value of the script",
+          "source": "=result.response",
+          "var": "output",
+          "properties": {
+            "subject": {
+              "type": "string"
+            },
+            "from": {
+              "type": "string"
+            },
+            "bodyText": {
+              "type": "string"
+            }
+          }
+        },
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "detail",
+              "category",
+              "status"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Error code as a string"
+              },
+              "message": {
+                "type": "string",
+                "description": "High-level error message"
+              },
+              "detail": {
+                "type": "string",
+                "description": "Detailed error description"
+              },
+              "category": {
+                "type": "string",
+                "description": "Error category"
+              },
+              "status": {
+                "type": "integer",
+                "description": "HTTP status code"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "inputs": {
+        "script": "\n  const raw = String($vars.start.output.body?.content || $vars.start.output.bodyPreview || \"\");\n  const text = raw\n    .replace(/<style[\\s\\S]*?<\\/style>/gi, \" \")\n    .replace(/<br\\s*\\/?>|<\\/p>|<\\/div>|<\\/li>|<\\/tr>/gi, \"\\n\")\n    .replace(/<[^>]+>/g, \" \")\n    .replace(/&nbsp;/g, \" \").replace(/&amp;/g, \"&\").replace(/&lt;/g, \"<\").replace(/&gt;/g, \">\").replace(/&quot;/g, '\"').replace(/&#39;/g, \"'\")\n    .replace(/[ \\t]+/g, \" \")\n    .replace(/\\n\\s*\\n\\s*\\n+/g, \"\\n\\n\")\n    .trim();\n  return {\n    subject: String($vars.start.output.subject || \"\"),\n    from: String($vars.start.output.from?.emailAddress?.address || \"\"),\n    bodyText: text.slice(0, 200000),\n  };\n"
+      }
+    },
+    {
+      "id": "download",
+      "type": "uipath.connector.uipath-microsoft-outlook365.download-email-attachment",
+      "typeVersion": "1.0.0",
+      "ui": {
+        "position": {
+          "x": 640,
+          "y": 144
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false,
+        "placeholder": {
+          "x": 640,
+          "y": 144
+        }
+      },
+      "display": {
+        "label": "download",
+        "icon": "https://cloud.uipath.com/bdb730cc-64a3-4cd0-863e-610c55bdd91b/studio_/typecache/icons/160499b52f7cea190b530fe6f40da7ee03455a8d3fb72dd7f4f68d61e7865a3a.svg"
+      },
+      "model": {
+        "type": "bpmn:SendTask",
+        "serviceType": "Intsvc.ActivityExecution",
+        "bindings": {
+          "resource": "connection",
+          "resourceKey": "",
+          "values": [
+            {
+              "name": "uipath-microsoft-outlook365 connection",
+              "propertyAttribute": "ConnectionId"
+            },
+            {
+              "name": "FolderKey",
+              "propertyAttribute": "FolderKey"
+            }
+          ]
+        },
+        "context": [
+          {
+            "name": "connectorKey",
+            "type": "string",
+            "value": "uipath-microsoft-outlook365"
+          },
+          {
+            "name": "operation",
+            "type": "string"
+          },
+          {
+            "name": "objectName",
+            "value": "DownloadAttachment",
+            "type": "string"
+          },
+          {
+            "name": "method",
+            "type": "string",
+            "value": "GETBYID"
+          },
+          {
+            "name": "connection",
+            "type": "string",
+            "value": "<bindings.uipath-microsoft-outlook365 connection>"
+          },
+          {
+            "name": "folderKey",
+            "type": "string",
+            "value": "<bindings.FolderKey>"
+          },
+          {
+            "name": "activityConfigurationVersion",
+            "type": "string",
+            "value": "v1"
+          },
+          {
+            "name": "metadata",
+            "body": {
+              "telemetryData": {
+                "connectorKey": "uipath-microsoft-outlook365",
+                "connectorName": "Download Email Attachment"
+              },
+              "inputMetadata": {},
+              "errorState": {
+                "hasError": true
+              }
+            },
+            "type": "json"
+          }
+        ]
+      },
+      "outputs": {
+        "output": {
+          "type": "file",
+          "description": "The return value of the connector.",
+          "source": "=result.response",
+          "var": "output"
+        },
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "detail",
+              "category",
+              "status"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Error code as a string"
+              },
+              "message": {
+                "type": "string",
+                "description": "High-level error message"
+              },
+              "detail": {
+                "type": "string",
+                "description": "Detailed error description"
+              },
+              "category": {
+                "type": "string",
+                "description": "Error category"
+              },
+              "status": {
+                "type": "integer",
+                "description": "HTTP status code"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "inputs": {
+        "detail": {
+          "connector": "uipath-microsoft-outlook365",
+          "method": "GET",
+          "endpoint": "/DownloadAttachment",
+          "objectName": "DownloadAttachment",
+          "inputMetadata": {},
+          "errorState": {
+            "hasError": false
+          },
+          "telemetryData": {
+            "connectorKey": "uipath-microsoft-outlook365",
+            "connectorName": "Microsoft Outlook 365"
+          },
+          "configuration": "=jsonString:{\"essentialConfiguration\":{\"customFieldsRequestDetails\":null,\"executionType\":null,\"operation\":\"retrieve\",\"packageVersion\":\"1.0.0\",\"connectorVersion\":null,\"unifiedTypesCompatible\":true,\"savedFilterTrees\":null,\"objectName\":\"DownloadAttachment\",\"httpMethod\":\"GET\",\"instanceParameters\":{\"connectorKey\":\"uipath-microsoft-outlook365\",\"objectName\":\"DownloadAttachment\",\"httpMethod\":\"GETBYID\",\"activityType\":\"Curated\",\"version\":\"1.0.0\",\"supportsStreaming\":false,\"subType\":\"standard\"},\"path\":\"/DownloadAttachment\",\"responseAsFile\":true}}",
+          "uiPathActivityTypeId": "6c474b91-affe-3869-9a49-f55e464b6b77",
+          "connectionId": "4222a81a-9ab5-45cc-8061-d45f76340300",
+          "connectionResourceId": "4222a81a-9ab5-45cc-8061-d45f76340300",
+          "connectionFolderKey": "12cde8d0-11dd-44e4-b2b7-7b7e6fb6b04d",
+          "bodyParameters": {},
+          "queryParameters": {
+            "fileName": "*.vtt|*.txt|*.docx|*.pdf|*.md",
+            "id": "=js:$vars.start.output.id",
+            "excludeInlineAttachments": true
+          }
+        },
+        "errorHandlingEnabled": true
+      }
+    },
+    {
+      "id": "archive",
+      "type": "uipath.connector.uipath-microsoft-outlook365.move-email",
+      "typeVersion": "1.0.0",
+      "ui": {
+        "position": {
+          "x": 832,
+          "y": 128
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false,
+        "placeholder": {
+          "x": 832,
+          "y": 128
+        }
+      },
+      "display": {
+        "label": "archive",
+        "icon": "https://cloud.uipath.com/bdb730cc-64a3-4cd0-863e-610c55bdd91b/studio_/typecache/icons/160499b52f7cea190b530fe6f40da7ee03455a8d3fb72dd7f4f68d61e7865a3a.svg"
+      },
+      "model": {
+        "type": "bpmn:SendTask",
+        "serviceType": "Intsvc.ActivityExecution",
+        "bindings": {
+          "resource": "connection",
+          "resourceKey": "",
+          "values": [
+            {
+              "name": "uipath-microsoft-outlook365 connection",
+              "propertyAttribute": "ConnectionId"
+            },
+            {
+              "name": "FolderKey",
+              "propertyAttribute": "FolderKey"
+            }
+          ]
+        },
+        "context": [
+          {
+            "name": "connectorKey",
+            "type": "string",
+            "value": "uipath-microsoft-outlook365"
+          },
+          {
+            "name": "operation",
+            "type": "string"
+          },
+          {
+            "name": "objectName",
+            "value": "MoveEmail",
+            "type": "string"
+          },
+          {
+            "name": "method",
+            "type": "string",
+            "value": "POST"
+          },
+          {
+            "name": "connection",
+            "type": "string",
+            "value": "<bindings.uipath-microsoft-outlook365 connection>"
+          },
+          {
+            "name": "folderKey",
+            "type": "string",
+            "value": "<bindings.FolderKey>"
+          },
+          {
+            "name": "activityConfigurationVersion",
+            "type": "string",
+            "value": "v1"
+          },
+          {
+            "name": "metadata",
+            "body": {
+              "telemetryData": {
+                "connectorKey": "uipath-microsoft-outlook365",
+                "connectorName": "Move Email"
+              },
+              "inputMetadata": {},
+              "errorState": {
+                "hasError": true
+              }
+            },
+            "type": "json"
+          }
+        ]
+      },
+      "outputs": {
+        "output": {
+          "type": "object",
+          "description": "The return value of the connector.",
+          "source": "=result.response",
+          "var": "output"
+        },
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "detail",
+              "category",
+              "status"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Error code as a string"
+              },
+              "message": {
+                "type": "string",
+                "description": "High-level error message"
+              },
+              "detail": {
+                "type": "string",
+                "description": "Detailed error description"
+              },
+              "category": {
+                "type": "string",
+                "description": "Error category"
+              },
+              "status": {
+                "type": "integer",
+                "description": "HTTP status code"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "inputs": {
+        "detail": {
+          "connector": "uipath-microsoft-outlook365",
+          "method": "POST",
+          "endpoint": "/MoveEmail/{id}",
+          "objectName": "MoveEmail",
+          "inputMetadata": {},
+          "errorState": {
+            "hasError": false
+          },
+          "telemetryData": {
+            "connectorKey": "uipath-microsoft-outlook365",
+            "connectorName": ""
+          },
+          "configuration": "=jsonString:{\"essentialConfiguration\":{\"customFieldsRequestDetails\":null,\"executionType\":null,\"operation\":\"create\",\"packageVersion\":\"1.0.0\",\"connectorVersion\":null,\"unifiedTypesCompatible\":true,\"savedFilterTrees\":null,\"objectName\":\"MoveEmail\",\"httpMethod\":\"POST\",\"instanceParameters\":{\"connectorKey\":\"uipath-microsoft-outlook365\",\"objectName\":\"MoveEmail\",\"httpMethod\":\"POST\",\"activityType\":\"Curated\",\"version\":\"1.0.0\",\"supportsStreaming\":false,\"subType\":\"standard\"},\"path\":\"/MoveEmail/{id}\"}}",
+          "uiPathActivityTypeId": "2e4e42a0-4976-393e-90f9-6aca683816b5",
+          "connectionId": "4222a81a-9ab5-45cc-8061-d45f76340300",
+          "connectionResourceId": "4222a81a-9ab5-45cc-8061-d45f76340300",
+          "connectionFolderKey": "12cde8d0-11dd-44e4-b2b7-7b7e6fb6b04d",
+          "bodyParameters": {
+            "destinationId": "AAMkADYxZmY0Y2Y0LWEwODAtNGQxNC1iMjAyLTQ1ODcwMDhkNzBjNAAuAAAAAAC7YNB8edl4T5wClbXzWKKNAQB5LJrSBS1nTKspqQjZNFCVAAPHIqIcAAA="
+          },
+          "pathParameters": {
+            "id": "=js:$vars.start.output.id"
+          }
+        },
+        "errorHandlingEnabled": true
+      }
+    },
+    {
+      "id": "extract",
+      "type": "uipath.core.agent.cecff2aa-9cfe-49ff-b9da-c96625b0a29b",
+      "typeVersion": "1.0.0",
+      "ui": {
+        "position": {
+          "x": 1024,
+          "y": 112
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false,
+        "placeholder": {
+          "x": 1024,
+          "y": 112
+        }
+      },
+      "display": {
+        "label": "extract",
+        "icon": "autonomous-agent"
+      },
+      "outputs": {
+        "output": {
+          "type": "object",
+          "source": "=this",
+          "var": "output",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "kyc": {
+                "type": "object"
+              },
+              "meetingSummary": {
+                "type": "string"
+              },
+              "ideas": {
+                "type": "array"
+              },
+              "discoveryReport": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error"
+        }
+      },
+      "inputs": {
+        "emailSubject": {
+          "type": "jsExpression",
+          "expression": "$vars.readEmail.output.subject",
+          "fieldType": "string"
+        },
+        "emailFrom": {
+          "type": "jsExpression",
+          "expression": "$vars.readEmail.output.from",
+          "fieldType": "string"
+        },
+        "emailBody": {
+          "type": "jsExpression",
+          "expression": "$vars.readEmail.output.bodyText",
+          "fieldType": "string"
+        },
+        "attachments": {
+          "type": "jsExpression",
+          "expression": "$vars.files",
+          "fieldType": "string"
+        }
+      }
+    },
+    {
+      "id": "prepare",
+      "type": "core.action.script",
+      "typeVersion": "1.0.0",
+      "ui": {
+        "position": {
+          "x": 1216,
+          "y": 112
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false,
+        "placeholder": {
+          "x": 1216,
+          "y": 112
+        }
+      },
+      "display": {
+        "label": "prepare",
+        "icon": "code"
+      },
+      "model": {
+        "type": "bpmn:ScriptTask"
+      },
+      "outputs": {
+        "output": {
+          "type": "object",
+          "description": "The return value of the script",
+          "source": "=result.response",
+          "var": "output"
+        },
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "detail",
+              "category",
+              "status"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Error code as a string"
+              },
+              "message": {
+                "type": "string",
+                "description": "High-level error message"
+              },
+              "detail": {
+                "type": "string",
+                "description": "Detailed error description"
+              },
+              "category": {
+                "type": "string",
+                "description": "Error category"
+              },
+              "status": {
+                "type": "integer",
+                "description": "HTTP status code"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "inputs": {
+        "script": "/* Discovery Studio questionnaire, scorecard and Approx. ARR.\n   One source of truth: the web app loads this file (index.html), and agents/build-intake.mjs\n   embeds it in the email-intake flow so ideas from transcripts are scored exactly the same way.\n   Plain script, no imports or DOM: it must also run inside a Maestro Flow script step. */\n/* ---------- scoring model: same answers, weights and assumptions as the UiPath Discovery Assessment workbook ---------- */\nconst A={days:260,hours:8,thr:1000,low:.35,med:.65,texec:.9,\n  rpaEff:{Low:230.4,Medium:560,High:1536},agEff:{Low:392,Medium:1296,High:2784},tCase:{Low:2,Medium:4,High:8},tSetup:{Low:40,Medium:80,High:160}};\nconst FREQ=[[\"Daily\",260],[\"Weekly\",52],[\"Bi-weekly\",26],[\"Monthly\",12],[\"Quarterly\",4],[\"Annually\",1]];\nconst TFREQ=[[\"Weekly\",52],[\"Bi-weekly\",26],[\"Monthly\",12],[\"Quarterly\",4],[\"Twice a year\",2],[\"Annually\",1]];\nconst FUNCS=[\"Finance & Accounting\",\"Human Resources\",\"IT & Service Desk\",\"Customer Service\",\"Sales & Marketing\",\"Supply Chain & Procurement\",\"Operations\",\"Legal, Risk & Compliance\",\"Other\"];\nconst STAB=[[\"No change expected\",0],[\"Very small change\",.2],[\"Some change\",.4],[\"Major change\",.8],[\"Being redesigned / replaced\",\"Postpone\"]];\nconst volQ=(what,unit)=>({k:\"vol\",t:\"nums\",h:\"Volume\",q:\"How much of this work is there?\",hint:\"Rough numbers are enough. They turn into hours per year.\",\n  f:[{k:\"freq\",l:\"How often does it come in?\",o:FREQ},{k:\"vol\",l:\"How many \"+what+\" each time?\",n:1},{k:\"aht\",l:\"Minutes a person spends on one \"+unit,n:1}]});\nconst TR={\n agentic:{label:\"Agentic use case\",tag:\"AI agents\",letter:\"A\",color:\"var(--teal)\",title:\"Work that needs judgement\",\n  blurb:\"Someone reads emails, documents or chats, weighs things up and decides. The path changes from case to case.\",eg:\"e.g. triage and answer customer emails\",\n  about:{func:\"Business function\",name:\"Use case name\",ph:\"e.g. Customer email triage and reply\",desc:\"What should the agent achieve?\",dph:\"What starts it, the key steps, the outcome\"},\n  qs:[{k:\"dec\",h:\"Decision style\",q:\"How are decisions made in this work?\",hint:\"Agents earn their keep where rules alone run out.\",o:[[\"Fixed rules only, no judgement\",.1],[\"Mostly rules, occasional judgement\",.5],[\"Judgement guided by policy / SOP / knowledge\",1],[\"Expert judgement, open-ended reasoning\",.7]]},\n   {k:\"inp\",h:\"Content type\",q:\"What does the agent need to read or understand?\",o:[[\"Structured data only (forms, tables, system fields)\",.2],[\"Semi-structured documents (invoices, forms, PDFs)\",.6],[\"Unstructured text (emails, chats, tickets, contracts)\",1],[\"Mixed: text, documents, images or voice\",.9]]},\n   {k:\"var\",h:\"Path variability\",q:\"Does the work follow the same path every time?\",o:[[\"Same steps every time\",.1],[\"A few known variations\",.5],[\"Many variations, depends on the case\",1],[\"Unpredictable, every case is different\",.8]]},\n   volQ(\"cases\",\"case\"),\n   {k:\"hitl\",h:\"Human oversight\",q:\"How much human review is needed?\",hint:\"This sets how much of the work an agent can really take over.\",o:[[\"Agent can act on its own; people review samples\",.8],[\"Human approves exceptions only\",.65],[\"Human approves every outcome\",.4],[\"Agent only suggests; human does the work\",.25]]},\n   {k:\"imp\",h:\"Impact of errors\",q:\"What happens if the agent gets it wrong?\",o:[[\"Low: easily corrected\",.1],[\"Medium: rework or delay\",.4],[\"High: financial or customer impact\",.7],[\"Critical: regulatory, legal or safety\",1]]},\n   {k:\"sens\",h:\"Data sensitivity\",q:\"What kind of data is involved?\",o:[[\"Public or internal only\",.1],[\"Confidential business data\",.4],[\"Personal data (PII)\",.7],[\"Highly regulated (health, payment, legal)\",1]]},\n   {k:\"know\",h:\"Knowledge sources\",q:\"Is the knowledge needed for this work written down?\",hint:\"Agents ground their answers in your policies, SOPs and past cases.\",o:[[\"Documented and up to date (SOPs, policies, knowledge base)\",0],[\"Documented but outdated or scattered\",.4],[\"Mostly in people's heads\",.8],[\"No specific knowledge needed\",0]]},\n   {k:\"sys\",h:\"Number of systems\",q:\"How many systems must the agent read from or act in?\",o:[[\"1 system\",.1],[\"2-3 systems\",.3],[\"4-5 systems\",.6],[\"More than 5 systems\",1]]},\n   {k:\"acc\",h:\"System access\",q:\"How can those systems be accessed?\",o:[[\"APIs available for most systems\",.1],[\"Mix of APIs and screens (UI)\",.4],[\"Screens (UI) only\",.6],[\"Not sure\",.5]]}]},\n testing:{label:\"Testing scope\",tag:\"Test automation\",letter:\"T\",color:\"var(--purple)\",title:\"Testing an application\",\n  blurb:\"Test cases are run by hand before each release and you want them automated.\",eg:\"e.g. SAP order-to-cash regression pack\",\n  about:{func:\"Application area\",funcFree:1,name:\"Application and test suite\",ph:\"e.g. SAP S/4HANA: order-to-cash regression\",desc:\"What is tested?\",dph:\"Key business flows and when the suite is run\"},\n  qs:[{k:\"app\",h:\"Application type\",q:\"What type of application is tested?\",o:[[\"Web application\",.1],[\"Desktop application (Windows / Java)\",.3],[\"Mobile app (iOS / Android)\",.5],[\"API / services (no UI)\",.1],[\"SAP (ECC / S/4HANA / Fiori)\",.3],[\"Packaged / SaaS app (Salesforce, Workday, Oracle, ServiceNow)\",.3],[\"Mainframe / terminal\",.6],[\"Citrix / VDI-hosted application\",.8]]},\n   {k:\"uis\",h:\"Application stability\",q:\"How often do the application screens change?\",o:[[\"Rarely changes\",0],[\"Minor changes each release\",.2],[\"Changes frequently\",.5],[\"Being rebuilt or migrated\",\"Postpone\"]]},\n   {k:\"env\",h:\"Test environment\",q:\"Is a test environment available?\",o:[[\"Dedicated and stable\",0],[\"Shared, mostly available\",.3],[\"Limited or unstable\",.7],[\"No test environment\",\"Environment First\"]]},\n   {k:\"doc\",h:\"Test case documentation\",q:\"How well are the test cases documented?\",o:[[\"Step-by-step test cases documented\",0],[\"High-level scenarios only\",.4],[\"Not documented, in testers' heads\",.8]]},\n   {k:\"typ\",h:\"Test type\",q:\"What is the main type of testing?\",o:[[\"Functional regression\",.85],[\"End-to-end business process\",.75],[\"API / integration\",.9],[\"Smoke / sanity\",.9],[\"User acceptance (UAT)\",.4],[\"Performance / load\",.7]]},\n   {k:\"vol\",t:\"nums\",h:\"Volume\",q:\"How big is the test effort?\",hint:\"Rough numbers are enough.\",f:[{k:\"cyc\",l:\"How often is the full set run?\",o:TFREQ},{k:\"cases\",l:\"Test cases in scope\",n:1},{k:\"mins\",l:\"Minutes to run one test case by hand\",n:1}]},\n   {k:\"cur\",h:\"Current automation\",q:\"How much is already automated?\",o:[[\"None\",0],[\"Under 25%\",.15],[\"25-50%\",.4],[\"50-75%\",.6],[\"Over 75%\",.85]]},\n   {k:\"steps\",h:\"Steps per test\",q:\"How many steps does a typical test case have?\",o:[[\"Up to 10 steps\",.1],[\"10-25 steps\",.3],[\"25-50 steps\",.6],[\"More than 50 steps\",1]]},\n   {k:\"data\",h:\"Test data\",q:\"How easy is it to get test data?\",o:[[\"Readily available and reusable\",0],[\"Needs preparation each cycle\",.4],[\"Hard to get (masked or synthetic data needed)\",.8]]},\n   {k:\"apps\",h:\"Applications per test\",q:\"How many applications does one end-to-end test touch?\",o:[[\"1 application\",.1],[\"2-3 applications\",.3],[\"4-5 applications\",.6],[\"More than 5 applications\",1]]},\n   {k:\"tool\",h:\"Current test tool\",q:\"What do you test with today?\",o:[[\"None: manual (Excel / Word)\"],[\"UiPath Test Cloud\"],[\"Open source (Selenium, Playwright, etc.)\"],[\"Other commercial test tool\"],[\"Not sure\"]]},\n   {k:\"alm\",h:\"ALM / DevOps tool\",q:\"Where are requirements and defects managed?\",o:[[\"Jira\"],[\"Azure DevOps\"],[\"SAP Solution Manager / Cloud ALM\"],[\"ServiceNow\"],[\"Other tool\"],[\"None\"]]}]},\n rpa:{label:\"RPA process\",tag:\"Robots\",letter:\"R\",color:\"var(--accent)\",title:\"Repetitive, rule-based work\",\n  blurb:\"The same steps every time, clear rules, data that sits in fields and tables.\",eg:\"e.g. post vendor invoices in the ERP\",\n  about:{func:\"Business function\",name:\"Process name\",ph:\"e.g. Vendor invoice posting\",desc:\"What happens in this process?\",dph:\"What starts it, the key steps, the outcome\"},\n  qs:[{k:\"dec\",h:\"Decision type\",q:\"Are the decisions rule-based or judgement-based?\",o:[[\"Fully rule-based\",\"Feasible\",.1],[\"Mostly rule-based\",\"Feasible\",.2],[\"Some judgement involved\",\"Feasible\",.4],[\"Mostly judgement-based\",\"Agentic Candidate\",.7],[\"Fully judgement-based\",\"Agentic Candidate\",.7]]},\n   {k:\"inp\",h:\"Input type\",q:\"What do most of your inputs look like?\",hint:\"Structured means fixed fields, like a spreadsheet cell or a form. Unstructured means free text, like an email.\",o:[[\"Digital and Structured\",\"Feasible\",1],[\"Digital and Unstructured\",\"Feasible\",1],[\"Paper / not digital, Structured\",\"Digitize First\",.5],[\"Paper / not digital, Unstructured\",\"Low Feasibility\",.3]]},\n   {k:\"pst\",h:\"Process stability\",q:\"How will the process change in the next 6 months?\",hint:\"Think of new regulation, reorganisation or a redesign.\",o:STAB},\n   {k:\"ast\",h:\"Application stability\",q:\"How will the applications change in the next 6 months?\",hint:\"Upgrades, migrations, new screens or reports.\",o:STAB},\n   volQ(\"transactions\",\"transaction\"),\n   {k:\"err\",h:\"Errors\",q:\"How often do human errors or rework happen?\",o:[[\"Rarely (under 2%)\"],[\"Sometimes (2-5%)\"],[\"Often (5-10%)\"],[\"Very often (over 10%)\"]]},\n   {k:\"steps\",h:\"Number of steps\",q:\"How many steps does the process have?\",o:[[\"Up to 10 steps\",.1],[\"10-15 steps\",.2],[\"15-25 steps\",.4],[\"25-40 steps\",.6],[\"More than 40 steps\",1]]},\n   {k:\"exc\",h:\"Exceptions\",q:\"How many cases cannot be completed the standard way?\",o:[[\"Under 5% of cases\",.03],[\"5-15% of cases\",.1],[\"15-30% of cases\",.22],[\"Over 30% of cases\",.4]]},\n   {k:\"apps\",h:\"Number of applications\",q:\"How many applications are used in the process?\",o:[[\"1 application\",.1],[\"2-3 applications\",.3],[\"4-5 applications\",.6],[\"More than 5 applications\",1]]},\n   {k:\"acc\",h:\"Application access\",q:\"How are the applications accessed?\",o:[[\"Web or desktop apps (browser / installed)\",1],[\"APIs available for most apps\",.8],[\"Mainframe / terminal emulator\",1.2],[\"Citrix / VDI / remote desktop\",1.6],[\"Not sure\",1.2]]},\n   {k:\"scan\",h:\"Scanned input\",q:\"Are any inputs scanned or handwritten?\",o:[[\"Yes\",1.2],[\"No\",1]]},\n   {k:\"str\",h:\"Structured data\",q:\"What share of your input data is structured?\",o:[[\"80% or more\",0],[\"60-80%\",.4],[\"40-60%\",.7],[\"Under 40%\",1]]}]}\n};\nconst optOf=(t,k,f)=>{for(const q of TR[t].qs){if(q.k===k&&q.o)return q.o;if(q.f)for(const x of q.f)if(x.k===k)return x.o}return null};\nfunction sc(it,k,col){const o=optOf(it.track,k),a=it.a[k];if(!o||a==null)return null;const r=o.find(x=>x[0]===a);return r?r[col||1]:null}\nconst isN=v=>typeof v===\"number\"&&isFinite(v);\nconst lvl=c=>!isN(c)?null:c<=A.low?\"Low\":c<=A.med?\"Medium\":\"High\";\nconst all=(...v)=>v.every(isN);\nfunction score(it){\n  const a=it.a,r={verdict:null,hrs:null,cpx:null,level:null,eff:null,prio:null,caps:\"\",fit:null,extra:[],why:[]};\n  const num=k=>{const v=parseFloat(a[k]);return isFinite(v)&&v>=0?v:null};\n  if(it.track===\"agentic\"){\n    const d=sc(it,\"dec\"),i=sc(it,\"inp\"),v=sc(it,\"var\"),h=sc(it,\"hitl\"),im=sc(it,\"imp\"),se=sc(it,\"sens\"),kn=sc(it,\"know\"),sy=sc(it,\"sys\"),ac=sc(it,\"acc\");\n    const fr=sc(it,\"freq\"),fte=all(fr,num(\"vol\"),num(\"aht\"))?fr*num(\"vol\")*num(\"aht\")/60/A.hours/A.days:null;\n    if(all(d,i,v)){r.fit=.4*d+.3*i+.3*v;r.verdict=r.fit>=.65?\"Strong Agentic Fit\":r.fit>=.4?\"Hybrid: Agent + Automation\":\"Better Fit for RPA\"}\n    const risk=all(im,se)?.6*im+.4*se:null,riskL=risk==null?null:risk<=.35?\"Low\":risk<=.65?\"Medium\":\"High\";\n    const pot=all(r.fit,h)?r.fit*h:null;r.pot=pot;r.risk=riskL;r.ready=all(kn,ac)?1-(kn+ac)/2:null;\n    r.hrs=all(pot,fte)?pot*fte*A.days*A.hours:null;\n    r.cpx=all(kn,sy,ac,risk)?Math.min(1,(.25*kn+.2*sy+.15*ac+.25*risk)/.85):null;r.level=lvl(r.cpx);r.eff=r.level?A.agEff[r.level]:null;\n    if(r.verdict&&r.verdict!==\"Better Fit for RPA\"&&all(h,sy)&&riskL){\n      r.pattern=(h<=.25?\"Assistive agent: suggests, human decides\":h<=.4?\"Agent prepares, human approves every outcome\":riskL===\"High\"?\"Agent with human approval step (high risk)\":h<=.65?\"Agent acts, human handles exceptions\":\"Autonomous agent with robot / API tools\")+(sy>=.6?\", orchestrated across systems\":\"\");\n      r.caps=\"Agent Builder\"+(sy>=.6?\" + Maestro\":\"\")+(a.know===\"No specific knowledge needed\"?\"\":\" + context grounding\")+(a.inp&&a.inp.startsWith(\"Structured\")?\"\":\" + IXP\")+(h<.8?\" + Action Center (human in the loop)\":\"\")+(a.acc&&a.acc.startsWith(\"APIs\")?\" + Integration Service / API Workflows\":a.acc===\"Screens (UI) only\"?\" + UI automation robots\":\" + Robots + Integration Service\")}\n    if(r.verdict===\"Better Fit for RPA\")r.pattern=\"Rule-based automation: assess as an RPA process\";\n    r.extra=[[\"Agentic fit\",r.fit,\"pct\"],[\"Risk\",riskL],[\"Readiness\",r.ready,\"pct\"]];\n    if(r.fit!=null)r.why.push(r.fit>=.65?\"The work relies on judgement and varied content, which is where agents add most.\":r.fit>=.4?\"Part judgement, part routine: an agent for the thinking and automation for the steps.\":\"The work is mostly fixed rules on structured data, so a robot is the simpler answer.\");\n    if(riskL)r.why.push(riskL===\"High\"?\"Errors would be costly or the data is sensitive, so a human approval step and guardrails are needed.\":riskL===\"Medium\"?\"Moderate risk: keep a human on exceptions.\":\"Low risk if something goes wrong.\");\n    if(r.ready!=null)r.why.push(r.ready>=.75?\"Knowledge and system access are largely in place.\":\"Some groundwork first: documented knowledge or system access.\");\n  }else if(it.track===\"testing\"){\n    const ap=sc(it,\"app\"),ui=sc(it,\"uis\"),en=sc(it,\"env\"),dc=sc(it,\"doc\"),ty=sc(it,\"typ\"),cu=sc(it,\"cur\"),st=sc(it,\"steps\"),da=sc(it,\"data\"),ps=sc(it,\"apps\"),cy=sc(it,\"cyc\"),n=num(\"cases\"),m=num(\"mins\");\n    if(ap!=null&&ui!=null&&en!=null&&dc!=null)r.verdict=ui===\"Postpone\"?\"Postpone\":en===\"Environment First\"?\"Environment First\":\"Feasible\";\n    const auto=all(ty,da)&&ui!=null?Math.max(0,ty*(1-.5*(isN(ui)?ui:1))*(1-.25*da)):null;r.pot=auto;\n    const nc=all(n,cu,auto)?Math.round(n*(1-cu)*auto):null;r.ncase=nc;\n    r.hrs=all(nc,m,cy)?nc*m/60*cy*A.texec:null;\n    r.cpx=all(ap,st,da,ps,dc)&&en!=null?Math.min(1,.2*ap+.2*st+.2*da+.15*ps+.15*dc+.1*(isN(en)?en:1)):null;r.level=lvl(r.cpx);\n    r.eff=r.level&&isN(nc)?A.tSetup[r.level]+nc*A.tCase[r.level]:null;r.pay=all(r.eff,r.hrs)&&r.hrs>0?r.eff/(r.hrs/12):null;\n    if(r.verdict&&a.typ&&a.data)r.caps=\"Test Manager + Studio test automation\"+(a.doc&&a.doc.startsWith(\"Step-by-step\")?\"\":\" + Autopilot for Testers (test design)\")+(a.app&&a.app.startsWith(\"SAP\")?\" + SAP heatmap and change impact analysis\":\"\")+((a.app&&a.app.startsWith(\"API\"))||a.typ===\"API / integration\"?\" + API test automation\":\"\")+(a.app&&a.app.startsWith(\"Mobile\")?\" + mobile test automation\":\"\")+(a.typ===\"Performance / load\"?\" + performance testing\":\"\")+(a.uis===\"Changes frequently\"?\" + Healing Agent\":\"\")+(a.data&&a.data.startsWith(\"Readily\")?\"\":\" + test data management\")+(!a.alm||a.alm===\"None\"||a.alm===\"Other tool\"?\"\":\" + \"+a.alm+\" integration\");\n    r.extra=[[\"Automatable\",auto,\"pct\"],[\"Test cases to automate\",nc,\"n\"],[\"Payback\",r.pay,\"mo\"]];\n    if(r.verdict)r.why.push(r.verdict===\"Feasible\"?\"The application and environment are stable enough to automate against.\":r.verdict===\"Postpone\"?\"The application is being rebuilt, so automated tests would break. Revisit after the change.\":\"A test environment is needed before automation can start.\");\n    if(auto!=null)r.why.push(\"About \"+Math.round(auto*100)+\"% of the manual test cases look automatable.\");\n    if(r.pay!=null)r.why.push(\"The effort pays back in about \"+r.pay.toFixed(1)+\" months of saved execution time.\");\n  }else{\n    const d=sc(it,\"dec\"),dl=sc(it,\"dec\",2),i=sc(it,\"inp\"),dig=sc(it,\"inp\",2),p=sc(it,\"pst\"),s=sc(it,\"ast\"),st=sc(it,\"steps\"),ex=sc(it,\"exc\"),ps=sc(it,\"apps\"),ac=sc(it,\"acc\"),sn=sc(it,\"scan\"),sr=sc(it,\"str\");\n    const fr=sc(it,\"freq\"),fte=all(fr,num(\"vol\"),num(\"aht\"))?fr*num(\"vol\")*num(\"aht\")/60/A.hours/A.days:null;\n    if(d&&i&&p!=null&&s!=null)r.verdict=d===\"Agentic Candidate\"?d:i===\"Low Feasibility\"?i:i===\"Digitize First\"?i:(p===\"Postpone\"||s===\"Postpone\")?\"Postpone\":\"Feasible\";\n    const fs=r.verdict===\"Feasible\"?.5*p+.5*s:1;\n    const auto=all(dig,ex,sr,dl)?Math.max(0,dig*(1-ex-.5*sr-.1*dl)):null;r.pot=auto;\n    r.hrs=all(auto,fte)?auto*fte*A.days*A.hours:null;\n    r.cpx=r.verdict&&all(st,ps,dl,sr,ac,sn)?Math.min(1,(.1*fs+.1*st+.1*ps+.3*dl+.4*sr)*ac*sn):null;r.level=lvl(r.cpx);r.eff=r.level?A.rpaEff[r.level]:null;\n    if(r.verdict&&a.exc&&a.acc&&a.scan)r.caps=r.verdict===\"Agentic Candidate\"?\"Agent Builder + Maestro: assess as an agentic use case\":\"Studio + Orchestrator + Robots\"+(a.scan===\"Yes\"||a.inp!==\"Digital and Structured\"?\" + IXP / Document Understanding\":\"\")+(a.acc.startsWith(\"APIs\")?\" + Integration Service / API Workflows\":\"\")+(a.acc.startsWith(\"Citrix\")?\" + AI Computer Vision\":\"\")+(a.dec===\"Some judgement involved\"||ex>=.2?\" + Action Center (human in the loop)\":\"\");\n    r.extra=[[\"Automation potential\",auto,\"pct\"],[\"Handling time reduction\",auto==null?null:auto*2/3,\"pct\"]];\n    if(r.verdict)r.why.push({Feasible:\"Rule-based, digital and stable: a good shape for a robot.\",\"Agentic Candidate\":\"The work leans on judgement, so an AI agent is the better fit than a robot.\",\"Digitize First\":\"Inputs are still on paper. Digitise them first, then automate.\",\"Low Feasibility\":\"Paper-based and unstructured inputs make this hard to automate today.\",Postpone:\"The process or its applications are about to change. Automate after the change.\"}[r.verdict]);\n    if(auto!=null)r.why.push(\"About \"+Math.round(auto*100)+\"% of the work could run without a person.\");\n  }\n  if(r.level)r.why.push({Low:\"Low effort: few systems, clean inputs.\",Medium:\"Medium effort: some complexity to design around.\",High:\"High effort: plan it as a project.\"}[r.level]);\n  return r;\n}\nconst ROUTE={\"Agentic Candidate\":\"agentic\",\"Better Fit for RPA\":\"rpa\"};\nconst VCLASS={\"Feasible\":\"p-quick\",\"Strong Agentic Fit\":\"p-quick\",\"Hybrid: Agent + Automation\":\"p-strat\"};\nconst BLOCK=new Set([\"Agentic Candidate\",\"Better Fit for RPA\",\"Postpone\",\"Digitize First\",\"Environment First\",\"Low Feasibility\"]);\nconst plottable=r=>r.verdict&&!BLOCK.has(r.verdict)&&isN(r.cpx)&&isN(r.hrs);\n/* ---------- Approx. ARR: potential UiPath licence revenue (delivery team only) ----------\n   PLACEHOLDER PRICES. Indicative list prices in USD per year, NOT UiPath's price book.\n   Replace with your real figures before quoting, then rebuild and redeploy. */\nconst PRICE={\n  unattendedRobot:8000,     // per unattended robot / year\n  testRobot:6000,           // per test robot / year\n  actionCenterUser:1200,    // per Action Center (human-in-the-loop) user / year\n  testManagerUser:1500,     // per Test Manager user / year\n  agentRun:0.40,            // per agent run (agent units consumed per case)\n  ixpPer1000Pages:120,      // document / IXP processing per 1,000 pages\n  minArr:5000               // floor: smallest deal worth quoting\n};\nconst SIZE={robotHoursPerYear:4000,robotSpeedup:2,testRobotHoursPerYear:2000,testSpeedup:3,pagesPerDoc:2,reviewMinutes:3,reviewerHoursPerYear:1500};\nconst usd=n=>\"$\"+Math.round(n).toLocaleString(\"en-US\");\nfunction arrOf(it){const r=score(it),a=it.a,lines=[];let t=0;\n  const num=k=>{const v=parseFloat(a[k]);return isFinite(v)&&v>=0?v:null};\n  const add=(qty,unit,price,label)=>{if(!(qty>0))return;const c=qty*price;t+=c;lines.push(label+\": \"+(Number.isInteger(qty)?qty.toLocaleString(\"en-US\"):qty.toFixed(1))+\" \"+(qty===1&&/s$/.test(unit)&&!/pages$/.test(unit)?unit.slice(0,-1):unit)+\" × \"+(price<1?\"$\"+price.toFixed(2):usd(price))+\" = \"+usd(c))};\n  const robotsFor=h=>Math.max(1,Math.ceil(h/SIZE.robotSpeedup/SIZE.robotHoursPerYear));\n  if(!plottable(r))return {value:null,breakdown:r.verdict?\"Not sized: scorecard verdict is \"+r.verdict+\".\":\"Not sized: answers incomplete.\"};\n  const caps=r.caps||\"\";\n  if(it.track===\"rpa\"){const fr=sc(it,\"freq\"),tx=all(fr,num(\"vol\"))?fr*num(\"vol\"):0;\n    add(robotsFor(r.hrs),\"unattended robots\",PRICE.unattendedRobot,\"Robots\");\n    if(/IXP|Document Understanding/.test(caps)&&tx)add(Math.ceil(tx*SIZE.pagesPerDoc/1000),\"× 1,000 pages\",PRICE.ixpPer1000Pages,\"Document processing\");\n    if(/Action Center/.test(caps))add(Math.max(1,Math.ceil(tx*(sc(it,\"exc\")||.1)*SIZE.reviewMinutes/60/SIZE.reviewerHoursPerYear)),\"users\",PRICE.actionCenterUser,\"Action Center\");\n  }else if(it.track===\"agentic\"){const fr=sc(it,\"freq\"),cases=all(fr,num(\"vol\"))?fr*num(\"vol\"):0,h=sc(it,\"hitl\")??.65;\n    add(Math.round(cases),\"agent runs\",PRICE.agentRun,\"Agent\");\n    if(/robots/i.test(caps))add(robotsFor(r.hrs||0),\"unattended robots\",PRICE.unattendedRobot,\"Robots for UI steps\");\n    if(/IXP/.test(caps)&&cases)add(Math.ceil(cases*SIZE.pagesPerDoc/1000),\"× 1,000 pages\",PRICE.ixpPer1000Pages,\"Document processing\");\n    if(/Action Center/.test(caps))add(Math.max(1,Math.ceil(cases*(1-h)*SIZE.reviewMinutes/60/SIZE.reviewerHoursPerYear)),\"users\",PRICE.actionCenterUser,\"Action Center\");\n  }else{const nc=r.ncase||0,cy=sc(it,\"cyc\")||12,m=num(\"mins\")||10;\n    add(Math.max(1,Math.ceil(nc*cy*m/60/SIZE.testSpeedup/SIZE.testRobotHoursPerYear)),\"test robots\",PRICE.testRobot,\"Test robots\");\n    add(2+Math.ceil(nc/250),\"users\",PRICE.testManagerUser,\"Test Manager\");\n  }\n  if(t<PRICE.minArr){lines.push(\"Raised to the \"+usd(PRICE.minArr)+\" minimum\");t=PRICE.minArr}\n  const v=Math.round(t/1000)*1000;\n  return {value:v,breakdown:lines.join(\"\\n\")+\"\\nTotal ≈ \"+usd(v)+\" / year (indicative placeholder prices)\"}}\n\n// Body of the DiscoveryEmailIntakeFlow \"prepare\" script step. build-intake.mjs puts public/scoring.js\n// in front of it, so TR, score() and arrOf() are the web app's own. Reads the extraction agent's\n// output and returns one Data Fabric-ready row per idea, scored exactly as the app scores it.\n// Runtime: plain JavaScript, no imports (Maestro Flow script sandbox).\nconst X = $vars.extract.output || {};\nconst g = (o, k) => (o == null ? undefined : o[k] !== undefined ? o[k] : o[k.charAt(0).toUpperCase() + k.slice(1)]);\nconst str = v => (v == null ? '' : String(v)).trim();\nconst kycIn = g(X, 'kyc') || {};\nconst kyc = Object.create(null);\nfor (const k of ['organisation', 'businessUnit', 'contactName', 'contactEmail', 'industry', 'region', 'uipathFootprint', 'dealStage']) kyc[k] = str(g(kycIn, k));\nconst subject = str($vars.start.output.subject || '');\nconst stamp = new Date().toISOString().slice(0, 10);\n\nconst qList = track => {\n  const out = [];\n  for (const q of TR[track].qs) {\n    if (q.f) for (const f of q.f) out.push({ k: f.k, label: f.l, o: f.o || null });\n    else out.push({ k: q.k, label: q.h, o: q.o });\n  }\n  return out;\n};\nconst r2 = v => (typeof v === 'number' && isFinite(v) ? Math.round(v * 100) / 100 : null);\n\nconst ideas = (g(X, 'ideas') || []).map((idea, n) => {\n  const track = TR[str(g(idea, 'track'))] ? str(g(idea, 'track')) : 'rpa';\n  const given = {};\n  for (const x of g(idea, 'answers') || []) given[str(g(x, 'key'))] = { answer: str(g(x, 'answer')), why: str(g(x, 'justification')) };\n  const a = {}, answers = {}, evidence = [];\n  let open = 0, assumed = 0;\n  const ftes = str(g(idea, 'ftes'));\n  if (ftes) answers['FTEs on this work'] = ftes;\n  for (const q of qList(track)) {\n    const gv = given[q.k] || { answer: '', why: 'Not discussed' };\n    let val = gv.answer, why = gv.why || '';\n    if (val !== '') {\n      if (q.o) {\n        const hit = q.o.find(o => o[0] === val) || q.o.find(o => o[0].toLowerCase() === val.toLowerCase());\n        if (hit) val = hit[0];\n        else { why = 'Answer \"' + val + '\" is not one of the options, so it was left blank. ' + why; val = ''; }\n      } else {\n        const num = parseFloat(val.replace(/,/g, ''));\n        if (isFinite(num) && num >= 0) val = num;\n        else { why = 'Not a number (\"' + val + '\"), left blank. ' + why; val = ''; }\n      }\n    }\n    if (val !== '' && /^assumed/i.test(why)) assumed++;\n    if (val === '') open++;\n    else { a[q.k] = val; answers[q.label] = val; }\n    evidence.push({ question: q.label, answer: val === '' ? '' : String(val), justification: why });\n  }\n  const it = { track, a };\n  const s = score(it), arr = arrOf(it);\n  const rule = {\n    verdict: s.verdict, hoursPerYear: typeof s.hrs === 'number' && isFinite(s.hrs) ? Math.round(s.hrs) : null,\n    complexityPct: typeof s.cpx === 'number' && isFinite(s.cpx) ? Math.round(s.cpx * 100) : null,\n    effortLevel: s.level, pattern: s.pattern || '', capabilities: s.caps || '', why: s.why,\n  };\n  const ideaName = (str(g(idea, 'ideaName')) || 'Untitled idea').slice(0, 300);\n  return {\n    open, assumed,\n    fields: {\n      IdeaKey: ('email-' + $metadata.InstanceId + '-' + (n + 1)).slice(0, 64),\n      Source: 'Email',\n      SourceEmailSubject: subject.slice(0, 500),\n      Track: track,\n      IdeaName: ideaName,\n      BusinessFunction: str(g(idea, 'businessFunction')).slice(0, 200),\n      Description: str(g(idea, 'description')).slice(0, 4000),\n      Organisation: kyc.organisation.slice(0, 200),\n      BusinessUnit: kyc.businessUnit.slice(0, 200),\n      ContactName: kyc.contactName.slice(0, 200),\n      ContactEmail: kyc.contactEmail.slice(0, 256),\n      Industry: kyc.industry.slice(0, 200),\n      Region: kyc.region.slice(0, 200),\n      UipathFootprint: kyc.uipathFootprint.slice(0, 2000),\n      DealStage: kyc.dealStage.slice(0, 100),\n      MeetingSummary: str(g(X, 'meetingSummary')).slice(0, 4000),\n      DiscoveryReport: str(g(X, 'discoveryReport')).slice(0, 10000),\n      AnswersJson: JSON.stringify(answers).slice(0, 10000),\n      AnswerEvidenceJson: JSON.stringify(evidence).slice(0, 10000),\n      RuleVerdict: rule.verdict || '',\n      HoursPerYear: r2(rule.hoursPerYear),\n      ComplexityPct: r2(rule.complexityPct),\n      EffortLevel: rule.effortLevel || '',\n      RuleAssessmentJson: JSON.stringify(rule).slice(0, 10000),\n      EstimatedARR: arr ? arr.value : null,\n      ArrBreakdown: arr ? (arr.breakdown || '').slice(0, 2000) : '',\n      Status: 'Assessing',\n    },\n    agentInput: {\n      track, ideaName,\n      businessFunction: str(g(idea, 'businessFunction')),\n      description: str(g(idea, 'description')),\n      organisation: kyc.organisation, businessUnit: kyc.businessUnit,\n      answers: JSON.stringify(answers), ruleAssessment: JSON.stringify(rule),\n    },\n  };\n});\nreturn { kyc, meetingSummary: str(g(X, 'meetingSummary')), discoveryReport: str(g(X, 'discoveryReport')), count: ideas.length, ideas, stamp };\n"
+      }
+    },
+    {
+      "id": "eachIdea",
+      "type": "core.logic.loop",
+      "typeVersion": "2.4",
+      "ui": {
+        "position": {
+          "x": 1408,
+          "y": 32
+        },
+        "size": {
+          "width": 704,
+          "height": 368
+        },
+        "collapsed": false,
+        "placeholder": {
+          "x": 1408,
+          "y": 32
+        }
+      },
+      "display": {
+        "label": "eachIdea",
+        "icon": "repeat"
+      },
+      "model": {
+        "type": "bpmn:SubProcess"
+      },
+      "outputs": {
+        "currentItem": {
+          "type": "any",
+          "description": "The current item being iterated in the loop",
+          "source": "=loopContext.currentItem",
+          "var": "currentItem",
+          "scope": "internal"
+        },
+        "currentIteration": {
+          "type": "number",
+          "description": "The current iteration number (1-based)",
+          "source": "=loopContext.currentIteration",
+          "var": "currentIteration",
+          "scope": "internal"
+        },
+        "collection": {
+          "type": "array",
+          "description": "The collection being iterated over",
+          "source": "=loopContext.collection",
+          "var": "collection",
+          "scope": "internal"
+        },
+        "output": {
+          "type": "array",
+          "description": "Aggregated results from all loop iterations",
+          "source": "=loopContext.output",
+          "var": "output",
+          "scope": "external"
+        },
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "detail",
+              "category",
+              "status"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Error code as a string"
+              },
+              "message": {
+                "type": "string",
+                "description": "High-level error message"
+              },
+              "detail": {
+                "type": "string",
+                "description": "Detailed error description"
+              },
+              "category": {
+                "type": "string",
+                "description": "Error category"
+              },
+              "status": {
+                "type": "integer",
+                "description": "HTTP status code"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "inputs": {
+        "collection": {
+          "type": "jsExpression",
+          "expression": "$vars.prepare.output.ideas",
+          "fieldType": "array"
+        },
+        "parallel": false,
+        "breakEnabled": false
+      }
+    },
+    {
+      "id": "save",
+      "type": "core.datafabric.create",
+      "typeVersion": "1.3",
+      "ui": {
+        "position": {
+          "x": 144,
+          "y": 160
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false,
+        "placeholder": {
+          "x": 144,
+          "y": 160
+        }
+      },
+      "display": {
+        "label": "save",
+        "icon": "layers-arrow-up-right"
+      },
+      "outputs": {
+        "output": {
+          "type": "jsonSchema",
+          "description": "Entity record created by this node",
+          "source": "=response",
+          "var": "output"
+        }
+      },
+      "parentId": "eachIdea",
+      "inputs": {
+        "entityConfig": {
+          "entityName": "DiscoveryIdea",
+          "fieldValues": [
+            {
+              "field": "IdeaKey",
+              "value": "=js:$vars.eachIdea.currentItem.fields.IdeaKey"
+            },
+            {
+              "field": "Source",
+              "value": "=js:$vars.eachIdea.currentItem.fields.Source"
+            },
+            {
+              "field": "SourceEmailSubject",
+              "value": "=js:$vars.eachIdea.currentItem.fields.SourceEmailSubject"
+            },
+            {
+              "field": "Track",
+              "value": "=js:$vars.eachIdea.currentItem.fields.Track"
+            },
+            {
+              "field": "IdeaName",
+              "value": "=js:$vars.eachIdea.currentItem.fields.IdeaName"
+            },
+            {
+              "field": "BusinessFunction",
+              "value": "=js:$vars.eachIdea.currentItem.fields.BusinessFunction"
+            },
+            {
+              "field": "Description",
+              "value": "=js:$vars.eachIdea.currentItem.fields.Description"
+            },
+            {
+              "field": "Organisation",
+              "value": "=js:$vars.eachIdea.currentItem.fields.Organisation"
+            },
+            {
+              "field": "BusinessUnit",
+              "value": "=js:$vars.eachIdea.currentItem.fields.BusinessUnit"
+            },
+            {
+              "field": "ContactName",
+              "value": "=js:$vars.eachIdea.currentItem.fields.ContactName"
+            },
+            {
+              "field": "ContactEmail",
+              "value": "=js:$vars.eachIdea.currentItem.fields.ContactEmail"
+            },
+            {
+              "field": "Industry",
+              "value": "=js:$vars.eachIdea.currentItem.fields.Industry"
+            },
+            {
+              "field": "Region",
+              "value": "=js:$vars.eachIdea.currentItem.fields.Region"
+            },
+            {
+              "field": "UipathFootprint",
+              "value": "=js:$vars.eachIdea.currentItem.fields.UipathFootprint"
+            },
+            {
+              "field": "DealStage",
+              "value": "=js:$vars.eachIdea.currentItem.fields.DealStage"
+            },
+            {
+              "field": "MeetingSummary",
+              "value": "=js:$vars.eachIdea.currentItem.fields.MeetingSummary"
+            },
+            {
+              "field": "DiscoveryReport",
+              "value": "=js:$vars.eachIdea.currentItem.fields.DiscoveryReport"
+            },
+            {
+              "field": "AnswersJson",
+              "value": "=js:$vars.eachIdea.currentItem.fields.AnswersJson"
+            },
+            {
+              "field": "AnswerEvidenceJson",
+              "value": "=js:$vars.eachIdea.currentItem.fields.AnswerEvidenceJson"
+            },
+            {
+              "field": "RuleVerdict",
+              "value": "=js:$vars.eachIdea.currentItem.fields.RuleVerdict"
+            },
+            {
+              "field": "HoursPerYear",
+              "value": "=js:$vars.eachIdea.currentItem.fields.HoursPerYear"
+            },
+            {
+              "field": "ComplexityPct",
+              "value": "=js:$vars.eachIdea.currentItem.fields.ComplexityPct"
+            },
+            {
+              "field": "EffortLevel",
+              "value": "=js:$vars.eachIdea.currentItem.fields.EffortLevel"
+            },
+            {
+              "field": "RuleAssessmentJson",
+              "value": "=js:$vars.eachIdea.currentItem.fields.RuleAssessmentJson"
+            },
+            {
+              "field": "EstimatedARR",
+              "value": "=js:$vars.eachIdea.currentItem.fields.EstimatedARR"
+            },
+            {
+              "field": "ArrBreakdown",
+              "value": "=js:$vars.eachIdea.currentItem.fields.ArrBreakdown"
+            },
+            {
+              "field": "Status",
+              "value": "=js:$vars.eachIdea.currentItem.fields.Status"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "assess",
+      "type": "uipath.core.agent.4d26c5f3-1647-4c66-aca9-78ae88a9c651",
+      "typeVersion": "1.0.0",
+      "ui": {
+        "position": {
+          "x": 304,
+          "y": 160
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false,
+        "placeholder": {
+          "x": 304,
+          "y": 160
+        }
+      },
+      "display": {
+        "label": "assess",
+        "icon": "autonomous-agent"
+      },
+      "outputs": {
+        "output": {
+          "type": "object",
+          "source": "=this",
+          "var": "output",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "classification": {
+                "type": "string"
+              },
+              "priority": {
+                "type": "string"
+              },
+              "valueScore": {
+                "type": "integer"
+              },
+              "feasibilityScore": {
+                "type": "integer"
+              },
+              "riskScore": {
+                "type": "integer"
+              },
+              "confidence": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "rationale": {
+                "type": "string"
+              },
+              "recommendedApproach": {
+                "type": "string"
+              },
+              "uipathCapabilities": {
+                "type": "string"
+              },
+              "brief": {
+                "type": "string"
+              },
+              "openQuestions": {
+                "type": "string"
+              },
+              "agreesWithRuleScore": {
+                "type": "boolean"
+              },
+              "divergenceNote": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error"
+        }
+      },
+      "parentId": "eachIdea",
+      "inputs": {
+        "track": {
+          "type": "jsExpression",
+          "expression": "$vars.eachIdea.currentItem.agentInput.track",
+          "fieldType": "string"
+        },
+        "ideaName": {
+          "type": "jsExpression",
+          "expression": "$vars.eachIdea.currentItem.agentInput.ideaName",
+          "fieldType": "string"
+        },
+        "businessFunction": {
+          "type": "jsExpression",
+          "expression": "$vars.eachIdea.currentItem.agentInput.businessFunction",
+          "fieldType": "string"
+        },
+        "description": {
+          "type": "jsExpression",
+          "expression": "$vars.eachIdea.currentItem.agentInput.description",
+          "fieldType": "string"
+        },
+        "organisation": {
+          "type": "jsExpression",
+          "expression": "$vars.eachIdea.currentItem.agentInput.organisation",
+          "fieldType": "string"
+        },
+        "businessUnit": {
+          "type": "jsExpression",
+          "expression": "$vars.eachIdea.currentItem.agentInput.businessUnit",
+          "fieldType": "string"
+        },
+        "answers": {
+          "type": "jsExpression",
+          "expression": "$vars.eachIdea.currentItem.agentInput.answers",
+          "fieldType": "string"
+        },
+        "ruleAssessment": {
+          "type": "jsExpression",
+          "expression": "$vars.eachIdea.currentItem.agentInput.ruleAssessment",
+          "fieldType": "string"
+        },
+        "errorHandlingEnabled": true
+      }
+    },
+    {
+      "id": "markFailed",
+      "type": "core.datafabric.update",
+      "typeVersion": "1.0",
+      "ui": {
+        "position": {
+          "x": 464,
+          "y": 96
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false,
+        "placeholder": {
+          "x": 464,
+          "y": 96
+        }
+      },
+      "display": {
+        "label": "markFailed",
+        "icon": "layers-arrow-up-right"
+      },
+      "outputs": {
+        "output": {
+          "type": "jsonSchema",
+          "description": "Entity record after the update",
+          "source": "=response",
+          "var": "output"
+        }
+      },
+      "parentId": "eachIdea",
+      "inputs": {
+        "entityConfig": {
+          "entityName": "DiscoveryIdea",
+          "recordSource": "byId",
+          "recordId": "=js:$vars.save.output.Id",
+          "fieldUpdates": [
+            {
+              "field": "Status",
+              "value": "Failed"
+            },
+            {
+              "field": "AssessmentError",
+              "value": "=js:`Agent failed: ${$vars.assess.error.message} ${$vars.assess.error.detail}`"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "saveAssessment",
+      "type": "core.datafabric.update",
+      "typeVersion": "1.0",
+      "ui": {
+        "position": {
+          "x": 464,
+          "y": 224
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false,
+        "placeholder": {
+          "x": 464,
+          "y": 224
+        }
+      },
+      "display": {
+        "label": "saveAssessment",
+        "icon": "layers-arrow-up-right"
+      },
+      "outputs": {
+        "output": {
+          "type": "jsonSchema",
+          "description": "Entity record after the update",
+          "source": "=response",
+          "var": "output"
+        }
+      },
+      "parentId": "eachIdea",
+      "inputs": {
+        "entityConfig": {
+          "entityName": "DiscoveryIdea",
+          "recordSource": "byId",
+          "recordId": "=js:$vars.save.output.Id",
+          "fieldUpdates": [
+            {
+              "field": "Status",
+              "value": "Assessed"
+            },
+            {
+              "field": "AgentClassification",
+              "value": "=js:$vars.assess.output.classification"
+            },
+            {
+              "field": "AgentPriority",
+              "value": "=js:$vars.assess.output.priority"
+            },
+            {
+              "field": "AgentValueScore",
+              "value": "=js:$vars.assess.output.valueScore"
+            },
+            {
+              "field": "AgentFeasibilityScore",
+              "value": "=js:$vars.assess.output.feasibilityScore"
+            },
+            {
+              "field": "AgentRiskScore",
+              "value": "=js:$vars.assess.output.riskScore"
+            },
+            {
+              "field": "AgentConfidence",
+              "value": "=js:$vars.assess.output.confidence"
+            },
+            {
+              "field": "AgentSummary",
+              "value": "=js:$vars.assess.output.summary"
+            },
+            {
+              "field": "AgentRationale",
+              "value": "=js:$vars.assess.output.rationale"
+            },
+            {
+              "field": "AgentApproach",
+              "value": "=js:$vars.assess.output.recommendedApproach"
+            },
+            {
+              "field": "AgentCapabilities",
+              "value": "=js:$vars.assess.output.uipathCapabilities"
+            },
+            {
+              "field": "AgentBrief",
+              "value": "=js:$vars.assess.output.brief"
+            },
+            {
+              "field": "AgentOpenQuestions",
+              "value": "=js:$vars.assess.output.openQuestions"
+            },
+            {
+              "field": "AgentAgrees",
+              "value": "=js:$vars.assess.output.agreesWithRuleScore"
+            },
+            {
+              "field": "AgentDivergence",
+              "value": "=js:$vars.assess.output.divergenceNote"
+            },
+            {
+              "field": "AssessedAt",
+              "value": "=js:new Date().toISOString()"
+            },
+            {
+              "field": "AssessmentError",
+              "value": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "compose",
+      "type": "core.action.script",
+      "typeVersion": "1.0.0",
+      "ui": {
+        "position": {
+          "x": 2208,
+          "y": 80
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false,
+        "placeholder": {
+          "x": 2208,
+          "y": 80
+        }
+      },
+      "display": {
+        "label": "compose",
+        "icon": "code"
+      },
+      "model": {
+        "type": "bpmn:ScriptTask"
+      },
+      "outputs": {
+        "output": {
+          "type": "object",
+          "description": "The return value of the script",
+          "source": "=result.response",
+          "var": "output",
+          "properties": {
+            "subject": {
+              "type": "string"
+            },
+            "html": {
+              "type": "string"
+            }
+          }
+        },
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "detail",
+              "category",
+              "status"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Error code as a string"
+              },
+              "message": {
+                "type": "string",
+                "description": "High-level error message"
+              },
+              "detail": {
+                "type": "string",
+                "description": "Detailed error description"
+              },
+              "category": {
+                "type": "string",
+                "description": "Error category"
+              },
+              "status": {
+                "type": "integer",
+                "description": "HTTP status code"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "inputs": {
+        "script": "\n  const esc = (s         ) => String(s == null ? \"\" : s).replace(/&/g, \"&amp;\").replace(/</g, \"&lt;\").replace(/>/g, \"&gt;\").replace(/\"/g, \"&quot;\");\n  const num = (n         ) => (typeof n === \"number\" && isFinite(n) ? Math.round(n).toLocaleString(\"en-US\") : \"–\");\n  const k = $vars.prepare.output.kyc || {};\n  const rows = $vars.results || [];\n  const trackName                         = { agentic: \"Agentic\", rpa: \"RPA\", testing: \"Testing\" };\n  const td = 'style=\"border:1px solid #d0d7de;padding:6px 8px;vertical-align:top\"';\n  const th = 'style=\"border:1px solid #d0d7de;padding:6px 8px;background:#f3f4f6;text-align:left\"';\n  const total = rows.reduce((t        , r     ) => t + (typeof r.idea.EstimatedARR === \"number\" ? r.idea.EstimatedARR : 0), 0);\n  const kycRows = [[\"Organisation\", k.organisation], [\"Business unit\", k.businessUnit], [\"Contact\", [k.contactName, k.contactEmail].filter(Boolean).join(\" · \")],\n    [\"Industry\", k.industry], [\"Region\", k.region], [\"UiPath today\", k.uipathFootprint], [\"Deal stage\", k.dealStage]]\n    .filter((r) => r[1]).map((r) => `<tr><th ${th}>${esc(r[0])}</th><td ${td}>${esc(r[1])}</td></tr>`).join(\"\");\n  const ideaRows = rows.map((r     ) => `<tr>\n<td ${td}><strong>${esc(r.idea.IdeaName)}</strong><br><span style=\"color:#57606a\">${esc(r.idea.BusinessFunction)}</span></td>\n<td ${td}>${esc(trackName[r.idea.Track] || r.idea.Track)}</td>\n<td ${td} align=\"right\">${num(r.idea.HoursPerYear)}</td>\n<td ${td} align=\"right\">${r.idea.ComplexityPct == null ? \"–\" : esc(r.idea.ComplexityPct) + \"%\"}</td>\n<td ${td}>${esc(r.idea.EffortLevel || \"–\")}</td>\n<td ${td} align=\"right\">${typeof r.idea.EstimatedARR === \"number\" ? \"$\" + num(r.idea.EstimatedARR) : \"–\"}</td>\n<td ${td} align=\"right\">${esc(r.assumed || 0)} / ${esc(r.open)}</td>\n<td ${td}>${esc(r.status)}</td></tr>`).join(\"\");\n  const inline = (t        ) => esc(t).replace(/\\*\\*(.+?)\\*\\*/g, \"<strong>$1</strong>\");\n  const md = (src        ) => {\n    let out = \"\", list = \"\";\n    const close = () => { if (list) { out += `</${list}>`; list = \"\"; } };\n    for (const line of String(src || \"\").split(/\\r?\\n/)) {\n      const l = line.trim();\n      let m;\n      if (!l) { close(); continue; }\n      if ((m = l.match(/^#{1,4}\\s+(.*)$/))) { close(); out += `<h3 style=\"font-size:15px;margin:16px 0 6px\">${inline(m[1])}</h3>`; continue; }\n      if ((m = l.match(/^[-*]\\s+(.*)$/))) { if (list !== \"ul\") { close(); out += '<ul style=\"margin:4px 0 8px 18px;padding:0\">'; list = \"ul\"; } out += `<li>${inline(m[1])}</li>`; continue; }\n      if ((m = l.match(/^\\d+[.)]\\s+(.*)$/))) { if (list !== \"ol\") { close(); out += '<ol style=\"margin:4px 0 8px 18px;padding:0\">'; list = \"ol\"; } out += `<li>${inline(m[1])}</li>`; continue; }\n      close(); out += `<p style=\"margin:6px 0\">${inline(l)}</p>`;\n    }\n    close();\n    return out;\n  };\n  const org = k.organisation || \"Unknown customer\";\n  const html = `<div style=\"font-family:Segoe UI,Arial,sans-serif;font-size:14px;color:#1f2328\">\n<p>Discovery Studio processed <strong>${esc($vars.readEmail.output.subject)}</strong>: ${rows.length} idea${rows.length === 1 ? \"\" : \"s\"} saved to the Inbox.</p>\n${$vars.prepare.output.meetingSummary ? `<p>${esc($vars.prepare.output.meetingSummary)}</p>` : \"\"}\n${kycRows ? `<table style=\"border-collapse:collapse;margin:12px 0\">${kycRows}</table>` : \"\"}\n${rows.length ? `<table style=\"border-collapse:collapse;margin:12px 0\">\n<tr><th ${th}>Idea</th><th ${th}>Track</th><th ${th}>Hours / yr</th><th ${th}>Complexity</th><th ${th}>Effort</th><th ${th}>Approx. ARR*</th><th ${th}>Assumed / unanswered</th><th ${th}>Status</th></tr>\n${ideaRows}\n<tr><td ${td} colspan=\"5\"><strong>Total</strong></td><td ${td} align=\"right\"><strong>$${num(total)}</strong></td><td ${td} colspan=\"2\"></td></tr>\n</table>` : \"<p>No automation ideas were found in the email.</p>\"}\n${$vars.prepare.output.discoveryReport ? `<h2 style=\"font-size:17px;margin:20px 0 4px\">Discovery report</h2>${md($vars.prepare.output.discoveryReport)}` : \"\"}\n<p style=\"color:#57606a;font-size:12px\">Each answer and its justification from the call, the scorecard reasons and the agent's assessment are in the Discovery Studio Inbox. \"Assumed\" answers are typical values the agent chose so the idea can be sized; \"unanswered\" questions had no basis at all. Both need confirming with the customer. *Approx. ARR uses placeholder list prices: indicative only.</p>\n</div>`;\n  return { subject: `Discovery Studio: ${org}, ${rows.length} idea${rows.length === 1 ? \"\" : \"s\"} captured`, html };\n"
+      }
+    },
+    {
+      "id": "notify",
+      "type": "uipath.connector.uipath-microsoft-outlook365.send-email",
+      "typeVersion": "1.0.0",
+      "ui": {
+        "position": {
+          "x": 2400,
+          "y": 80
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false,
+        "placeholder": {
+          "x": 2400,
+          "y": 80
+        }
+      },
+      "display": {
+        "label": "notify",
+        "icon": "https://cloud.uipath.com/bdb730cc-64a3-4cd0-863e-610c55bdd91b/studio_/typecache/icons/160499b52f7cea190b530fe6f40da7ee03455a8d3fb72dd7f4f68d61e7865a3a.svg"
+      },
+      "model": {
+        "type": "bpmn:SendTask",
+        "serviceType": "Intsvc.ActivityExecution",
+        "bindings": {
+          "resource": "connection",
+          "resourceKey": "",
+          "values": [
+            {
+              "name": "uipath-microsoft-outlook365 connection",
+              "propertyAttribute": "ConnectionId"
+            },
+            {
+              "name": "FolderKey",
+              "propertyAttribute": "FolderKey"
+            }
+          ]
+        },
+        "context": [
+          {
+            "name": "connectorKey",
+            "type": "string",
+            "value": "uipath-microsoft-outlook365"
+          },
+          {
+            "name": "operation",
+            "type": "string"
+          },
+          {
+            "name": "objectName",
+            "value": "send-mail-v2",
+            "type": "string"
+          },
+          {
+            "name": "method",
+            "type": "string",
+            "value": "POST"
+          },
+          {
+            "name": "connection",
+            "type": "string",
+            "value": "<bindings.uipath-microsoft-outlook365 connection>"
+          },
+          {
+            "name": "folderKey",
+            "type": "string",
+            "value": "<bindings.FolderKey>"
+          },
+          {
+            "name": "activityConfigurationVersion",
+            "type": "string",
+            "value": "v1"
+          },
+          {
+            "name": "metadata",
+            "body": {
+              "telemetryData": {
+                "connectorKey": "uipath-microsoft-outlook365",
+                "connectorName": "Send Email"
+              },
+              "inputMetadata": {},
+              "errorState": {
+                "hasError": true
+              }
+            },
+            "type": "json"
+          }
+        ]
+      },
+      "outputs": {
+        "output": {
+          "type": "object",
+          "description": "The return value of the connector.",
+          "source": "=result.response",
+          "var": "output"
+        },
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "detail",
+              "category",
+              "status"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Error code as a string"
+              },
+              "message": {
+                "type": "string",
+                "description": "High-level error message"
+              },
+              "detail": {
+                "type": "string",
+                "description": "Detailed error description"
+              },
+              "category": {
+                "type": "string",
+                "description": "Error category"
+              },
+              "status": {
+                "type": "integer",
+                "description": "HTTP status code"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "inputs": {
+        "detail": {
+          "connector": "uipath-microsoft-outlook365",
+          "method": "POST",
+          "endpoint": "/hubs/productivity/send-mail-v2",
+          "objectName": "send-mail-v2",
+          "inputMetadata": {
+            "type": "multipart",
+            "multipart": {
+              "bodyFieldName": "body"
+            }
+          },
+          "errorState": {
+            "hasError": false
+          },
+          "telemetryData": {
+            "connectorKey": "uipath-microsoft-outlook365",
+            "connectorName": "Microsoft Outlook 365"
+          },
+          "configuration": "=jsonString:{\"essentialConfiguration\":{\"customFieldsRequestDetails\":null,\"executionType\":null,\"operation\":\"create\",\"packageVersion\":\"1.0.0\",\"connectorVersion\":null,\"unifiedTypesCompatible\":true,\"savedFilterTrees\":null,\"objectName\":\"send-mail-v2\",\"httpMethod\":\"POST\",\"instanceParameters\":{\"connectorKey\":\"uipath-microsoft-outlook365\",\"objectName\":\"send-mail-v2\",\"httpMethod\":\"POST\",\"activityType\":\"Curated\",\"version\":\"1.0.0\",\"supportsStreaming\":false,\"subType\":\"standard\"},\"path\":\"/hubs/productivity/send-mail-v2\"}}",
+          "uiPathActivityTypeId": "c7ce0a96-2091-3d94-b16f-706ebb1eb351",
+          "connectionId": "4222a81a-9ab5-45cc-8061-d45f76340300",
+          "connectionResourceId": "4222a81a-9ab5-45cc-8061-d45f76340300",
+          "connectionFolderKey": "12cde8d0-11dd-44e4-b2b7-7b7e6fb6b04d",
+          "bodyParameters": {
+            "message.body.contentType": "html",
+            "message.body.content": "=js:$vars.compose.output.html",
+            "saveToSentItems": true,
+            "message.toRecipients": "=js:$assets.notifyTo",
+            "message.subject": "=js:$vars.compose.output.subject"
+          },
+          "queryParameters": {
+            "saveAsDraft": false
+          },
+          "multipartParameters": [
+            {
+              "name": "file",
+              "dataType": "file"
+            },
+            {
+              "name": "body",
+              "dataType": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "end",
+      "type": "core.control.end",
+      "typeVersion": "1.0.0",
+      "ui": {
+        "position": {
+          "x": 2592,
+          "y": 80
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false,
+        "placeholder": {
+          "x": 2592,
+          "y": 80
+        }
+      },
+      "display": {
+        "label": "End",
+        "icon": "circle-check"
+      },
+      "model": {
+        "type": "bpmn:EndEvent"
+      },
+      "inputs": {},
+      "outputs": {
+        "files": {
+          "type": "array",
+          "description": "",
+          "source": {
+            "type": "jsExpression",
+            "expression": "$vars.files",
+            "fieldType": "array"
+          },
+          "var": "files"
+        },
+        "results": {
+          "type": "array",
+          "description": "",
+          "source": {
+            "type": "jsExpression",
+            "expression": "$vars.results",
+            "fieldType": "array"
+          },
+          "var": "results"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_0",
+      "sourceNodeId": "start",
+      "sourcePort": "output",
+      "targetNodeId": "readEmail",
+      "targetPort": "input"
+    },
+    {
+      "id": "edge_1",
+      "sourceNodeId": "readEmail",
+      "sourcePort": "success",
+      "targetNodeId": "download",
+      "targetPort": "input"
+    },
+    {
+      "id": "edge_2",
+      "sourceNodeId": "download",
+      "sourcePort": "output",
+      "targetNodeId": "archive",
+      "targetPort": "input"
+    },
+    {
+      "id": "edge_3",
+      "sourceNodeId": "archive",
+      "sourcePort": "output",
+      "targetNodeId": "extract",
+      "targetPort": "input"
+    },
+    {
+      "id": "edge_4",
+      "sourceNodeId": "extract",
+      "sourcePort": "output",
+      "targetNodeId": "prepare",
+      "targetPort": "input"
+    },
+    {
+      "id": "edge_5",
+      "sourceNodeId": "prepare",
+      "sourcePort": "success",
+      "targetNodeId": "eachIdea",
+      "targetPort": "input"
+    },
+    {
+      "id": "edge_6",
+      "sourceNodeId": "eachIdea",
+      "sourcePort": "start",
+      "targetNodeId": "save",
+      "targetPort": "input"
+    },
+    {
+      "id": "edge_7",
+      "sourceNodeId": "save",
+      "sourcePort": "output",
+      "targetNodeId": "assess",
+      "targetPort": "input"
+    },
+    {
+      "id": "edge_8",
+      "sourceNodeId": "assess",
+      "sourcePort": "error",
+      "targetNodeId": "markFailed",
+      "targetPort": "input"
+    },
+    {
+      "id": "edge_9",
+      "sourceNodeId": "markFailed",
+      "sourcePort": "output",
+      "targetNodeId": "eachIdea",
+      "targetPort": "continue"
+    },
+    {
+      "id": "edge_10",
+      "sourceNodeId": "assess",
+      "sourcePort": "output",
+      "targetNodeId": "saveAssessment",
+      "targetPort": "input"
+    },
+    {
+      "id": "edge_11",
+      "sourceNodeId": "saveAssessment",
+      "sourcePort": "output",
+      "targetNodeId": "eachIdea",
+      "targetPort": "continue"
+    },
+    {
+      "id": "edge_12",
+      "sourceNodeId": "eachIdea",
+      "sourcePort": "success",
+      "targetNodeId": "compose",
+      "targetPort": "input"
+    },
+    {
+      "id": "edge_13",
+      "sourceNodeId": "compose",
+      "sourcePort": "success",
+      "targetNodeId": "notify",
+      "targetPort": "input"
+    },
+    {
+      "id": "edge_14",
+      "sourceNodeId": "notify",
+      "sourcePort": "output",
+      "targetNodeId": "end",
+      "targetPort": "input"
+    },
+    {
+      "id": "edge_15",
+      "sourceNodeId": "download",
+      "sourcePort": "error",
+      "targetNodeId": "archive",
+      "targetPort": "input"
+    },
+    {
+      "id": "edge_16",
+      "sourceNodeId": "archive",
+      "sourcePort": "error",
+      "targetNodeId": "extract",
+      "targetPort": "input"
+    }
+  ],
+  "definitions": [
+    {
+      "nodeType": "uipath.connector.trigger.uipath-microsoft-outlook365.email-received",
+      "version": "1.0.0",
+      "category": "trigger.113595",
+      "tags": [
+        "connector",
+        "trigger",
+        "Trigger.Integrated"
+      ],
+      "sortOrder": 520,
+      "description": "Triggers when an e-mail is received in your Inbox.",
+      "display": {
+        "label": "Email Received",
+        "description": "Triggers when an e-mail is received in your Inbox.",
+        "icon": "https://cloud.uipath.com/bdb730cc-64a3-4cd0-863e-610c55bdd91b/studio_/typecache/icons/160499b52f7cea190b530fe6f40da7ee03455a8d3fb72dd7f4f68d61e7865a3a.svg",
+        "sourceDisplayName": "Microsoft Outlook 365",
+        "shape": "circle"
+      },
+      "handleConfiguration": [
+        {
+          "position": "right",
+          "handles": [
+            {
+              "id": "output",
+              "type": "source",
+              "handleType": "output",
+              "showButton": true,
+              "constraints": {
+                "forbiddenTargetCategories": [
+                  "trigger"
+                ]
+              }
+            }
+          ],
+          "visible": true
+        }
+      ],
+      "model": {
+        "type": "bpmn:StartEvent",
+        "entryPointId": true,
+        "serviceType": "Intsvc.EventTrigger",
+        "eventDefinition": "bpmn:MessageEventDefinition",
+        "bindings": {
+          "resource": "connection",
+          "resourceKey": "",
+          "values": [
+            {
+              "name": "uipath-microsoft-outlook365 connection",
+              "propertyAttribute": "ConnectionId"
+            },
+            {
+              "name": "FolderKey",
+              "propertyAttribute": "FolderKey"
+            }
+          ]
+        },
+        "context": [
+          {
+            "name": "connectorKey",
+            "type": "string",
+            "value": "uipath-microsoft-outlook365"
+          },
+          {
+            "name": "operation",
+            "value": "EMAIL_RECEIVED",
+            "type": "string"
+          },
+          {
+            "name": "objectName",
+            "value": "Message",
+            "type": "string"
+          },
+          {
+            "name": "method",
+            "type": "string"
+          },
+          {
+            "name": "connection",
+            "type": "string",
+            "value": "<bindings.uipath-microsoft-outlook365 connection>"
+          },
+          {
+            "name": "folderKey",
+            "type": "string",
+            "value": "<bindings.FolderKey>"
+          },
+          {
+            "name": "activityConfigurationVersion",
+            "type": "string",
+            "value": "v1"
+          },
+          {
+            "name": "metadata",
+            "body": {
+              "telemetryData": {
+                "connectorKey": "uipath-microsoft-outlook365",
+                "connectorName": "Email Received"
+              },
+              "inputMetadata": {},
+              "errorState": {
+                "hasError": true
+              }
+            },
+            "type": "json"
+          }
+        ]
+      },
+      "form": {
+        "id": "connector-properties",
+        "title": "Connector configuration",
+        "sections": [
+          {
+            "id": "connector",
+            "title": "Connector",
+            "collapsible": true,
+            "defaultExpanded": true,
+            "fields": [
+              {
+                "label": "",
+                "name": "inputs.detail",
+                "type": "custom",
+                "component": "dap-config",
+                "componentProps": {
+                  "connectorDetail": {
+                    "type": "Integrated",
+                    "packageId": "113595",
+                    "svgIconUrl": "icons/160499b52f7cea190b530fe6f40da7ee03455a8d3fb72dd7f4f68d61e7865a3a.svg",
+                    "displayName": "Email Received",
+                    "assemblyQualifiedName": "UiPath.IntegrationService.Activities.Runtime.Activities.ConnectorTriggerActivity, UiPath.IntegrationService.Activities.Runtime, Version=1.36.0.0, Culture=neutral, PublicKeyToken=null",
+                    "description": "Triggers when an e-mail is received in your Inbox.",
+                    "category": "Microsoft Outlook 365.Triggers",
+                    "activityColor": "#E56D5C",
+                    "configuration": "{\"connectorKey\":\"uipath-microsoft-outlook365\",\"objectName\":\"Message\",\"activityType\":\"CuratedTrigger\",\"version\":\"1.0.0\",\"eventOperation\":\"EMAIL_RECEIVED\",\"eventMode\":\"polling\",\"supportsStreaming\":false}",
+                    "uiPathActivityTypeId": "d76ca053-6e7e-3472-b98c-3094b802d83c",
+                    "isExperimental": false,
+                    "helpUrlTemplate": "https://docs.uipath.com/{0}/activities/other/latest/integration-service/uipath-microsoft-outlook365-Email-Received",
+                    "isEnabled": true,
+                    "targetPlatform": "CrossPlatform",
+                    "isAdvanced": false,
+                    "isRestricted": false,
+                    "hasWpfOnlyDesigner": false,
+                    "tags": [
+                      "Trigger.Integrated"
+                    ]
+                  },
+                  "isWaitForTrigger": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "inputDefinition": {},
+      "outputDefinition": {
+        "output": {
+          "type": "object",
+          "description": "The return value of the connector trigger.",
+          "source": "=result.response",
+          "var": "output"
+        }
+      },
+      "runtimeConstraints": {
+        "include": [
+          "maestro",
+          "api-function"
+        ]
+      },
+      "eventParameters": {
+        "fields": [
+          {
+            "name": "parentFolderId",
+            "displayName": "Email folder",
+            "description": "Email folder",
+            "required": true,
+            "reference": {
+              "objectName": "MailFolder",
+              "lookupNames": [
+                "displayName"
+              ],
+              "lookupValue": "id",
+              "path": "/MailFolders",
+              "childPath": "/MailFolders?parentFolderId={id}",
+              "hydration": {
+                "url": "/MailFolders/{id}",
+                "method": "GETBYID"
+              }
+            },
+            "type": "string",
+            "dataType": "string",
+            "bucket": "event"
+          },
+          {
+            "name": "bodyFormat",
+            "bucket": "query",
+            "displayName": "Email body format",
+            "description": "Pick a smaller option if large emails cause trigger failures. Your emails in Outlook are unaffected.",
+            "required": false,
+            "type": "string",
+            "dataType": "string"
+          }
+        ]
+      },
+      "filterFields": {
+        "fields": [
+          {
+            "name": "parentFolderId",
+            "displayName": "Email folder",
+            "reference": {
+              "objectName": "MailFolder",
+              "lookupNames": [
+                "displayName"
+              ],
+              "lookupValue": "id",
+              "path": "/MailFolders",
+              "childPath": "/MailFolders?parentFolderId={id}",
+              "hydration": {
+                "url": "/MailFolders/{id}",
+                "method": "GETBYID"
+              }
+            },
+            "type": "string",
+            "dataType": "string"
+          },
+          {
+            "name": "subject",
+            "displayName": "Subject",
+            "type": "string",
+            "dataType": "string"
+          },
+          {
+            "name": "parentFolderName",
+            "displayName": "Email folder name",
+            "reference": {
+              "objectName": "MailFolder",
+              "lookupNames": [
+                "displayName"
+              ],
+              "lookupValue": "displayName",
+              "path": "/MailFolders",
+              "childPath": "/MailFolders?parentFolderId={id}"
+            },
+            "type": "string",
+            "dataType": "string"
+          },
+          {
+            "name": "importance",
+            "displayName": "Importance",
+            "type": "string",
+            "dataType": "string"
+          },
+          {
+            "name": "isRead",
+            "displayName": "Is read",
+            "type": "boolean",
+            "dataType": "boolean"
+          },
+          {
+            "name": "categories[*]",
+            "displayName": "Category",
+            "type": "string",
+            "dataType": "string"
+          },
+          {
+            "name": "body.content",
+            "displayName": "Body content",
+            "type": "string",
+            "dataType": "string"
+          },
+          {
+            "name": "inferenceClassification",
+            "displayName": "Inference classification",
+            "type": "string",
+            "dataType": "string"
+          },
+          {
+            "name": "toRecipients[*].emailAddress.address",
+            "displayName": "To",
+            "type": "string",
+            "dataType": "string"
+          },
+          {
+            "name": "hasAttachments",
+            "displayName": "Has attachments",
+            "type": "boolean",
+            "dataType": "boolean"
+          },
+          {
+            "name": "ccRecipients[*].emailAddress.address",
+            "displayName": "CC (email)",
+            "type": "string",
+            "dataType": "string"
+          },
+          {
+            "name": "from.emailAddress.address",
+            "displayName": "From (email)",
+            "type": "string",
+            "dataType": "string"
+          },
+          {
+            "name": "conversationId",
+            "displayName": "Conversation ID",
+            "type": "string",
+            "dataType": "string"
+          },
+          {
+            "name": "bccRecipients[*].emailAddress.address",
+            "displayName": "BCC (email)",
+            "type": "string",
+            "dataType": "string"
+          },
+          {
+            "name": "sender.emailAddress.address",
+            "displayName": "Sender email address",
+            "type": "string",
+            "dataType": "string"
+          }
+        ]
+      },
+      "eventMode": "polling",
+      "byoaConnection": false,
+      "isWebhookUrlVisible": false
+    },
+    {
+      "nodeType": "core.action.script",
+      "version": "1.0.0",
+      "category": "data-operations",
+      "tags": [
+        "code",
+        "javascript",
+        "python"
+      ],
+      "sortOrder": 35,
+      "supportsErrorHandling": true,
+      "display": {
+        "label": "Script",
+        "icon": "code",
+        "iconBackground": "linear-gradient(225deg, #FAFAFB 0%, #ECEDEF 100%)",
+        "iconBackgroundDark": "linear-gradient(225deg, #526069 0%, rgba(50, 60, 66, 0.6) 100%)"
+      },
+      "handleConfiguration": [
+        {
+          "position": "left",
+          "handles": [
+            {
+              "id": "input",
+              "type": "target",
+              "handleType": "input"
+            }
+          ]
+        },
+        {
+          "position": "right",
+          "handles": [
+            {
+              "id": "success",
+              "type": "source",
+              "handleType": "output"
+            },
+            {
+              "id": "error",
+              "label": "Error",
+              "type": "source",
+              "handleType": "output",
+              "visible": "{inputs.errorHandlingEnabled}",
+              "constraints": {
+                "maxConnections": 1
+              }
+            }
+          ]
+        }
+      ],
+      "debug": {
+        "runtime": "clientScript"
+      },
+      "model": {
+        "type": "bpmn:ScriptTask"
+      },
+      "inputDefinition": {
+        "type": "object",
+        "properties": {
+          "script": {
+            "type": "string",
+            "minLength": 1,
+            "errorMessage": "A script function is required",
+            "validationSeverity": "warning"
+          }
+        },
+        "required": [
+          "script"
+        ]
+      },
+      "inputDefaults": {
+        "script": ""
+      },
+      "outputDefinition": {
+        "output": {
+          "type": "object",
+          "description": "The return value of the script",
+          "source": "=result.response",
+          "var": "output"
+        },
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "detail",
+              "category",
+              "status"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Error code as a string"
+              },
+              "message": {
+                "type": "string",
+                "description": "High-level error message"
+              },
+              "detail": {
+                "type": "string",
+                "description": "Detailed error description"
+              },
+              "category": {
+                "type": "string",
+                "description": "Error category"
+              },
+              "status": {
+                "type": "integer",
+                "description": "HTTP status code"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "form": {
+        "id": "script-properties",
+        "title": "Script configuration",
+        "sections": [
+          {
+            "id": "script",
+            "title": "Script",
+            "collapsible": true,
+            "defaultExpanded": true,
+            "fields": [
+              {
+                "name": "inputs.script",
+                "type": "custom",
+                "component": "script-editor",
+                "componentProps": {
+                  "language": "javascript",
+                  "returnType": "any",
+                  "validationMode": "script",
+                  "minHeight": 200,
+                  "placeholder": " // Return an object with your result\nreturn {\n  message: \"Web request response\",\n  data: $vars.httpRequest1.output\n                  };"
+                },
+                "label": "Code",
+                "description": "JavaScript expression that returns a result object"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeType": "uipath.connector.uipath-microsoft-outlook365.download-email-attachment",
+      "version": "1.0.0",
+      "category": "connector.113595",
+      "tags": [
+        "connector",
+        "activity",
+        "API.File.Download"
+      ],
+      "sortOrder": 520,
+      "supportsErrorHandling": true,
+      "description": "Downloads an attachment from an email message",
+      "display": {
+        "label": "Download Email Attachment",
+        "description": "Downloads an attachment from an email message",
+        "icon": "https://cloud.uipath.com/bdb730cc-64a3-4cd0-863e-610c55bdd91b/studio_/typecache/icons/160499b52f7cea190b530fe6f40da7ee03455a8d3fb72dd7f4f68d61e7865a3a.svg",
+        "sourceDisplayName": "Microsoft Outlook 365"
+      },
+      "handleConfiguration": [
+        {
+          "position": "left",
+          "handles": [
+            {
+              "id": "input",
+              "type": "target",
+              "handleType": "input",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "position": "right",
+          "handles": [
+            {
+              "id": "output",
+              "type": "source",
+              "handleType": "output",
+              "label": ""
+            },
+            {
+              "id": "error",
+              "label": "Error",
+              "type": "source",
+              "handleType": "output",
+              "visible": "{inputs.errorHandlingEnabled}",
+              "constraints": {
+                "maxConnections": 1
+              }
+            }
+          ]
+        },
+        {
+          "position": "top",
+          "customPositionAndOffsets": {
+            "right": 36,
+            "width": 22
+          },
+          "handles": [
+            {
+              "id": "timeout",
+              "label": "Timeout",
+              "type": "source",
+              "handleType": "output",
+              "visible": "{inputs.timeLimitEnabled}",
+              "labelVisibility": "hover"
+            }
+          ],
+          "visible": true
+        }
+      ],
+      "model": {
+        "type": "bpmn:SendTask",
+        "serviceType": "Intsvc.ActivityExecution",
+        "bindings": {
+          "resource": "connection",
+          "resourceKey": "",
+          "values": [
+            {
+              "name": "uipath-microsoft-outlook365 connection",
+              "propertyAttribute": "ConnectionId"
+            },
+            {
+              "name": "FolderKey",
+              "propertyAttribute": "FolderKey"
+            }
+          ]
+        },
+        "context": [
+          {
+            "name": "connectorKey",
+            "type": "string",
+            "value": "uipath-microsoft-outlook365"
+          },
+          {
+            "name": "operation",
+            "type": "string"
+          },
+          {
+            "name": "objectName",
+            "value": "DownloadAttachment",
+            "type": "string"
+          },
+          {
+            "name": "method",
+            "type": "string",
+            "value": "GETBYID"
+          },
+          {
+            "name": "connection",
+            "type": "string",
+            "value": "<bindings.uipath-microsoft-outlook365 connection>"
+          },
+          {
+            "name": "folderKey",
+            "type": "string",
+            "value": "<bindings.FolderKey>"
+          },
+          {
+            "name": "activityConfigurationVersion",
+            "type": "string",
+            "value": "v1"
+          },
+          {
+            "name": "metadata",
+            "body": {
+              "telemetryData": {
+                "connectorKey": "uipath-microsoft-outlook365",
+                "connectorName": "Download Email Attachment"
+              },
+              "inputMetadata": {},
+              "errorState": {
+                "hasError": true
+              }
+            },
+            "type": "json"
+          }
+        ]
+      },
+      "form": {
+        "id": "connector-properties",
+        "title": "Connector configuration",
+        "sections": [
+          {
+            "id": "connector",
+            "title": "Connector",
+            "collapsible": true,
+            "defaultExpanded": true,
+            "fields": [
+              {
+                "label": "",
+                "name": "inputs.detail",
+                "type": "custom",
+                "component": "dap-config",
+                "componentProps": {
+                  "connectorDetail": {
+                    "isAppActivity": false,
+                    "packageId": "113595",
+                    "svgIconUrl": "icons/160499b52f7cea190b530fe6f40da7ee03455a8d3fb72dd7f4f68d61e7865a3a.svg",
+                    "displayName": "Download Email Attachment",
+                    "assemblyQualifiedName": "UiPath.IntegrationService.Activities.Runtime.Activities.ConnectorActivity, UiPath.IntegrationService.Activities.Runtime, Version=1.36.0.0, Culture=neutral, PublicKeyToken=null",
+                    "description": "Downloads an attachment from an email message",
+                    "category": "",
+                    "activityColor": "#E56D5C",
+                    "configuration": "{\"connectorKey\":\"uipath-microsoft-outlook365\",\"objectName\":\"DownloadAttachment\",\"httpMethod\":\"GETBYID\",\"activityType\":\"Curated\",\"version\":\"1.0.0\",\"supportsStreaming\":false,\"subType\":\"standard\"}",
+                    "uiPathActivityTypeId": "6c474b91-affe-3869-9a49-f55e464b6b77",
+                    "isExperimental": false,
+                    "helpUrlTemplate": "https://docs.uipath.com/{0}/activities/other/latest/integration-service/uipath-microsoft-outlook365-Download-Email-Attachment",
+                    "isEnabled": true,
+                    "targetPlatform": "CrossPlatform",
+                    "isAdvanced": false,
+                    "isRestricted": false,
+                    "hasWpfOnlyDesigner": false,
+                    "tags": [
+                      "API.File.Download"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "inputDefinition": {
+        "fields": [
+          {
+            "name": "fileName",
+            "type": "string",
+            "required": false,
+            "description": "Download only the attachment whose name matches the specified pattern. Multiple filename patterns should be separated by a vertical bar ('|') character. A pattern may contain the wildcard character ('*'), which matches zero or more characters (eg. *.xlsx or file1.pdf or fi*.pdf|*.docx)",
+            "displayName": "Filter by filename"
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "required": true,
+            "description": "The ID of the email from which you want to download the attachment",
+            "displayName": "Email ID"
+          },
+          {
+            "name": "attachmentId",
+            "type": "string",
+            "required": false,
+            "description": "The ID of the attachment to download, as returned by List Email Attachments. Use this to pick an exact attachment when several share the same name. When provided, the filename filter is ignored; the exclude inline attachments option still applies",
+            "displayName": "Attachment ID"
+          },
+          {
+            "name": "excludeInlineAttachments",
+            "type": "boolean",
+            "required": false,
+            "description": "Indicates whether to exclude the inline attachments, i.e. attachments embedded in the email body",
+            "displayName": "Exclude inline attachments"
+          }
+        ]
+      },
+      "inputDefaults": {},
+      "outputDefinition": {
+        "output": {
+          "type": "file",
+          "description": "The return value of the connector.",
+          "source": "=result.response",
+          "var": "output"
+        },
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "detail",
+              "category",
+              "status"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Error code as a string"
+              },
+              "message": {
+                "type": "string",
+                "description": "High-level error message"
+              },
+              "detail": {
+                "type": "string",
+                "description": "Detailed error description"
+              },
+              "category": {
+                "type": "string",
+                "description": "Error category"
+              },
+              "status": {
+                "type": "integer",
+                "description": "HTTP status code"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "debug": {
+        "runtime": "bpmnEngine"
+      },
+      "runtimeConstraints": {
+        "include": [
+          "maestro",
+          "api-function"
+        ]
+      }
+    },
+    {
+      "nodeType": "uipath.connector.uipath-microsoft-outlook365.move-email",
+      "version": "1.0.0",
+      "category": "connector.113595",
+      "tags": [
+        "connector",
+        "activity"
+      ],
+      "sortOrder": 520,
+      "supportsErrorHandling": true,
+      "description": "Move an email to a specified folder",
+      "display": {
+        "label": "Move Email",
+        "description": "Move an email to a specified folder",
+        "icon": "https://cloud.uipath.com/bdb730cc-64a3-4cd0-863e-610c55bdd91b/studio_/typecache/icons/160499b52f7cea190b530fe6f40da7ee03455a8d3fb72dd7f4f68d61e7865a3a.svg",
+        "sourceDisplayName": "Microsoft Outlook 365"
+      },
+      "handleConfiguration": [
+        {
+          "position": "left",
+          "handles": [
+            {
+              "id": "input",
+              "type": "target",
+              "handleType": "input",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "position": "right",
+          "handles": [
+            {
+              "id": "output",
+              "type": "source",
+              "handleType": "output",
+              "label": ""
+            },
+            {
+              "id": "error",
+              "label": "Error",
+              "type": "source",
+              "handleType": "output",
+              "visible": "{inputs.errorHandlingEnabled}",
+              "constraints": {
+                "maxConnections": 1
+              }
+            }
+          ]
+        },
+        {
+          "position": "top",
+          "customPositionAndOffsets": {
+            "right": 36,
+            "width": 22
+          },
+          "handles": [
+            {
+              "id": "timeout",
+              "label": "Timeout",
+              "type": "source",
+              "handleType": "output",
+              "visible": "{inputs.timeLimitEnabled}",
+              "labelVisibility": "hover"
+            }
+          ],
+          "visible": true
+        }
+      ],
+      "model": {
+        "type": "bpmn:SendTask",
+        "serviceType": "Intsvc.ActivityExecution",
+        "bindings": {
+          "resource": "connection",
+          "resourceKey": "",
+          "values": [
+            {
+              "name": "uipath-microsoft-outlook365 connection",
+              "propertyAttribute": "ConnectionId"
+            },
+            {
+              "name": "FolderKey",
+              "propertyAttribute": "FolderKey"
+            }
+          ]
+        },
+        "context": [
+          {
+            "name": "connectorKey",
+            "type": "string",
+            "value": "uipath-microsoft-outlook365"
+          },
+          {
+            "name": "operation",
+            "type": "string"
+          },
+          {
+            "name": "objectName",
+            "value": "MoveEmail",
+            "type": "string"
+          },
+          {
+            "name": "method",
+            "type": "string",
+            "value": "POST"
+          },
+          {
+            "name": "connection",
+            "type": "string",
+            "value": "<bindings.uipath-microsoft-outlook365 connection>"
+          },
+          {
+            "name": "folderKey",
+            "type": "string",
+            "value": "<bindings.FolderKey>"
+          },
+          {
+            "name": "activityConfigurationVersion",
+            "type": "string",
+            "value": "v1"
+          },
+          {
+            "name": "metadata",
+            "body": {
+              "telemetryData": {
+                "connectorKey": "uipath-microsoft-outlook365",
+                "connectorName": "Move Email"
+              },
+              "inputMetadata": {},
+              "errorState": {
+                "hasError": true
+              }
+            },
+            "type": "json"
+          }
+        ]
+      },
+      "form": {
+        "id": "connector-properties",
+        "title": "Connector configuration",
+        "sections": [
+          {
+            "id": "connector",
+            "title": "Connector",
+            "collapsible": true,
+            "defaultExpanded": true,
+            "fields": [
+              {
+                "label": "",
+                "name": "inputs.detail",
+                "type": "custom",
+                "component": "dap-config",
+                "componentProps": {
+                  "connectorDetail": {
+                    "isAppActivity": false,
+                    "packageId": "113595",
+                    "svgIconUrl": "icons/160499b52f7cea190b530fe6f40da7ee03455a8d3fb72dd7f4f68d61e7865a3a.svg",
+                    "displayName": "Move Email",
+                    "assemblyQualifiedName": "UiPath.IntegrationService.Activities.Runtime.Activities.ConnectorActivity, UiPath.IntegrationService.Activities.Runtime, Version=1.36.0.0, Culture=neutral, PublicKeyToken=null",
+                    "description": "Move an email to a specified folder",
+                    "category": "",
+                    "activityColor": "#E56D5C",
+                    "configuration": "{\"connectorKey\":\"uipath-microsoft-outlook365\",\"objectName\":\"MoveEmail\",\"httpMethod\":\"POST\",\"activityType\":\"Curated\",\"version\":\"1.0.0\",\"supportsStreaming\":false,\"subType\":\"standard\"}",
+                    "uiPathActivityTypeId": "2e4e42a0-4976-393e-90f9-6aca683816b5",
+                    "isExperimental": false,
+                    "helpUrlTemplate": "https://docs.uipath.com/{0}/activities/other/latest/integration-service/uipath-microsoft-outlook365-Move-Email",
+                    "isEnabled": true,
+                    "targetPlatform": "CrossPlatform",
+                    "isAdvanced": false,
+                    "isRestricted": false,
+                    "hasWpfOnlyDesigner": false,
+                    "tags": [
+                      ""
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "inputDefinition": {
+        "fields": [
+          {
+            "name": "destinationId",
+            "type": "string",
+            "displayName": "To email folder",
+            "description": "The folder where to move the email",
+            "reference": {
+              "objectName": "MailFolder",
+              "lookupNames": [
+                "displayName"
+              ],
+              "lookupValue": "id",
+              "path": "/MailFolders",
+              "childPath": "/MailFolders?parentFolderId={id}",
+              "hydration": {
+                "url": "/MailFolders/{id}",
+                "method": "GETBYID"
+              }
+            },
+            "required": true
+          }
+        ]
+      },
+      "inputDefaults": {},
+      "outputDefinition": {
+        "output": {
+          "type": "object",
+          "description": "The return value of the connector.",
+          "source": "=result.response",
+          "var": "output"
+        },
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "detail",
+              "category",
+              "status"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Error code as a string"
+              },
+              "message": {
+                "type": "string",
+                "description": "High-level error message"
+              },
+              "detail": {
+                "type": "string",
+                "description": "Detailed error description"
+              },
+              "category": {
+                "type": "string",
+                "description": "Error category"
+              },
+              "status": {
+                "type": "integer",
+                "description": "HTTP status code"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "debug": {
+        "runtime": "bpmnEngine"
+      },
+      "runtimeConstraints": {
+        "include": [
+          "maestro",
+          "api-function"
+        ]
+      }
+    },
+    {
+      "nodeType": "uipath.core.agent.cecff2aa-9cfe-49ff-b9da-c96625b0a29b",
+      "version": "1.0.0",
+      "category": "agent",
+      "runtimeConstraints": {
+        "exclude": [
+          "api-function"
+        ]
+      },
+      "description": "(In-solution) DiscoveryTranscriptExtractor",
+      "tags": [
+        "in-solution",
+        "local"
+      ],
+      "sortOrder": 510,
+      "supportsErrorHandling": true,
+      "display": {
+        "label": "DiscoveryTranscriptExtractor",
+        "icon": "autonomous-agent"
+      },
+      "handleConfiguration": [
+        {
+          "position": "left",
+          "handles": [
+            {
+              "id": "input",
+              "type": "target",
+              "handleType": "input"
+            }
+          ]
+        },
+        {
+          "position": "right",
+          "handles": [
+            {
+              "id": "output",
+              "type": "source",
+              "handleType": "output"
+            }
+          ]
+        }
+      ],
+      "toolbarExtensions": {
+        "design": {
+          "actions": [
+            {
+              "id": "open-workflow",
+              "icon": "external-link",
+              "label": "Open"
+            }
+          ]
+        }
+      },
+      "projectId": "698e4ea6-41ba-4109-991d-3976ba2e5d53",
+      "model": {
+        "type": "bpmn:ServiceTask",
+        "serviceType": "Orchestrator.StartAgentJob",
+        "version": "v2",
+        "bindings": {
+          "resource": "process",
+          "resourceSubType": "Agent",
+          "resourceKey": "cecff2aa-9cfe-49ff-b9da-c96625b0a29b",
+          "orchestratorType": "agent",
+          "values": [
+            {
+              "name": "name",
+              "propertyAttribute": "name",
+              "default": "DiscoveryTranscriptExtractor"
+            },
+            {
+              "name": "folderPath",
+              "propertyAttribute": "folderPath",
+              "default": ""
+            }
+          ]
+        },
+        "projectId": "698e4ea6-41ba-4109-991d-3976ba2e5d53",
+        "projectName": "DiscoveryTranscriptExtractor",
+        "isInSolution": true,
+        "context": [
+          {
+            "name": "name",
+            "type": "string",
+            "value": "<bindings.name>"
+          },
+          {
+            "name": "folderPath",
+            "type": "string",
+            "value": "<bindings.folderPath>"
+          },
+          {
+            "name": "_label",
+            "type": "string",
+            "value": "DiscoveryTranscriptExtractor"
+          }
+        ]
+      },
+      "inputDefinition": {
+        "type": "object",
+        "properties": {
+          "emailSubject": {
+            "type": "string"
+          },
+          "emailFrom": {
+            "type": "string"
+          },
+          "emailBody": {
+            "type": "string"
+          },
+          "attachments": {
+            "type": "string"
+          }
+        }
+      },
+      "inputDefaults": {
+        "emailSubject": "",
+        "emailFrom": "",
+        "emailBody": "",
+        "attachments": ""
+      },
+      "outputDefinition": {
+        "output": {
+          "type": "object",
+          "source": "=this",
+          "var": "output",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "kyc": {
+                "type": "object"
+              },
+              "meetingSummary": {
+                "type": "string"
+              },
+              "ideas": {
+                "type": "array"
+              },
+              "discoveryReport": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error"
+        }
+      },
+      "debug": {
+        "runtime": "bpmnEngine"
+      }
+    },
+    {
+      "nodeType": "core.logic.loop",
+      "supportsErrorHandling": true,
+      "version": "2.4",
+      "category": "control-flow",
+      "description": "Iterate over a collection of items",
+      "tags": [
+        "control-flow",
+        "loop",
+        "iteration"
+      ],
+      "sortOrder": 20,
+      "display": {
+        "label": "Loop",
+        "icon": "repeat",
+        "shape": "container",
+        "description": "Execute a sequence of actions repeatedly for each item in a collection"
+      },
+      "handleConfiguration": [
+        {
+          "position": "left",
+          "boundary": "outer",
+          "handles": [
+            {
+              "id": "input",
+              "type": "target",
+              "handleType": "input"
+            }
+          ]
+        },
+        {
+          "position": "right",
+          "boundary": "outer",
+          "handles": [
+            {
+              "id": "success",
+              "type": "source",
+              "handleType": "output"
+            },
+            {
+              "id": "error",
+              "label": "Error",
+              "type": "source",
+              "handleType": "output",
+              "visible": "{inputs.errorHandlingEnabled}",
+              "constraints": {
+                "maxConnections": 1
+              }
+            }
+          ]
+        },
+        {
+          "position": "left",
+          "boundary": "inner",
+          "handles": [
+            {
+              "id": "start",
+              "label": "start",
+              "type": "source",
+              "handleType": "output"
+            }
+          ]
+        },
+        {
+          "position": "right",
+          "boundary": "inner",
+          "handles": [
+            {
+              "id": "continue",
+              "label": "continue",
+              "type": "target",
+              "handleType": "input"
+            },
+            {
+              "id": "break",
+              "label": "break",
+              "type": "target",
+              "handleType": "input",
+              "visible": "inputs.breakEnabled"
+            }
+          ]
+        }
+      ],
+      "model": {
+        "type": "bpmn:SubProcess"
+      },
+      "inputDefinition": {
+        "type": "object",
+        "properties": {
+          "collection": {
+            "type": "array"
+          },
+          "parallel": {
+            "type": "boolean"
+          },
+          "completionCondition": {
+            "type": "string"
+          },
+          "breakEnabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "collection"
+        ]
+      },
+      "inputDefaults": {
+        "collection": [],
+        "parallel": false,
+        "completionCondition": "",
+        "breakEnabled": false
+      },
+      "outputDefinition": {
+        "currentItem": {
+          "type": "any",
+          "description": "The current item being iterated in the loop",
+          "source": "=loopContext.currentItem",
+          "var": "currentItem",
+          "scope": "internal"
+        },
+        "currentIteration": {
+          "type": "number",
+          "description": "The current iteration number (1-based)",
+          "source": "=loopContext.currentIteration",
+          "var": "currentIteration",
+          "scope": "internal"
+        },
+        "collection": {
+          "type": "array",
+          "description": "The collection being iterated over",
+          "source": "=loopContext.collection",
+          "var": "collection",
+          "scope": "internal"
+        },
+        "output": {
+          "type": "array",
+          "description": "Aggregated results from all loop iterations",
+          "source": "=loopContext.output",
+          "var": "output",
+          "scope": "external"
+        },
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "detail",
+              "category",
+              "status"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Error code as a string"
+              },
+              "message": {
+                "type": "string",
+                "description": "High-level error message"
+              },
+              "detail": {
+                "type": "string",
+                "description": "Detailed error description"
+              },
+              "category": {
+                "type": "string",
+                "description": "Error category"
+              },
+              "status": {
+                "type": "integer",
+                "description": "HTTP status code"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "form": {
+        "id": "loop-properties",
+        "title": "Loop configuration",
+        "sections": [
+          {
+            "id": "iteration",
+            "title": "Iteration",
+            "fields": [
+              {
+                "name": "inputs.collection",
+                "type": "custom",
+                "component": "code-editor",
+                "label": "Collection",
+                "description": "The loop runs once for each item in this array or collection.",
+                "componentProps": {
+                  "singleLine": true,
+                  "mode": "expression",
+                  "toggleable": false,
+                  "placeholder": "$vars.scriptTask1.output",
+                  "showVariableButton": true,
+                  "language": "javascript",
+                  "expectedType": "array",
+                  "validationMode": "expression"
+                }
+              },
+              {
+                "name": "inputs.parallel",
+                "type": "switch",
+                "label": "Parallel",
+                "description": "The loop runs iterations at the same time."
+              },
+              {
+                "name": "inputs.completionCondition",
+                "type": "custom",
+                "component": "code-editor",
+                "label": "Break on condition",
+                "description": "The loop exits early when this condition becomes true after an iteration completes.",
+                "componentProps": {
+                  "singleLine": true,
+                  "mode": "expression",
+                  "toggleable": false,
+                  "placeholder": "$vars.processedCount >= 5",
+                  "showVariableButton": true,
+                  "alwaysIncludeSelf": true,
+                  "returnType": "boolean",
+                  "validationMode": "expression",
+                  "language": "javascript"
+                }
+              },
+              {
+                "name": "inputs.breakEnabled",
+                "type": "switch",
+                "label": "Show break handle",
+                "description": "Nodes inside the loop can exit through a break handle."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeType": "core.datafabric.create",
+      "version": "1.3",
+      "category": "data",
+      "description": "Create an entity record in Data Fabric",
+      "tags": [
+        "datafabric",
+        "entity",
+        "data",
+        "create",
+        "insert",
+        "write"
+      ],
+      "sortOrder": 37,
+      "display": {
+        "label": "Create entity record",
+        "icon": "layers-arrow-up-right"
+      },
+      "handleConfiguration": [
+        {
+          "position": "left",
+          "handles": [
+            {
+              "id": "input",
+              "type": "target",
+              "handleType": "input"
+            }
+          ]
+        },
+        {
+          "position": "right",
+          "handles": [
+            {
+              "id": "output",
+              "type": "source",
+              "handleType": "output"
+            }
+          ]
+        }
+      ],
+      "model": {
+        "type": "bpmn:Task",
+        "debug": {
+          "runtime": "bpmnEngine"
+        }
+      },
+      "runtimeConstraints": {
+        "exclude": [
+          "api-function"
+        ]
+      },
+      "inputDefinition": {
+        "type": "object",
+        "properties": {
+          "entityConfig": {
+            "type": "object",
+            "properties": {
+              "entityName": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": "An entity must be selected"
+              },
+              "fieldValues": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "value": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "const": "jsExpression"
+                            },
+                            "expression": {
+                              "type": "string",
+                              "pattern": "\\S"
+                            }
+                          },
+                          "required": [
+                            "type",
+                            "expression"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "field",
+                    "value"
+                  ]
+                },
+                "errorMessage": "Set a value for at least one field"
+              }
+            },
+            "required": [
+              "entityName",
+              "fieldValues"
+            ],
+            "errorMessage": {
+              "required": {
+                "entityName": "An entity must be selected",
+                "fieldValues": "Set a value for at least one field"
+              }
+            }
+          }
+        },
+        "required": [
+          "entityConfig"
+        ]
+      },
+      "inputDefaults": {
+        "entityConfig": {}
+      },
+      "outputDefinition": {
+        "output": {
+          "type": "jsonSchema",
+          "description": "Entity record created by this node",
+          "source": "=response",
+          "var": "output"
+        }
+      },
+      "form": {
+        "id": "create-entity-properties",
+        "title": "Create entity record configuration",
+        "sections": [
+          {
+            "id": "entity-config",
+            "title": "Entity configuration",
+            "collapsible": true,
+            "defaultExpanded": true,
+            "fields": [
+              {
+                "name": "inputs.entityConfig",
+                "type": "custom",
+                "component": "create-entity-config",
+                "label": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeType": "uipath.core.agent.4d26c5f3-1647-4c66-aca9-78ae88a9c651",
+      "version": "1.0.0",
+      "category": "agent",
+      "runtimeConstraints": {
+        "exclude": [
+          "api-function"
+        ]
+      },
+      "description": "(In-solution) DiscoveryIdeaAssessor",
+      "tags": [
+        "in-solution",
+        "local"
+      ],
+      "sortOrder": 510,
+      "supportsErrorHandling": true,
+      "display": {
+        "label": "DiscoveryIdeaAssessor",
+        "icon": "autonomous-agent"
+      },
+      "handleConfiguration": [
+        {
+          "position": "left",
+          "handles": [
+            {
+              "id": "input",
+              "type": "target",
+              "handleType": "input"
+            }
+          ]
+        },
+        {
+          "position": "right",
+          "handles": [
+            {
+              "id": "output",
+              "type": "source",
+              "handleType": "output"
+            }
+          ]
+        }
+      ],
+      "toolbarExtensions": {
+        "design": {
+          "actions": [
+            {
+              "id": "open-workflow",
+              "icon": "external-link",
+              "label": "Open"
+            }
+          ]
+        }
+      },
+      "projectId": "c736b228-027d-4092-9b7e-c9da3698e2dc",
+      "model": {
+        "type": "bpmn:ServiceTask",
+        "serviceType": "Orchestrator.StartAgentJob",
+        "version": "v2",
+        "bindings": {
+          "resource": "process",
+          "resourceSubType": "Agent",
+          "resourceKey": "4d26c5f3-1647-4c66-aca9-78ae88a9c651",
+          "orchestratorType": "agent",
+          "values": [
+            {
+              "name": "name",
+              "propertyAttribute": "name",
+              "default": "DiscoveryIdeaAssessor"
+            },
+            {
+              "name": "folderPath",
+              "propertyAttribute": "folderPath",
+              "default": ""
+            }
+          ]
+        },
+        "projectId": "c736b228-027d-4092-9b7e-c9da3698e2dc",
+        "projectName": "DiscoveryIdeaAssessor",
+        "isInSolution": true,
+        "context": [
+          {
+            "name": "name",
+            "type": "string",
+            "value": "<bindings.name>"
+          },
+          {
+            "name": "folderPath",
+            "type": "string",
+            "value": "<bindings.folderPath>"
+          },
+          {
+            "name": "_label",
+            "type": "string",
+            "value": "DiscoveryIdeaAssessor"
+          }
+        ]
+      },
+      "inputDefinition": {
+        "type": "object",
+        "properties": {
+          "track": {
+            "type": "string"
+          },
+          "ideaName": {
+            "type": "string"
+          },
+          "businessFunction": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "organisation": {
+            "type": "string"
+          },
+          "businessUnit": {
+            "type": "string"
+          },
+          "answers": {
+            "type": "string"
+          },
+          "ruleAssessment": {
+            "type": "string"
+          }
+        }
+      },
+      "inputDefaults": {
+        "track": "",
+        "ideaName": "",
+        "businessFunction": "",
+        "description": "",
+        "organisation": "",
+        "businessUnit": "",
+        "answers": "",
+        "ruleAssessment": ""
+      },
+      "outputDefinition": {
+        "output": {
+          "type": "object",
+          "source": "=this",
+          "var": "output",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "classification": {
+                "type": "string"
+              },
+              "priority": {
+                "type": "string"
+              },
+              "valueScore": {
+                "type": "integer"
+              },
+              "feasibilityScore": {
+                "type": "integer"
+              },
+              "riskScore": {
+                "type": "integer"
+              },
+              "confidence": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "rationale": {
+                "type": "string"
+              },
+              "recommendedApproach": {
+                "type": "string"
+              },
+              "uipathCapabilities": {
+                "type": "string"
+              },
+              "brief": {
+                "type": "string"
+              },
+              "openQuestions": {
+                "type": "string"
+              },
+              "agreesWithRuleScore": {
+                "type": "boolean"
+              },
+              "divergenceNote": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error"
+        }
+      },
+      "debug": {
+        "runtime": "bpmnEngine"
+      }
+    },
+    {
+      "nodeType": "core.datafabric.update",
+      "version": "1.0",
+      "category": "data",
+      "description": "Update an entity record in Data Fabric",
+      "tags": [
+        "datafabric",
+        "entity",
+        "data",
+        "update",
+        "write"
+      ],
+      "sortOrder": 36,
+      "display": {
+        "label": "Update entity",
+        "canvasLabel": "Update entity",
+        "icon": "layers-arrow-up-right"
+      },
+      "handleConfiguration": [
+        {
+          "position": "left",
+          "handles": [
+            {
+              "id": "input",
+              "type": "target",
+              "handleType": "input"
+            }
+          ]
+        },
+        {
+          "position": "right",
+          "handles": [
+            {
+              "id": "output",
+              "type": "source",
+              "handleType": "output"
+            }
+          ]
+        }
+      ],
+      "model": {
+        "type": "bpmn:Task",
+        "debug": {
+          "runtime": "bpmnEngine"
+        }
+      },
+      "runtimeConstraints": {
+        "exclude": [
+          "api-function"
+        ]
+      },
+      "inputDefinition": {
+        "type": "object",
+        "properties": {
+          "entityConfig": {
+            "type": "object",
+            "properties": {
+              "entityName": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": "An entity must be selected"
+              },
+              "recordId": {
+                "type": "string"
+              },
+              "readEntityNodeId": {
+                "type": "string"
+              },
+              "fieldUpdates": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "field"
+                  ]
+                },
+                "errorMessage": "Select a field to update"
+              }
+            },
+            "required": [
+              "entityName",
+              "fieldUpdates"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "recordSource": {
+                      "const": "byId"
+                    }
+                  },
+                  "required": [
+                    "recordSource"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "recordId"
+                  ],
+                  "properties": {
+                    "recordId": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "errorMessage": "A record ID is required"
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "recordSource": {
+                      "const": "fromRead"
+                    }
+                  },
+                  "required": [
+                    "recordSource"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "readEntityNodeId"
+                  ],
+                  "properties": {
+                    "readEntityNodeId": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "errorMessage": "A Read entity node must be selected"
+                }
+              }
+            ],
+            "errorMessage": {
+              "required": {
+                "entityName": "An entity must be selected",
+                "fieldUpdates": "Select a field to update"
+              }
+            }
+          }
+        },
+        "required": [
+          "entityConfig"
+        ]
+      },
+      "inputDefaults": {
+        "entityConfig": {}
+      },
+      "outputDefinition": {
+        "output": {
+          "type": "jsonSchema",
+          "description": "Entity record after the update",
+          "source": "=response",
+          "var": "output"
+        }
+      },
+      "form": {
+        "id": "update-entity-properties",
+        "title": "Update entity configuration",
+        "sections": [
+          {
+            "id": "entity-config",
+            "title": "Entity configuration",
+            "collapsible": true,
+            "defaultExpanded": true,
+            "fields": [
+              {
+                "name": "inputs.entityConfig",
+                "type": "custom",
+                "component": "update-entity-config",
+                "label": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeType": "uipath.connector.uipath-microsoft-outlook365.send-email",
+      "version": "1.0.0",
+      "category": "connector.113595",
+      "tags": [
+        "connector",
+        "activity",
+        "API.File.Upload.Optional"
+      ],
+      "sortOrder": 520,
+      "supportsErrorHandling": true,
+      "description": "Send an email message based on the input parameters",
+      "display": {
+        "label": "Send Email",
+        "description": "Send an email message based on the input parameters",
+        "icon": "https://cloud.uipath.com/bdb730cc-64a3-4cd0-863e-610c55bdd91b/studio_/typecache/icons/160499b52f7cea190b530fe6f40da7ee03455a8d3fb72dd7f4f68d61e7865a3a.svg",
+        "sourceDisplayName": "Microsoft Outlook 365"
+      },
+      "handleConfiguration": [
+        {
+          "position": "left",
+          "handles": [
+            {
+              "id": "input",
+              "type": "target",
+              "handleType": "input",
+              "label": ""
+            }
+          ]
+        },
+        {
+          "position": "right",
+          "handles": [
+            {
+              "id": "output",
+              "type": "source",
+              "handleType": "output",
+              "label": ""
+            },
+            {
+              "id": "error",
+              "label": "Error",
+              "type": "source",
+              "handleType": "output",
+              "visible": "{inputs.errorHandlingEnabled}",
+              "constraints": {
+                "maxConnections": 1
+              }
+            }
+          ]
+        },
+        {
+          "position": "top",
+          "customPositionAndOffsets": {
+            "right": 36,
+            "width": 22
+          },
+          "handles": [
+            {
+              "id": "timeout",
+              "label": "Timeout",
+              "type": "source",
+              "handleType": "output",
+              "visible": "{inputs.timeLimitEnabled}",
+              "labelVisibility": "hover"
+            }
+          ],
+          "visible": true
+        }
+      ],
+      "model": {
+        "type": "bpmn:SendTask",
+        "serviceType": "Intsvc.ActivityExecution",
+        "bindings": {
+          "resource": "connection",
+          "resourceKey": "",
+          "values": [
+            {
+              "name": "uipath-microsoft-outlook365 connection",
+              "propertyAttribute": "ConnectionId"
+            },
+            {
+              "name": "FolderKey",
+              "propertyAttribute": "FolderKey"
+            }
+          ]
+        },
+        "context": [
+          {
+            "name": "connectorKey",
+            "type": "string",
+            "value": "uipath-microsoft-outlook365"
+          },
+          {
+            "name": "operation",
+            "type": "string"
+          },
+          {
+            "name": "objectName",
+            "value": "send-mail-v2",
+            "type": "string"
+          },
+          {
+            "name": "method",
+            "type": "string",
+            "value": "POST"
+          },
+          {
+            "name": "connection",
+            "type": "string",
+            "value": "<bindings.uipath-microsoft-outlook365 connection>"
+          },
+          {
+            "name": "folderKey",
+            "type": "string",
+            "value": "<bindings.FolderKey>"
+          },
+          {
+            "name": "activityConfigurationVersion",
+            "type": "string",
+            "value": "v1"
+          },
+          {
+            "name": "metadata",
+            "body": {
+              "telemetryData": {
+                "connectorKey": "uipath-microsoft-outlook365",
+                "connectorName": "Send Email"
+              },
+              "inputMetadata": {},
+              "errorState": {
+                "hasError": true
+              }
+            },
+            "type": "json"
+          }
+        ]
+      },
+      "form": {
+        "id": "connector-properties",
+        "title": "Connector configuration",
+        "sections": [
+          {
+            "id": "connector",
+            "title": "Connector",
+            "collapsible": true,
+            "defaultExpanded": true,
+            "fields": [
+              {
+                "label": "",
+                "name": "inputs.detail",
+                "type": "custom",
+                "component": "dap-config",
+                "componentProps": {
+                  "connectorDetail": {
+                    "isAppActivity": false,
+                    "packageId": "113595",
+                    "svgIconUrl": "icons/160499b52f7cea190b530fe6f40da7ee03455a8d3fb72dd7f4f68d61e7865a3a.svg",
+                    "displayName": "Send Email",
+                    "assemblyQualifiedName": "UiPath.IntegrationService.Activities.Runtime.Activities.ConnectorActivity, UiPath.IntegrationService.Activities.Runtime, Version=1.36.0.0, Culture=neutral, PublicKeyToken=null",
+                    "description": "Send an email message based on the input parameters",
+                    "category": "",
+                    "activityColor": "#E56D5C",
+                    "configuration": "{\"connectorKey\":\"uipath-microsoft-outlook365\",\"objectName\":\"send-mail-v2\",\"httpMethod\":\"POST\",\"activityType\":\"Curated\",\"version\":\"1.0.0\",\"supportsStreaming\":false,\"subType\":\"standard\"}",
+                    "uiPathActivityTypeId": "c7ce0a96-2091-3d94-b16f-706ebb1eb351",
+                    "isExperimental": false,
+                    "helpUrlTemplate": "https://docs.uipath.com/{0}/activities/other/latest/integration-service/uipath-microsoft-outlook365-Send-Email",
+                    "isEnabled": true,
+                    "targetPlatform": "CrossPlatform",
+                    "isAdvanced": false,
+                    "isRestricted": false,
+                    "hasWpfOnlyDesigner": false,
+                    "tags": [
+                      "API.File.Upload.Optional"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "inputDefinition": {
+        "fields": [
+          {
+            "name": "message.importance",
+            "type": "string",
+            "displayName": "Importance",
+            "description": "The importance of the email",
+            "enum": [
+              "high",
+              "normal",
+              "low"
+            ],
+            "required": false
+          },
+          {
+            "name": "message.ccRecipients",
+            "type": "string",
+            "displayName": "CC",
+            "description": "The secondary recipients of the email, separated by comma (,)",
+            "required": false
+          },
+          {
+            "name": "message.body.contentType",
+            "type": "string",
+            "displayName": "Message body content type",
+            "description": "Specifies the format of the email body, such as plain text or HTML.",
+            "required": false
+          },
+          {
+            "name": "message.bccRecipients",
+            "type": "string",
+            "displayName": "BCC",
+            "description": "The hidden recipients of the email, separated by comma (,)",
+            "required": false
+          },
+          {
+            "name": "message.body.content",
+            "type": "string",
+            "displayName": "Body",
+            "description": "The body of the email",
+            "required": false
+          },
+          {
+            "name": "saveToSentItems",
+            "type": "boolean",
+            "displayName": "Save to sent items",
+            "description": "Indicates if the email should be saved in the sent items folder.",
+            "required": false
+          },
+          {
+            "name": "message.toRecipients",
+            "type": "string",
+            "displayName": "To",
+            "description": "The main recipients of the email, separated by comma(,)",
+            "required": true
+          },
+          {
+            "name": "message.subject",
+            "type": "string",
+            "displayName": "Subject",
+            "description": "The subject of the email",
+            "required": false
+          },
+          {
+            "name": "message.replyTo",
+            "type": "string",
+            "displayName": "Reply to",
+            "description": "The email addresses to use when replying, separated by comma (,)",
+            "required": false
+          }
+        ]
+      },
+      "inputDefaults": {},
+      "outputDefinition": {
+        "output": {
+          "type": "object",
+          "description": "The return value of the connector.",
+          "source": "=result.response",
+          "var": "output"
+        },
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "detail",
+              "category",
+              "status"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Error code as a string"
+              },
+              "message": {
+                "type": "string",
+                "description": "High-level error message"
+              },
+              "detail": {
+                "type": "string",
+                "description": "Detailed error description"
+              },
+              "category": {
+                "type": "string",
+                "description": "Error category"
+              },
+              "status": {
+                "type": "integer",
+                "description": "HTTP status code"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "debug": {
+        "runtime": "bpmnEngine"
+      },
+      "runtimeConstraints": {
+        "include": [
+          "maestro",
+          "api-function"
+        ]
+      }
+    },
+    {
+      "nodeType": "core.control.end",
+      "version": "1.0.0",
+      "category": "control-flow",
+      "tags": [
+        "control-flow",
+        "end",
+        "finish",
+        "complete"
+      ],
+      "sortOrder": 20,
+      "display": {
+        "label": "End",
+        "icon": "circle-check",
+        "shape": "circle"
+      },
+      "handleConfiguration": [
+        {
+          "position": "left",
+          "handles": [
+            {
+              "id": "input",
+              "type": "target",
+              "handleType": "input"
+            }
+          ]
+        }
+      ],
+      "model": {
+        "type": "bpmn:EndEvent"
+      }
+    }
+  ],
+  "variables": {
+    "globals": [
+      {
+        "id": "files",
+        "name": "files",
+        "direction": "inout",
+        "type": "array",
+        "defaultValue": []
+      },
+      {
+        "id": "results",
+        "name": "results",
+        "direction": "inout",
+        "type": "array",
+        "defaultValue": []
+      }
+    ],
+    "nodes": [
+      {
+        "id": "start.output",
+        "type": "object",
+        "description": "The return value of the connector trigger.",
+        "binding": {
+          "nodeId": "start",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "readEmail.output",
+        "type": "object",
+        "description": "The return value of the script",
+        "binding": {
+          "nodeId": "readEmail",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "readEmail.error",
+        "type": "object",
+        "description": "Error information if the node fails",
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "required": [
+            "code",
+            "message",
+            "detail",
+            "category",
+            "status"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code as a string"
+            },
+            "message": {
+              "type": "string",
+              "description": "High-level error message"
+            },
+            "detail": {
+              "type": "string",
+              "description": "Detailed error description"
+            },
+            "category": {
+              "type": "string",
+              "description": "Error category"
+            },
+            "status": {
+              "type": "integer",
+              "description": "HTTP status code"
+            }
+          },
+          "additionalProperties": false
+        },
+        "binding": {
+          "nodeId": "readEmail",
+          "outputId": "error"
+        }
+      },
+      {
+        "id": "download.output",
+        "type": "file",
+        "description": "The return value of the connector.",
+        "binding": {
+          "nodeId": "download",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "download.error",
+        "type": "object",
+        "description": "Error information if the node fails",
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "required": [
+            "code",
+            "message",
+            "detail",
+            "category",
+            "status"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code as a string"
+            },
+            "message": {
+              "type": "string",
+              "description": "High-level error message"
+            },
+            "detail": {
+              "type": "string",
+              "description": "Detailed error description"
+            },
+            "category": {
+              "type": "string",
+              "description": "Error category"
+            },
+            "status": {
+              "type": "integer",
+              "description": "HTTP status code"
+            }
+          },
+          "additionalProperties": false
+        },
+        "binding": {
+          "nodeId": "download",
+          "outputId": "error"
+        }
+      },
+      {
+        "id": "archive.output",
+        "type": "object",
+        "description": "The return value of the connector.",
+        "binding": {
+          "nodeId": "archive",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "archive.error",
+        "type": "object",
+        "description": "Error information if the node fails",
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "required": [
+            "code",
+            "message",
+            "detail",
+            "category",
+            "status"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code as a string"
+            },
+            "message": {
+              "type": "string",
+              "description": "High-level error message"
+            },
+            "detail": {
+              "type": "string",
+              "description": "Detailed error description"
+            },
+            "category": {
+              "type": "string",
+              "description": "Error category"
+            },
+            "status": {
+              "type": "integer",
+              "description": "HTTP status code"
+            }
+          },
+          "additionalProperties": false
+        },
+        "binding": {
+          "nodeId": "archive",
+          "outputId": "error"
+        }
+      },
+      {
+        "id": "extract.output",
+        "type": "object",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "kyc": {
+              "type": "object"
+            },
+            "meetingSummary": {
+              "type": "string"
+            },
+            "ideas": {
+              "type": "array"
+            },
+            "discoveryReport": {
+              "type": "string"
+            }
+          }
+        },
+        "binding": {
+          "nodeId": "extract",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "extract.error",
+        "type": "object",
+        "description": "Error information if the node fails",
+        "binding": {
+          "nodeId": "extract",
+          "outputId": "error"
+        }
+      },
+      {
+        "id": "prepare.output",
+        "type": "object",
+        "description": "The return value of the script",
+        "binding": {
+          "nodeId": "prepare",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "prepare.error",
+        "type": "object",
+        "description": "Error information if the node fails",
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "required": [
+            "code",
+            "message",
+            "detail",
+            "category",
+            "status"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code as a string"
+            },
+            "message": {
+              "type": "string",
+              "description": "High-level error message"
+            },
+            "detail": {
+              "type": "string",
+              "description": "Detailed error description"
+            },
+            "category": {
+              "type": "string",
+              "description": "Error category"
+            },
+            "status": {
+              "type": "integer",
+              "description": "HTTP status code"
+            }
+          },
+          "additionalProperties": false
+        },
+        "binding": {
+          "nodeId": "prepare",
+          "outputId": "error"
+        }
+      },
+      {
+        "id": "eachIdea.currentItem",
+        "type": "any",
+        "description": "The current item being iterated in the loop",
+        "binding": {
+          "nodeId": "eachIdea",
+          "outputId": "currentItem"
+        }
+      },
+      {
+        "id": "eachIdea.currentIteration",
+        "type": "number",
+        "description": "The current iteration number (1-based)",
+        "binding": {
+          "nodeId": "eachIdea",
+          "outputId": "currentIteration"
+        }
+      },
+      {
+        "id": "eachIdea.collection",
+        "type": "array",
+        "description": "The collection being iterated over",
+        "binding": {
+          "nodeId": "eachIdea",
+          "outputId": "collection"
+        }
+      },
+      {
+        "id": "eachIdea.output",
+        "type": "array",
+        "description": "Aggregated results from all loop iterations",
+        "binding": {
+          "nodeId": "eachIdea",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "eachIdea.error",
+        "type": "object",
+        "description": "Error information if the node fails",
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "required": [
+            "code",
+            "message",
+            "detail",
+            "category",
+            "status"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code as a string"
+            },
+            "message": {
+              "type": "string",
+              "description": "High-level error message"
+            },
+            "detail": {
+              "type": "string",
+              "description": "Detailed error description"
+            },
+            "category": {
+              "type": "string",
+              "description": "Error category"
+            },
+            "status": {
+              "type": "integer",
+              "description": "HTTP status code"
+            }
+          },
+          "additionalProperties": false
+        },
+        "binding": {
+          "nodeId": "eachIdea",
+          "outputId": "error"
+        }
+      },
+      {
+        "id": "save.output",
+        "type": "jsonSchema",
+        "description": "Entity record created by this node",
+        "binding": {
+          "nodeId": "save",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "assess.output",
+        "type": "object",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "classification": {
+              "type": "string"
+            },
+            "priority": {
+              "type": "string"
+            },
+            "valueScore": {
+              "type": "integer"
+            },
+            "feasibilityScore": {
+              "type": "integer"
+            },
+            "riskScore": {
+              "type": "integer"
+            },
+            "confidence": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "recommendedApproach": {
+              "type": "string"
+            },
+            "uipathCapabilities": {
+              "type": "string"
+            },
+            "brief": {
+              "type": "string"
+            },
+            "openQuestions": {
+              "type": "string"
+            },
+            "agreesWithRuleScore": {
+              "type": "boolean"
+            },
+            "divergenceNote": {
+              "type": "string"
+            }
+          }
+        },
+        "binding": {
+          "nodeId": "assess",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "assess.error",
+        "type": "object",
+        "description": "Error information if the node fails",
+        "binding": {
+          "nodeId": "assess",
+          "outputId": "error"
+        }
+      },
+      {
+        "id": "markFailed.output",
+        "type": "jsonSchema",
+        "description": "Entity record after the update",
+        "binding": {
+          "nodeId": "markFailed",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "saveAssessment.output",
+        "type": "jsonSchema",
+        "description": "Entity record after the update",
+        "binding": {
+          "nodeId": "saveAssessment",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "compose.output",
+        "type": "object",
+        "description": "The return value of the script",
+        "binding": {
+          "nodeId": "compose",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "compose.error",
+        "type": "object",
+        "description": "Error information if the node fails",
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "required": [
+            "code",
+            "message",
+            "detail",
+            "category",
+            "status"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code as a string"
+            },
+            "message": {
+              "type": "string",
+              "description": "High-level error message"
+            },
+            "detail": {
+              "type": "string",
+              "description": "Detailed error description"
+            },
+            "category": {
+              "type": "string",
+              "description": "Error category"
+            },
+            "status": {
+              "type": "integer",
+              "description": "HTTP status code"
+            }
+          },
+          "additionalProperties": false
+        },
+        "binding": {
+          "nodeId": "compose",
+          "outputId": "error"
+        }
+      },
+      {
+        "id": "notify.output",
+        "type": "object",
+        "description": "The return value of the connector.",
+        "binding": {
+          "nodeId": "notify",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "notify.error",
+        "type": "object",
+        "description": "Error information if the node fails",
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "required": [
+            "code",
+            "message",
+            "detail",
+            "category",
+            "status"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code as a string"
+            },
+            "message": {
+              "type": "string",
+              "description": "High-level error message"
+            },
+            "detail": {
+              "type": "string",
+              "description": "Detailed error description"
+            },
+            "category": {
+              "type": "string",
+              "description": "Error category"
+            },
+            "status": {
+              "type": "integer",
+              "description": "HTTP status code"
+            }
+          },
+          "additionalProperties": false
+        },
+        "binding": {
+          "nodeId": "notify",
+          "outputId": "error"
+        }
+      },
+      {
+        "id": "end.files",
+        "type": "array",
+        "description": "",
+        "binding": {
+          "nodeId": "end",
+          "outputId": "files"
+        }
+      },
+      {
+        "id": "end.results",
+        "type": "array",
+        "description": "",
+        "binding": {
+          "nodeId": "end",
+          "outputId": "results"
+        }
+      }
+    ],
+    "variableUpdates": {
+      "download": [
+        {
+          "variableId": "files",
+          "expression": {
+            "type": "jsExpression",
+            "expression": "$vars.download.output.Response ? [$vars.download.output.Response] : []",
+            "fieldType": "array"
+          }
+        }
+      ],
+      "markFailed": [
+        {
+          "variableId": "results",
+          "expression": {
+            "type": "jsExpression",
+            "expression": "[...$vars.results, { idea: $vars.eachIdea.currentItem.fields, open: $vars.eachIdea.currentItem.open, assumed: $vars.eachIdea.currentItem.assumed, status: \"Assessment failed\", rationale: \"\" }]",
+            "fieldType": "array"
+          }
+        }
+      ],
+      "saveAssessment": [
+        {
+          "variableId": "results",
+          "expression": {
+            "type": "jsExpression",
+            "expression": "[...$vars.results, { idea: $vars.eachIdea.currentItem.fields, open: $vars.eachIdea.currentItem.open, assumed: $vars.eachIdea.currentItem.assumed, status: \"Assessed\", rationale: $vars.assess.output.rationale }]",
+            "fieldType": "array"
+          }
+        }
+      ]
+    }
+  },
+  "subflows": {},
+  "bindings": [
+    {
+      "id": "asset_notifyTo",
+      "name": "notifyTo",
+      "type": "string",
+      "resource": "asset",
+      "resourceKey": "DiscoveryIntakeNotifyTo",
+      "default": "DiscoveryIntakeNotifyTo",
+      "propertyAttribute": "name",
+      "resourceSubType": "stringAsset"
+    },
+    {
+      "id": "asset_notifyTo_folderPath",
+      "name": "notifyToFolder",
+      "type": "string",
+      "resource": "asset",
+      "resourceKey": "DiscoveryIntakeNotifyTo",
+      "propertyAttribute": "folderPath",
+      "resourceSubType": "stringAsset"
+    },
+    {
+      "id": "bUipathmicrosoftoutlook365Connection",
+      "name": "uipath-microsoft-outlook365 connection",
+      "type": "string",
+      "resource": "connection",
+      "resourceKey": "4222a81a-9ab5-45cc-8061-d45f76340300",
+      "default": "4222a81a-9ab5-45cc-8061-d45f76340300",
+      "propertyAttribute": "ConnectionId"
+    },
+    {
+      "id": "bUipathmicrosoftoutlook365FolderKey",
+      "name": "FolderKey",
+      "type": "string",
+      "resource": "connection",
+      "resourceKey": "4222a81a-9ab5-45cc-8061-d45f76340300",
+      "default": "12cde8d0-11dd-44e4-b2b7-7b7e6fb6b04d",
+      "propertyAttribute": "FolderKey"
+    },
+    {
+      "id": "bDiscoveryTranscriptExtractorName",
+      "name": "name",
+      "type": "string",
+      "resource": "process",
+      "resourceKey": "cecff2aa-9cfe-49ff-b9da-c96625b0a29b",
+      "default": "DiscoveryTranscriptExtractor",
+      "propertyAttribute": "name",
+      "resourceSubType": "Agent"
+    },
+    {
+      "id": "bDiscoveryTranscriptExtractorFolderPath",
+      "name": "folderPath",
+      "type": "string",
+      "resource": "process",
+      "resourceKey": "cecff2aa-9cfe-49ff-b9da-c96625b0a29b",
+      "default": "",
+      "propertyAttribute": "folderPath",
+      "resourceSubType": "Agent"
+    },
+    {
+      "id": "bDiscoveryIdeaAssessorName",
+      "name": "name",
+      "type": "string",
+      "resource": "process",
+      "resourceKey": "4d26c5f3-1647-4c66-aca9-78ae88a9c651",
+      "default": "DiscoveryIdeaAssessor",
+      "propertyAttribute": "name",
+      "resourceSubType": "Agent"
+    },
+    {
+      "id": "bDiscoveryIdeaAssessorFolderPath",
+      "name": "folderPath",
+      "type": "string",
+      "resource": "process",
+      "resourceKey": "4d26c5f3-1647-4c66-aca9-78ae88a9c651",
+      "default": "",
+      "propertyAttribute": "folderPath",
+      "resourceSubType": "Agent"
+    }
+  ],
+  "solutionId": "",
+  "projectId": ""
+}
