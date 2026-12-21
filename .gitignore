@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.uipath/
+.env*
+.DS_Store
+# agents solution build output and Studio Web user profile
+agents/dist/
+agents/userProfile/
+agents/**/.uipath/

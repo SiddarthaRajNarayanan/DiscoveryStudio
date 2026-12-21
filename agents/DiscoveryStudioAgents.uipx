@@ -1,0 +1,17 @@
+{
+  "DocVersion": "1.0.0",
+  "StudioMinVersion": "2025.10.0",
+  "SolutionId": "59c3e6a0-45b2-418b-62fd-08df5d05f749",
+  "Projects": [
+    {
+      "Type": "Agent",
+      "ProjectRelativePath": "DiscoveryIdeaAssessor/project.uiproj",
+      "Id": "c736b228-027d-4092-9b7e-c9da3698e2dc"
+    },
+    {
+      "Type": "Flow",
+      "ProjectRelativePath": "DiscoveryIdeaAssessmentFlow/project.uiproj",
+      "Id": "1604bf68-361d-47fd-899b-76d49956839e"
+    }
+  ]
+}

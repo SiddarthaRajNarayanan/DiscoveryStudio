@@ -1,0 +1,8 @@
+{
+  "scope": "DataFabric.Data.Read DataFabric.Data.Write OR.Jobs OR.Execution.Read OR.Folders.Read",
+  "clientId": "83ea7f2d-8799-4c2a-83a7-24b4eb9154d4",
+  "orgName": "ILTTrainings",
+  "tenantName": "UiPathDefault",
+  "baseUrl": "https://api.uipath.com",
+  "redirectUri": "http://localhost:5173"
+}

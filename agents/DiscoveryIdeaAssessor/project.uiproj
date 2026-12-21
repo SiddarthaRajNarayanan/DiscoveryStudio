@@ -1,0 +1,6 @@
+{
+  "ProjectType": "Agent",
+  "Name": "DiscoveryIdeaAssessor",
+  "Description": "Assesses Discovery Studio automation ideas: classification, value/feasibility/risk scores, priority and a CoE scoping brief.",
+  "MainFile": null
+}

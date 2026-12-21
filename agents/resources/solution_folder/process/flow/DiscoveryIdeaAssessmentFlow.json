@@ -1,0 +1,60 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "DiscoveryIdeaAssessmentFlow",
+    "kind": "process",
+    "type": "flow",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "1604bf68-361d-47fd-899b-76d49956839e",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "kind": "package",
+        "name": "DiscoveryIdeaAssessmentFlow"
+      }
+    ],
+    "runtimeDependencies": [
+      {
+        "bindingType": "process",
+        "bindingKey": "4d26c5f3-1647-4c66-aca9-78ae88a9c651",
+        "bindingValues": {
+          "folderPath": {
+            "defaultValue": "",
+            "isExpression": false
+          },
+          "name": {
+            "defaultValue": "DiscoveryIdeaAssessor",
+            "isExpression": false
+          }
+        },
+        "bindingMetadata": {
+          "activityName": "assess",
+          "bindingsVersion": "2.2",
+          "solutionsSupport": "true"
+        },
+        "resourceKind": "Process"
+      }
+    ],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "runtimeProfile": "Standard",
+      "type": "Flow",
+      "name": "DiscoveryIdeaAssessmentFlow",
+      "package": {
+        "key": "3235b32d-061a-495a-8c64-e5821b2f40b2"
+      },
+      "targetFrameworkValue": "Portable",
+      "retentionAction": "Delete",
+      "retentionPeriod": 30,
+      "staleRetentionAction": "Delete",
+      "staleRetentionPeriod": 180
+    },
+    "locks": [],
+    "key": "7c2e5dbb-72cc-4481-9420-a2a6437d5166",
+    "files": []
+  }
+}

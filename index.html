@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UiPath Discovery Studio</title>
+<meta name="claude:search" content="A guided discovery questionnaire for UiPath automation ideas. A customer picks a track (AI agent use case, test automation scope or RPA process), taps through one short question at a time, and gets a result card with fit, hours saved and build effort. Captured ideas appear on a benefit versus effort opportunity map and can be exported as CSV. An intake form, assessment wizard or opportunity pipeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a calm single column "deck". One question card at a time on the left, live signal meters on the right; the opportunity map is the reward view. */
+:root{--bg:#F6F5F3;--card:#FFFFFF;--ink:#182126;--mute:#5F6B72;--line:#DCD9D4;--accent:#FA4616;--accent-ink:#C93208;--teal:#0B8E9D;--purple:#8B288A;--good:#3F7D2B;--warn:#A86A00;--soft:#ECEAE6;
+--display:"Sora","Figtree",system-ui,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12191D;--card:#1B252B;--ink:#EEF1F2;--mute:#9BA7AD;--line:#33414A;--accent:#FF6A3D;--accent-ink:#FF8A66;--teal:#3CC3D2;--purple:#D07ACF;--good:#8FCB6B;--warn:#E6B04A;--soft:#243038}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12191D;--card:#1B252B;--ink:#EEF1F2;--mute:#9BA7AD;--line:#33414A;--accent:#FF6A3D;--accent-ink:#FF8A66;--teal:#3CC3D2;--purple:#D07ACF;--good:#8FCB6B;--warn:#E6B04A;--soft:#243038}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 64px}
+.mute{color:var(--mute)}.small{font-size:14px}.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="module" src="./src/cloud.ts"></script>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 0 14px;border-bottom:1px solid var(--line)}
+.logo{height:30px;width:auto;color:var(--ink);flex:none}
+.brand{font-family:var(--display);font-weight:600;font-size:17px;padding-left:16px;border-left:1px solid var(--line)}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px}
+nav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+nav a .count{font-variant-numeric:tabular-nums;opacity:.75;margin-left:4px}
+.status{width:100%;font-size:13px;color:var(--mute);min-height:18px}
+</style>
+<header>
+  <svg class="logo" viewBox="0 0 430 140" fill="currentColor" role="img" aria-label="UiPath"><g><path d="M74.3896 40 72.3009 40C66.8466 40 63.4585 43.373 63.4585 48.8014L63.4585 92.4696C63.4585 113.173 57.1304 121.618 41.6161 121.618 26.1018 121.618 19.7736 113.135 19.7736 92.3392L19.7736 48.8014C19.7736 43.373 16.3853 40 10.9318 40L8.84202 40C3.38824 40 1.06581e-14 43.373 1.06581e-14 48.8014L1.06581e-14 92.4696C1.06581e-14 124.009 14.002 140 41.6161 140 69.2302 140 83.2315 124.009 83.2315 92.4696L83.2315 48.8014C83.2315 43.373 79.8432 40 74.3896 40Z"/><g><path d="M108.22 66.4986 106.489 66.4986C100.9 66.4986 97.4285 70.0025 97.4285 75.6415L97.4285 130.857C97.4285 136.496 100.9 140 106.489 140L108.22 140C113.808 140 117.28 136.496 117.28 130.857L117.28 75.6415C117.28 70.0025 113.808 66.4986 108.22 66.4986Z"/><path d="M132.194 32.318C119.563 30.2891 109.595 20.3213 107.566 7.68965 107.528 7.45122 107.219 7.45122 107.18 7.68965 105.152 20.3213 95.1838 30.2891 82.552 32.318 82.3135 32.3562 82.3135 32.6654 82.552 32.7037 95.1838 34.7321 105.152 44.7004 107.18 57.332 107.219 57.5704 107.528 57.5704 107.566 57.332 109.595 44.7004 119.563 34.7321 132.194 32.7037 132.433 32.6654 132.433 32.3562 132.194 32.318ZM119.784 32.6072C113.468 33.6215 108.484 38.6056 107.47 44.9214 107.45 45.0406 107.296 45.0406 107.277 44.9214 106.262 38.6056 101.278 33.6215 94.9626 32.6072 94.8433 32.5881 94.8433 32.4335 94.9626 32.4144 101.278 31.4 106.262 26.416 107.277 20.1002 107.296 19.981 107.45 19.981 107.47 20.1002 108.484 26.416 113.468 31.4 119.784 32.4144 119.903 32.4335 119.903 32.5881 119.784 32.6072Z"/><path d="M139.762 12.5964C133.446 13.6107 128.462 18.5948 127.448 24.9106 127.429 25.0298 127.274 25.0298 127.255 24.9106 126.241 18.5948 121.257 13.6107 114.941 12.5964 114.822 12.5773 114.822 12.4227 114.941 12.4036 121.257 11.3891 126.241 6.40522 127.255 0.08941 127.274-0.0298 127.429-0.0298 127.448 0.08941 128.462 6.40522 133.446 11.3891 139.762 12.4036 139.881 12.4227 139.881 12.5773 139.762 12.5964Z"/></g><path d="M160.683 40 141.416 40C135.904 40 132.479 43.409 132.479 48.8954L132.479 131.105C132.479 136.591 135.904 140 141.416 140L143.528 140C149.04 140 152.464 136.591 152.464 131.105L152.464 111.645 160.815 111.645C194.252 111.645 207.891 101.267 207.891 75.8224 207.891 50.3783 194.214 40 160.683 40ZM187.642 75.5599C187.642 88.6496 181.405 93.0666 162.926 93.0666L152.464 93.0666 152.464 58.1839 162.926 58.1839C181.405 58.1839 187.642 62.568 187.642 75.5599Z"/><path d="M282.107 58.503 280.523 58.503C275.011 58.503 271.588 61.9121 271.588 67.3984L271.588 67.4098C265.926 60.8848 257.158 57.0587 247.136 57.0587 236.925 57.0587 227.692 60.7928 221.136 67.5745 213.996 74.9596 210.222 85.6187 210.222 98.3981 210.222 111.233 214.018 121.954 221.2 129.4 227.793 136.235 237.05 140 247.268 140 257.1 140 265.933 136.126 271.594 129.696 271.595 129.703 271.595 131.549 271.595 131.556 271.779 136.778 275.164 140 280.523 140L282.107 140C287.619 140 291.044 136.592 291.044 131.106L291.044 67.3984C291.044 61.912 287.619 58.503 282.107 58.503ZM271.983 98.3981C271.983 113.409 263.929 122.735 250.963 122.735 237.834 122.735 229.679 113.409 229.679 98.3981 229.679 83.4664 237.733 74.1915 250.699 74.1915 263.628 74.1915 271.983 83.6937 271.983 98.3981Z"/><path d="M349.736 129.939C349.463 127.294 347.872 123.514 340.295 123.514 331.337 123.514 327.074 120.735 327.074 104.943L327.074 74.545 340.427 74.545C345.934 74.545 349.355 71.4362 349.355 66.4332 349.355 61.5108 345.934 58.4521 340.427 58.4521L327.09 58.4521 327.09 48.901C327.09 43.4112 323.643 40 318.094 40L316.5 40C310.951 40 307.504 43.4112 307.504 48.901L307.504 58.4521 304.434 58.4521C299.578 58.4521 296.561 61.5108 296.561 66.4332 296.561 71.4362 299.982 74.545 305.489 74.545L307.504 74.545 307.504 106.652C307.504 130.027 316.64 140 338.054 140 338.089 140 338.124 139.999 338.158 139.998 339.403 139.997 340.737 139.977 342.096 139.857 344.795 139.602 346.836 138.655 348.164 137.038 349.487 135.429 350.016 132.602 349.736 129.939Z"/><path d="M397.157 57.1376C386.809 57.1376 379.426 61.2401 374.803 66.4103L374.803 48.901C374.803 43.4112 371.377 40 365.861 40L364.277 40C358.761 40 355.335 43.4112 355.335 48.901L355.335 131.099C355.335 136.589 358.761 140 364.277 140L365.861 140C371.377 140 374.803 136.589 374.803 131.099L374.803 98.1083C374.803 76.9873 384.923 74.5449 392.535 74.5449 405.318 74.5449 410.532 80.8772 410.532 96.4004L410.532 131.099C410.532 136.589 413.958 140 419.474 140L421.059 140C426.574 140 430 136.589 430 131.099L430 95.2167C430 69.593 419.257 57.1376 397.157 57.1376Z"/></g></svg>
+  <span class="brand">Discovery Studio</span>
+  <nav aria-label="Views">
+    <a href="#capture" id="nav-capture">Capture an idea</a>
+    <a href="#map" id="nav-map">My ideas<span class="count" id="nav-count"></span></a>
+    <a href="#inbox" id="nav-inbox" hidden>Inbox</a>
+  </nav>
+  <div class="status" id="status" role="status">Your answers are kept in this browser until you send them.</div>
+</header>
+
+<style>
+main{padding-top:28px}
+.view[hidden]{display:none}
+.lede{max-width:62ch;margin:10px 0 26px;color:var(--mute);font-size:17px}
+h1{font-size:clamp(26px,4vw,38px)}h2{font-size:22px}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.track{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px 20px;cursor:pointer;display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--tc)}
+.track:hover{border-color:var(--tc);transform:translateY(-2px);transition:transform .15s}
+.track .tag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tc)}
+.track h3{font-size:20px}
+.track .eg{font-size:14px;color:var(--mute);margin-top:auto;padding-top:8px;border-top:1px dashed var(--line)}
+.track .go{font-weight:700;color:var(--tc)}
+.orgrow{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:26px 0 0;padding:16px 18px;background:var(--soft);border-radius:12px}
+.field{display:flex;flex-direction:column;gap:5px;flex:1 1 220px;min-width:0}
+.field label{font-size:13px;font-weight:600;color:var(--mute)}
+.field input,.field textarea,.field select{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 12px;width:100%}
+.field textarea{resize:vertical;min-height:74px}
+</style>
+<main>
+<section class="view" id="v-start">
+  <h1>What would you like to hand over?</h1>
+  <p class="lede">Pick a track, tap through a few short questions, and see straight away how good a candidate it is. Each idea takes about two minutes. Best guesses are fine.</p>
+  <div class="tracks" id="tracks"></div>
+  <div class="orgrow">
+    <div class="field"><label for="org">Your organisation</label><input id="org" autocomplete="organization" placeholder="Company name"></div>
+    <div class="field"><label for="unit">Business unit or team (optional)</label><input id="unit" placeholder="e.g. Shared Services EMEA"></div>
+  </div>
+  <p class="small mute" id="privacy" style="max-width:70ch;margin-top:14px">What you enter is shared with the team that sent you this page so they can prepare a scoping session. A UiPath AI agent reviews each idea to help them prepare. Other customers cannot see it. Please do not enter personal data about individuals.</p>
+</section>
+
+<style>
+.deck{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:820px){.deck{grid-template-columns:1fr}}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 24px 20px;border-top:5px solid var(--tc);min-width:0}
+.prog{display:flex;gap:4px;margin-bottom:18px}
+.prog i{flex:1;height:5px;border-radius:3px;background:var(--soft)}.prog i.on{background:var(--tc)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tc)}
+.qcard h2{margin:6px 0 6px;font-size:24px}
+.hint{color:var(--mute);margin:0 0 18px;max-width:60ch}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:11px;padding:13px 14px;cursor:pointer;width:100%}
+.opt:hover{border-color:var(--tc)}
+.opt[aria-pressed="true"]{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 12%,var(--card));font-weight:600}
+.opt kbd{flex:none;font:600 12px var(--body);width:22px;height:22px;display:grid;place-items:center;border-radius:6px;border:1px solid var(--line);color:var(--mute);background:var(--card)}
+.grid2{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 13px;cursor:pointer;font-size:14px}
+.chip[aria-pressed="true"]{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 14%,var(--card));font-weight:600}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:10px 18px;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{border-color:transparent;background:none;color:var(--mute)}
+.err{color:var(--accent-ink);font-size:14px;min-height:20px;margin-top:8px}
+.side{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;position:sticky;top:14px}
+.side h3{font-size:15px;margin-bottom:4px}
+.meter{margin-top:14px}.meter .lab{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.meter .bar{height:9px;border-radius:5px;background:var(--soft);margin-top:5px;overflow:hidden}
+.meter .bar b{display:block;height:100%;border-radius:5px;background:var(--tc);width:0;transition:width .35s}
+.meter .val{color:var(--mute);font-weight:500}
+.side .note{font-size:13px;color:var(--mute);margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+</style>
+<section class="view" id="v-wizard" hidden>
+  <div class="deck">
+    <div class="qcard" id="qcard"></div>
+    <aside class="side" id="side" aria-label="Live signals"></aside>
+  </div>
+</section>
+
+<style>
+.result{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 26px;border-top:5px solid var(--tc);max-width:820px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;font-weight:700;font-size:14px;border:1.5px solid currentColor}
+.p-quick{color:var(--good)}.p-strat{color:var(--teal)}.p-low{color:var(--warn)}.p-dep{color:var(--mute)}.p-block{color:var(--accent-ink)}
+.result h2{font-size:28px;margin:12px 0 4px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
+.tile{background:var(--bg);border-radius:12px;padding:14px}
+.tile .k{font-size:13px;color:var(--mute);font-weight:600}.tile .v{font-family:var(--display);font-size:24px;font-variant-numeric:tabular-nums}
+.tile .s{font-size:13px;color:var(--mute)}
+.why{margin:0;padding-left:20px;max-width:64ch}.why li{margin:4px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+</style>
+<section class="view" id="v-result" hidden></section>
+
+<style>
+.maphead{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.sumrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;overflow-x:auto}
+.mapbox svg{display:block;width:100%;min-width:560px;height:auto}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.sample{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--warn);border:1px solid currentColor;border-radius:6px;padding:1px 7px;margin-left:8px;vertical-align:middle}
+.tablebox{overflow-x:auto;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:14.5px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.tt{font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.linkbtn{background:none;border:0;color:var(--accent-ink);cursor:pointer;font-weight:600;padding:0}
+.caps{color:var(--mute);font-size:13.5px;max-width:46ch}
+.err{color:var(--accent-ink)}.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:40ch;overflow-wrap:anywhere}
+details.brief{margin-top:8px;max-width:60ch}details.brief summary{cursor:pointer;color:var(--accent-ink);font-weight:600;font-size:14px}
+.dsec{margin-top:10px}.dsec h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}.pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+</style>
+<section class="view" id="v-map" hidden>
+  <div class="maphead">
+    <div><h1>Your opportunity map</h1><p class="lede" style="margin:8px 0 0">Every idea you capture lands here: hours saved up, build effort to the right.</p></div>
+    <div class="actions" style="margin:0"><a class="btn primary" href="#capture" style="text-decoration:none">Capture another idea</a><button class="btn" id="exp-mine">Download CSV</button><button class="btn" id="copy-mine">Copy as text</button></div>
+  </div>
+  <div class="sumrow" id="sumrow"></div>
+  <div class="mapbox"><svg id="map" viewBox="0 0 760 432" role="img" aria-label="Opportunity map: hours freed per year against implementation effort"></svg>
+    <div class="legend"><span><i class="dot" style="background:var(--teal)"></i>A = Agentic use case</span><span><i class="dot" style="background:var(--purple)"></i>T = Testing scope</span><span><i class="dot" style="background:var(--accent)"></i>R = RPA process</span><span id="sample-note"></span></div>
+  </div>
+  <div class="tablebox"><table id="mine"></table></div>
+  <p class="small mute" style="max-width:74ch;margin-top:14px">Figures are directional and meant for discussion, not a quote. Your UiPath contact confirms scope and effort in the scoping session.</p>
+</section>
+
+<section class="view" id="v-inbox" hidden>
+  <div class="maphead">
+    <div><h1>Inbox</h1><p class="lede" style="margin:8px 0 0">Everything customers have sent, with the scorecard and the UiPath agent&#39;s assessment and scoping brief. Only the delivery team sees this view.</p></div>
+    <div class="actions" style="margin:0"><button class="btn" id="exp-all">Download all as CSV</button><button class="btn ghost" id="refresh">Refresh</button></div>
+  </div>
+  <div class="tablebox"><table id="all"></table></div>
+  <div id="inbox-pager" style="display:flex;gap:12px;align-items:center;margin-top:12px"></div>
+  <p class="small mute" id="inbox-note" style="margin-top:12px"></p>
+</section>
+</main>
+</div>
+
+<script>
+"use strict";
+let cloud=null,cloudErr="",cloudRecs=[],inboxPage=0;
+const cloudReady=new Promise(res=>{window.__dsCloudResolve=(api,err)=>{cloud=api;cloudErr=err||"";res(api)}});
+/* ---------- scoring model: same answers, weights and assumptions as the UiPath Discovery Assessment workbook ---------- */
+const A={days:260,hours:8,thr:1000,low:.35,med:.65,texec:.9,
+  rpaEff:{Low:230.4,Medium:560,High:1536},agEff:{Low:392,Medium:1296,High:2784},tCase:{Low:2,Medium:4,High:8},tSetup:{Low:40,Medium:80,High:160}};
+const FREQ=[["Daily",260],["Weekly",52],["Bi-weekly",26],["Monthly",12],["Quarterly",4],["Annually",1]];
+const TFREQ=[["Weekly",52],["Bi-weekly",26],["Monthly",12],["Quarterly",4],["Twice a year",2],["Annually",1]];
+const FUNCS=["Finance & Accounting","Human Resources","IT & Service Desk","Customer Service","Sales & Marketing","Supply Chain & Procurement","Operations","Legal, Risk & Compliance","Other"];
+const STAB=[["No change expected",0],["Very small change",.2],["Some change",.4],["Major change",.8],["Being redesigned / replaced","Postpone"]];
+const volQ=(what,unit)=>({k:"vol",t:"nums",h:"Volume",q:"How much of this work is there?",hint:"Rough numbers are enough. They turn into hours per year.",
+  f:[{k:"freq",l:"How often does it come in?",o:FREQ},{k:"vol",l:"How many "+what+" each time?",n:1},{k:"aht",l:"Minutes a person spends on one "+unit,n:1}]});
+const TR={
+ agentic:{label:"Agentic use case",tag:"AI agents",letter:"A",color:"var(--teal)",title:"Work that needs judgement",
+  blurb:"Someone reads emails, documents or chats, weighs things up and decides. The path changes from case to case.",eg:"e.g. triage and answer customer emails",
+  about:{func:"Business function",name:"Use case name",ph:"e.g. Customer email triage and reply",desc:"What should the agent achieve?",dph:"What starts it, the key steps, the outcome"},
+  qs:[{k:"dec",h:"Decision style",q:"How are decisions made in this work?",hint:"Agents earn their keep where rules alone run out.",o:[["Fixed rules only, no judgement",.1],["Mostly rules, occasional judgement",.5],["Judgement guided by policy / SOP / knowledge",1],["Expert judgement, open-ended reasoning",.7]]},
+   {k:"inp",h:"Content type",q:"What does the agent need to read or understand?",o:[["Structured data only (forms, tables, system fields)",.2],["Semi-structured documents (invoices, forms, PDFs)",.6],["Unstructured text (emails, chats, tickets, contracts)",1],["Mixed: text, documents, images or voice",.9]]},
+   {k:"var",h:"Path variability",q:"Does the work follow the same path every time?",o:[["Same steps every time",.1],["A few known variations",.5],["Many variations, depends on the case",1],["Unpredictable, every case is different",.8]]},
+   volQ("cases","case"),
+   {k:"hitl",h:"Human oversight",q:"How much human review is needed?",hint:"This sets how much of the work an agent can really take over.",o:[["Agent can act on its own; people review samples",.8],["Human approves exceptions only",.65],["Human approves every outcome",.4],["Agent only suggests; human does the work",.25]]},
+   {k:"imp",h:"Impact of errors",q:"What happens if the agent gets it wrong?",o:[["Low: easily corrected",.1],["Medium: rework or delay",.4],["High: financial or customer impact",.7],["Critical: regulatory, legal or safety",1]]},
+   {k:"sens",h:"Data sensitivity",q:"What kind of data is involved?",o:[["Public or internal only",.1],["Confidential business data",.4],["Personal data (PII)",.7],["Highly regulated (health, payment, legal)",1]]},
+   {k:"know",h:"Knowledge sources",q:"Is the knowledge needed for this work written down?",hint:"Agents ground their answers in your policies, SOPs and past cases.",o:[["Documented and up to date (SOPs, policies, knowledge base)",0],["Documented but outdated or scattered",.4],["Mostly in people's heads",.8],["No specific knowledge needed",0]]},
+   {k:"sys",h:"Number of systems",q:"How many systems must the agent read from or act in?",o:[["1 system",.1],["2-3 systems",.3],["4-5 systems",.6],["More than 5 systems",1]]},
+   {k:"acc",h:"System access",q:"How can those systems be accessed?",o:[["APIs available for most systems",.1],["Mix of APIs and screens (UI)",.4],["Screens (UI) only",.6],["Not sure",.5]]}]},
+ testing:{label:"Testing scope",tag:"Test automation",letter:"T",color:"var(--purple)",title:"Testing an application",
+  blurb:"Test cases are run by hand before each release and you want them automated.",eg:"e.g. SAP order-to-cash regression pack",
+  about:{func:"Application area",funcFree:1,name:"Application and test suite",ph:"e.g. SAP S/4HANA: order-to-cash regression",desc:"What is tested?",dph:"Key business flows and when the suite is run"},
+  qs:[{k:"app",h:"Application type",q:"What type of application is tested?",o:[["Web application",.1],["Desktop application (Windows / Java)",.3],["Mobile app (iOS / Android)",.5],["API / services (no UI)",.1],["SAP (ECC / S/4HANA / Fiori)",.3],["Packaged / SaaS app (Salesforce, Workday, Oracle, ServiceNow)",.3],["Mainframe / terminal",.6],["Citrix / VDI-hosted application",.8]]},
+   {k:"uis",h:"Application stability",q:"How often do the application screens change?",o:[["Rarely changes",0],["Minor changes each release",.2],["Changes frequently",.5],["Being rebuilt or migrated","Postpone"]]},
+   {k:"env",h:"Test environment",q:"Is a test environment available?",o:[["Dedicated and stable",0],["Shared, mostly available",.3],["Limited or unstable",.7],["No test environment","Environment First"]]},
+   {k:"doc",h:"Test case documentation",q:"How well are the test cases documented?",o:[["Step-by-step test cases documented",0],["High-level scenarios only",.4],["Not documented, in testers' heads",.8]]},
+   {k:"typ",h:"Test type",q:"What is the main type of testing?",o:[["Functional regression",.85],["End-to-end business process",.75],["API / integration",.9],["Smoke / sanity",.9],["User acceptance (UAT)",.4],["Performance / load",.7]]},
+   {k:"vol",t:"nums",h:"Volume",q:"How big is the test effort?",hint:"Rough numbers are enough.",f:[{k:"cyc",l:"How often is the full set run?",o:TFREQ},{k:"cases",l:"Test cases in scope",n:1},{k:"mins",l:"Minutes to run one test case by hand",n:1}]},
+   {k:"cur",h:"Current automation",q:"How much is already automated?",o:[["None",0],["Under 25%",.15],["25-50%",.4],["50-75%",.6],["Over 75%",.85]]},
+   {k:"steps",h:"Steps per test",q:"How many steps does a typical test case have?",o:[["Up to 10 steps",.1],["10-25 steps",.3],["25-50 steps",.6],["More than 50 steps",1]]},
+   {k:"data",h:"Test data",q:"How easy is it to get test data?",o:[["Readily available and reusable",0],["Needs preparation each cycle",.4],["Hard to get (masked or synthetic data needed)",.8]]},
+   {k:"apps",h:"Applications per test",q:"How many applications does one end-to-end test touch?",o:[["1 application",.1],["2-3 applications",.3],["4-5 applications",.6],["More than 5 applications",1]]},
+   {k:"tool",h:"Current test tool",q:"What do you test with today?",o:[["None: manual (Excel / Word)"],["UiPath Test Cloud"],["Open source (Selenium, Playwright, etc.)"],["Other commercial test tool"],["Not sure"]]},
+   {k:"alm",h:"ALM / DevOps tool",q:"Where are requirements and defects managed?",o:[["Jira"],["Azure DevOps"],["SAP Solution Manager / Cloud ALM"],["ServiceNow"],["Other tool"],["None"]]}]},
+ rpa:{label:"RPA process",tag:"Robots",letter:"R",color:"var(--accent)",title:"Repetitive, rule-based work",
+  blurb:"The same steps every time, clear rules, data that sits in fields and tables.",eg:"e.g. post vendor invoices in the ERP",
+  about:{func:"Business function",name:"Process name",ph:"e.g. Vendor invoice posting",desc:"What happens in this process?",dph:"What starts it, the key steps, the outcome"},
+  qs:[{k:"dec",h:"Decision type",q:"Are the decisions rule-based or judgement-based?",o:[["Fully rule-based","Feasible",.1],["Mostly rule-based","Feasible",.2],["Some judgement involved","Feasible",.4],["Mostly judgement-based","Agentic Candidate",.7],["Fully judgement-based","Agentic Candidate",.7]]},
+   {k:"inp",h:"Input type",q:"What do most of your inputs look like?",hint:"Structured means fixed fields, like a spreadsheet cell or a form. Unstructured means free text, like an email.",o:[["Digital and Structured","Feasible",1],["Digital and Unstructured","Feasible",1],["Paper / not digital, Structured","Digitize First",.5],["Paper / not digital, Unstructured","Low Feasibility",.3]]},
+   {k:"pst",h:"Process stability",q:"How will the process change in the next 6 months?",hint:"Think of new regulation, reorganisation or a redesign.",o:STAB},
+   {k:"ast",h:"Application stability",q:"How will the applications change in the next 6 months?",hint:"Upgrades, migrations, new screens or reports.",o:STAB},
+   volQ("transactions","transaction"),
+   {k:"err",h:"Errors",q:"How often do human errors or rework happen?",o:[["Rarely (under 2%)"],["Sometimes (2-5%)"],["Often (5-10%)"],["Very often (over 10%)"]]},
+   {k:"steps",h:"Number of steps",q:"How many steps does the process have?",o:[["Up to 10 steps",.1],["10-15 steps",.2],["15-25 steps",.4],["25-40 steps",.6],["More than 40 steps",1]]},
+   {k:"exc",h:"Exceptions",q:"How many cases cannot be completed the standard way?",o:[["Under 5% of cases",.03],["5-15% of cases",.1],["15-30% of cases",.22],["Over 30% of cases",.4]]},
+   {k:"apps",h:"Number of applications",q:"How many applications are used in the process?",o:[["1 application",.1],["2-3 applications",.3],["4-5 applications",.6],["More than 5 applications",1]]},
+   {k:"acc",h:"Application access",q:"How are the applications accessed?",o:[["Web or desktop apps (browser / installed)",1],["APIs available for most apps",.8],["Mainframe / terminal emulator",1.2],["Citrix / VDI / remote desktop",1.6],["Not sure",1.2]]},
+   {k:"scan",h:"Scanned input",q:"Are any inputs scanned or handwritten?",o:[["Yes",1.2],["No",1]]},
+   {k:"str",h:"Structured data",q:"What share of your input data is structured?",o:[["80% or more",0],["60-80%",.4],["40-60%",.7],["Under 40%",1]]}]}
+};
+const optOf=(t,k,f)=>{for(const q of TR[t].qs){if(q.k===k&&q.o)return q.o;if(q.f)for(const x of q.f)if(x.k===k)return x.o}return null};
+function sc(it,k,col){const o=optOf(it.track,k),a=it.a[k];if(!o||a==null)return null;const r=o.find(x=>x[0]===a);return r?r[col||1]:null}
+const isN=v=>typeof v==="number"&&isFinite(v);
+const lvl=c=>!isN(c)?null:c<=A.low?"Low":c<=A.med?"Medium":"High";
+const all=(...v)=>v.every(isN);
+function score(it){
+  const a=it.a,r={verdict:null,hrs:null,cpx:null,level:null,eff:null,prio:null,caps:"",fit:null,extra:[],why:[]};
+  const num=k=>{const v=parseFloat(a[k]);return isFinite(v)&&v>=0?v:null};
+  if(it.track==="agentic"){
+    const d=sc(it,"dec"),i=sc(it,"inp"),v=sc(it,"var"),h=sc(it,"hitl"),im=sc(it,"imp"),se=sc(it,"sens"),kn=sc(it,"know"),sy=sc(it,"sys"),ac=sc(it,"acc");
+    const fr=sc(it,"freq"),fte=all(fr,num("vol"),num("aht"))?fr*num("vol")*num("aht")/60/A.hours/A.days:null;
+    if(all(d,i,v)){r.fit=.4*d+.3*i+.3*v;r.verdict=r.fit>=.65?"Strong Agentic Fit":r.fit>=.4?"Hybrid: Agent + Automation":"Better Fit for RPA"}
+    const risk=all(im,se)?.6*im+.4*se:null,riskL=risk==null?null:risk<=.35?"Low":risk<=.65?"Medium":"High";
+    const pot=all(r.fit,h)?r.fit*h:null;r.pot=pot;r.risk=riskL;r.ready=all(kn,ac)?1-(kn+ac)/2:null;
+    r.hrs=all(pot,fte)?pot*fte*A.days*A.hours:null;
+    r.cpx=all(kn,sy,ac,risk)?Math.min(1,(.25*kn+.2*sy+.15*ac+.25*risk)/.85):null;r.level=lvl(r.cpx);r.eff=r.level?A.agEff[r.level]:null;
+    if(r.verdict&&r.verdict!=="Better Fit for RPA"&&all(h,sy)&&riskL){
+      r.pattern=(h<=.25?"Assistive agent: suggests, human decides":h<=.4?"Agent prepares, human approves every outcome":riskL==="High"?"Agent with human approval step (high risk)":h<=.65?"Agent acts, human handles exceptions":"Autonomous agent with robot / API tools")+(sy>=.6?", orchestrated across systems":"");
+      r.caps="Agent Builder"+(sy>=.6?" + Maestro":"")+(a.know==="No specific knowledge needed"?"":" + context grounding")+(a.inp&&a.inp.startsWith("Structured")?"":" + IXP")+(h<.8?" + Action Center (human in the loop)":"")+(a.acc&&a.acc.startsWith("APIs")?" + Integration Service / API Workflows":a.acc==="Screens (UI) only"?" + UI automation robots":" + Robots + Integration Service")}
+    if(r.verdict==="Better Fit for RPA")r.pattern="Rule-based automation: assess as an RPA process";
+    r.extra=[["Agentic fit",r.fit,"pct"],["Risk",riskL],["Readiness",r.ready,"pct"]];
+    if(r.fit!=null)r.why.push(r.fit>=.65?"The work relies on judgement and varied content, which is where agents add most.":r.fit>=.4?"Part judgement, part routine: an agent for the thinking and automation for the steps.":"The work is mostly fixed rules on structured data, so a robot is the simpler answer.");
+    if(riskL)r.why.push(riskL==="High"?"Errors would be costly or the data is sensitive, so a human approval step and guardrails are needed.":riskL==="Medium"?"Moderate risk: keep a human on exceptions.":"Low risk if something goes wrong.");
+    if(r.ready!=null)r.why.push(r.ready>=.75?"Knowledge and system access are largely in place.":"Some groundwork first: documented knowledge or system access.");
+  }else if(it.track==="testing"){
+    const ap=sc(it,"app"),ui=sc(it,"uis"),en=sc(it,"env"),dc=sc(it,"doc"),ty=sc(it,"typ"),cu=sc(it,"cur"),st=sc(it,"steps"),da=sc(it,"data"),ps=sc(it,"apps"),cy=sc(it,"cyc"),n=num("cases"),m=num("mins");
+    if(ap!=null&&ui!=null&&en!=null&&dc!=null)r.verdict=ui==="Postpone"?"Postpone":en==="Environment First"?"Environment First":"Feasible";
+    const auto=all(ty,da)&&ui!=null?Math.max(0,ty*(1-.5*(isN(ui)?ui:1))*(1-.25*da)):null;r.pot=auto;
+    const nc=all(n,cu,auto)?Math.round(n*(1-cu)*auto):null;r.ncase=nc;
+    r.hrs=all(nc,m,cy)?nc*m/60*cy*A.texec:null;
+    r.cpx=all(ap,st,da,ps,dc)&&en!=null?Math.min(1,.2*ap+.2*st+.2*da+.15*ps+.15*dc+.1*(isN(en)?en:1)):null;r.level=lvl(r.cpx);
+    r.eff=r.level&&isN(nc)?A.tSetup[r.level]+nc*A.tCase[r.level]:null;r.pay=all(r.eff,r.hrs)&&r.hrs>0?r.eff/(r.hrs/12):null;
+    if(r.verdict&&a.typ&&a.data)r.caps="Test Manager + Studio test automation"+(a.doc&&a.doc.startsWith("Step-by-step")?"":" + Autopilot for Testers (test design)")+(a.app&&a.app.startsWith("SAP")?" + SAP heatmap and change impact analysis":"")+((a.app&&a.app.startsWith("API"))||a.typ==="API / integration"?" + API test automation":"")+(a.app&&a.app.startsWith("Mobile")?" + mobile test automation":"")+(a.typ==="Performance / load"?" + performance testing":"")+(a.uis==="Changes frequently"?" + Healing Agent":"")+(a.data&&a.data.startsWith("Readily")?"":" + test data management")+(!a.alm||a.alm==="None"||a.alm==="Other tool"?"":" + "+a.alm+" integration");
+    r.extra=[["Automatable",auto,"pct"],["Test cases to automate",nc,"n"],["Payback",r.pay,"mo"]];
+    if(r.verdict)r.why.push(r.verdict==="Feasible"?"The application and environment are stable enough to automate against.":r.verdict==="Postpone"?"The application is being rebuilt, so automated tests would break. Revisit after the change.":"A test environment is needed before automation can start.");
+    if(auto!=null)r.why.push("About "+Math.round(auto*100)+"% of the manual test cases look automatable.");
+    if(r.pay!=null)r.why.push("The effort pays back in about "+r.pay.toFixed(1)+" months of saved execution time.");
+  }else{
+    const d=sc(it,"dec"),dl=sc(it,"dec",2),i=sc(it,"inp"),dig=sc(it,"inp",2),p=sc(it,"pst"),s=sc(it,"ast"),st=sc(it,"steps"),ex=sc(it,"exc"),ps=sc(it,"apps"),ac=sc(it,"acc"),sn=sc(it,"scan"),sr=sc(it,"str");
+    const fr=sc(it,"freq"),fte=all(fr,num("vol"),num("aht"))?fr*num("vol")*num("aht")/60/A.hours/A.days:null;
+    if(d&&i&&p!=null&&s!=null)r.verdict=d==="Agentic Candidate"?d:i==="Low Feasibility"?i:i==="Digitize First"?i:(p==="Postpone"||s==="Postpone")?"Postpone":"Feasible";
+    const fs=r.verdict==="Feasible"?.5*p+.5*s:1;
+    const auto=all(dig,ex,sr,dl)?Math.max(0,dig*(1-ex-.5*sr-.1*dl)):null;r.pot=auto;
+    r.hrs=all(auto,fte)?auto*fte*A.days*A.hours:null;
+    r.cpx=r.verdict&&all(st,ps,dl,sr,ac,sn)?Math.min(1,(.1*fs+.1*st+.1*ps+.3*dl+.4*sr)*ac*sn):null;r.level=lvl(r.cpx);r.eff=r.level?A.rpaEff[r.level]:null;
+    if(r.verdict&&a.exc&&a.acc&&a.scan)r.caps=r.verdict==="Agentic Candidate"?"Agent Builder + Maestro: assess as an agentic use case":"Studio + Orchestrator + Robots"+(a.scan==="Yes"||a.inp!=="Digital and Structured"?" + IXP / Document Understanding":"")+(a.acc.startsWith("APIs")?" + Integration Service / API Workflows":"")+(a.acc.startsWith("Citrix")?" + AI Computer Vision":"")+(a.dec==="Some judgement involved"||ex>=.2?" + Action Center (human in the loop)":"");
+    r.extra=[["Automation potential",auto,"pct"],["Handling time reduction",auto==null?null:auto*2/3,"pct"]];
+    if(r.verdict)r.why.push({Feasible:"Rule-based, digital and stable: a good shape for a robot.","Agentic Candidate":"The work leans on judgement, so an AI agent is the better fit than a robot.","Digitize First":"Inputs are still on paper. Digitise them first, then automate.","Low Feasibility":"Paper-based and unstructured inputs make this hard to automate today.",Postpone:"The process or its applications are about to change. Automate after the change."}[r.verdict]);
+    if(auto!=null)r.why.push("About "+Math.round(auto*100)+"% of the work could run without a person.");
+  }
+  if(r.level)r.why.push({Low:"Low effort: few systems, clean inputs.",Medium:"Medium effort: some complexity to design around.",High:"High effort: plan it as a project."}[r.level]);
+  return r;
+}
+const ROUTE={"Agentic Candidate":"agentic","Better Fit for RPA":"rpa"};
+const VCLASS={"Feasible":"p-quick","Strong Agentic Fit":"p-quick","Hybrid: Agent + Automation":"p-strat"};
+const BLOCK=new Set(["Agentic Candidate","Better Fit for RPA","Postpone","Digitize First","Environment First","Low Feasibility"]);
+const plottable=r=>r.verdict&&!BLOCK.has(r.verdict)&&isN(r.cpx)&&isN(r.hrs);
+
+/* ---------- tiny DOM helpers (values are always set as text) ---------- */
+const $=id=>document.getElementById(id);
+function el(tag,props,...kids){const e=document.createElement(tag);if(props)for(const k in props){const v=props[k];if(v==null||v===false)continue;if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k==="style")e.style.cssText=v;else e.setAttribute(k,v===true?"":v)}
+  for(const c of kids.flat())if(c!=null&&c!==false)e.append(c.nodeType?c:document.createTextNode(String(c)));return e}
+const fmtN=n=>isN(n)?Math.round(n).toLocaleString("en-US"):"–";
+const fmtP=n=>isN(n)?Math.round(n*100)+"%":"–";
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+/* ---------- state ---------- */
+const LS="uipath-discovery-studio-v1";
+let state={org:"",unit:"",items:[]},draft=null,step=0,lastId=null;
+let db=null,user=null,downloads=null,myId=null,canEdit=false,synced=false,writing=Promise.resolve();
+try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s&&Array.isArray(s.items))state=s}catch(e){}
+const SAMPLES=[
+ {id:"s1",sample:1,track:"agentic",name:"Customer email triage and reply",a:{dec:"Judgement guided by policy / SOP / knowledge",inp:"Unstructured text (emails, chats, tickets, contracts)",var:"Many variations, depends on the case",freq:"Daily",vol:300,aht:8,hitl:"Human approves exceptions only",imp:"Medium: rework or delay",sens:"Personal data (PII)",know:"Documented and up to date (SOPs, policies, knowledge base)",sys:"2-3 systems",acc:"Mix of APIs and screens (UI)",kpi:"Yes: clear KPI and sample cases available"}},
+ {id:"s2",sample:1,track:"rpa",name:"Vendor invoice posting",a:{dec:"Mostly rule-based",inp:"Digital and Unstructured",pst:"Very small change",ast:"No change expected",freq:"Daily",vol:120,aht:6,steps:"15-25 steps",exc:"5-15% of cases",apps:"2-3 applications",acc:"Web or desktop apps (browser / installed)",scan:"Yes",str:"60-80%"}},
+ {id:"s3",sample:1,track:"testing",name:"SAP order-to-cash regression",a:{app:"SAP (ECC / S/4HANA / Fiori)",uis:"Minor changes each release",env:"Dedicated and stable",doc:"High-level scenarios only",typ:"Functional regression",cyc:"Monthly",cases:400,mins:15,cur:"Under 25%",steps:"10-25 steps",data:"Needs preparation each cycle",apps:"2-3 applications",alm:"SAP Solution Manager / Cloud ALM"}}];
+function setStatus(t){$("status").textContent=t}
+function persist(){
+  try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}
+  $("nav-count").textContent=state.items.length?state.items.length:"";
+  if(db&&myId&&synced){const payload={org:state.org||"",unit:state.unit||"",items:state.items,updated:Date.now()};
+    writing=writing.then(()=>db.doc("intake/"+myId).set(payload)).then(()=>setStatus("Saved and shared with the team that sent you this page.")).catch(()=>setStatus("Could not send your answers. They are kept in this browser; use Download CSV to share them."))}
+}
+
+/* ---------- start view ---------- */
+function renderStart(){
+  const box=$("tracks");box.replaceChildren();
+  for(const t of ["agentic","testing","rpa"]){const T=TR[t];
+    box.append(el("button",{class:"track",style:"--tc:"+T.color,onclick:()=>begin(t)},el("span",{class:"tag",text:T.tag}),el("h3",{text:T.title}),el("span",{text:T.blurb}),el("span",{class:"eg",text:T.eg}),el("span",{class:"go",text:"Start, about 2 minutes →"})))}
+  $("org").value=state.org||"";$("unit").value=state.unit||"";
+}
+$("org").addEventListener("change",e=>{state.org=e.target.value.trim();persist()});
+$("unit").addEventListener("change",e=>{state.unit=e.target.value.trim();persist()});
+function begin(t,carry){draft={id:uid(),track:t,name:"",desc:"",func:"",ftes:"",a:{}};if(carry){Object.assign(draft,{name:carry.name,desc:carry.desc,func:FUNCS.includes(carry.func)||TR[t].about.funcFree?carry.func:"",ftes:carry.ftes});for(const k of ["freq","vol","aht"])if(carry.a[k]!=null&&t!=="testing")draft.a[k]=carry.a[k]}step=0;location.hash="capture";show("wizard");renderWizard()}
+
+/* ---------- wizard ---------- */
+function stepDone(i){if(i===0)return draft.name.trim().length>1;const q=TR[draft.track].qs[i-1];if(q.t==="nums")return q.f.every(f=>f.o?draft.a[f.k]:isFinite(parseFloat(draft.a[f.k]))&&parseFloat(draft.a[f.k])>0);return draft.a[q.k]!=null}
+function renderWizard(){
+  const T=TR[draft.track],total=T.qs.length+1,card=$("qcard");card.style.setProperty("--tc",T.color);$("side").style.setProperty("--tc",T.color);
+  const prog=el("div",{class:"prog","aria-hidden":"true"});for(let i=0;i<total;i++)prog.append(el("i",{class:i<=step?"on":""}));
+  const kids=[prog,el("div",{class:"eyebrow",text:T.label+" · "+(step+1)+" of "+total})];
+  const err=el("div",{class:"err",role:"alert"});
+  const next=el("button",{class:"btn primary",text:step===total-1?"See the result":"Next",onclick:()=>{if(!stepDone(step)){err.textContent=step===0?"Give it a name to continue.":"Answer this one to continue. A best guess is fine.";return}advance()}});
+  if(step===0){const ab=T.about;
+    kids.push(el("h2",{text:"Tell us what it is"}),el("p",{class:"hint",text:"One or two lines are enough."}));
+    const name=el("input",{id:"f-name",value:draft.name,placeholder:ab.ph,maxlength:"120",oninput:e=>draft.name=e.target.value});
+    const desc=el("textarea",{id:"f-desc",placeholder:ab.dph,maxlength:"600",oninput:e=>draft.desc=e.target.value});desc.value=draft.desc;
+    kids.push(el("div",{class:"field"},el("label",{for:"f-name",text:ab.name}),name),el("div",{class:"field",style:"margin-top:12px"},el("label",{for:"f-desc",text:ab.desc}),desc));
+    if(ab.funcFree)kids.push(el("div",{class:"field",style:"margin-top:12px"},el("label",{for:"f-func",text:ab.func}),el("input",{id:"f-func",value:draft.func,placeholder:"e.g. ERP, Digital channels",maxlength:"80",oninput:e=>draft.func=e.target.value})));
+    else{const chips=el("div",{class:"chips",role:"group","aria-label":ab.func});for(const f of FUNCS)chips.append(el("button",{class:"chip","aria-pressed":String(draft.func===f),text:f,onclick:()=>{draft.func=f;renderWizard()}}));
+      kids.push(el("div",{class:"field",style:"margin-top:12px"},el("label",{text:ab.func}),chips))}
+    kids.push(el("div",{class:"field",style:"margin-top:12px;max-width:260px"},el("label",{for:"f-ftes",text:draft.track==="testing"?"Testers working on this (FTEs, optional)":"People doing this today (FTEs, optional)"}),el("input",{id:"f-ftes",type:"number",min:"0",step:"0.5",value:draft.ftes,inputmode:"decimal",oninput:e=>draft.ftes=e.target.value})));
+  }else{const q=T.qs[step-1];
+    kids.push(el("h2",{text:q.q}));if(q.hint)kids.push(el("p",{class:"hint",text:q.hint}));else kids.push(el("p",{class:"hint",text:"Pick the closest match."}));
+    if(q.t==="nums"){const row=el("div",{class:"grid2"});
+      for(const f of q.f){if(f.o){const sel=el("select",{id:"f-"+f.k,onchange:e=>{draft.a[f.k]=e.target.value||null;renderSide()}},el("option",{value:"",text:"Choose…"}));for(const o of f.o)sel.append(el("option",{value:o[0],text:o[0],selected:draft.a[f.k]===o[0]}));row.append(el("div",{class:"field"},el("label",{for:"f-"+f.k,text:f.l}),sel))}
+        else row.append(el("div",{class:"field"},el("label",{for:"f-"+f.k,text:f.l}),el("input",{id:"f-"+f.k,type:"number",min:"0",step:"any",inputmode:"decimal",value:draft.a[f.k]??"",oninput:e=>{draft.a[f.k]=e.target.value===""?null:parseFloat(e.target.value);renderSide()}})))}
+      kids.push(row)}
+    else{const opts=el("div",{class:"opts",role:"group","aria-label":q.q});q.o.forEach((o,i)=>opts.append(el("button",{class:"opt","aria-pressed":String(draft.a[q.k]===o[0]),onclick:()=>{draft.a[q.k]=o[0];renderSide();setTimeout(advance,160)}},el("kbd",{text:String(i+1)}),el("span",{text:o[0]}))));kids.push(opts)}
+  }
+  kids.push(err,el("div",{class:"qnav"},el("button",{class:"btn ghost",text:step===0?"Cancel":"Back",onclick:()=>{if(step===0){draft=null;location.hash="capture";show("start")}else{step--;renderWizard()}}}),next));
+  card.replaceChildren(...kids);renderSide();
+  const f=card.querySelector(step===0?"#f-name":".opt[aria-pressed='true'], .opt, select, input");if(f)f.focus({preventScroll:true});
+}
+function advance(){if(!draft||!stepDone(step))return;const total=TR[draft.track].qs.length+1;if(step<total-1){step++;renderWizard()}else finish()}
+document.addEventListener("keydown",e=>{if(!draft||$("v-wizard").hidden||step===0)return;const q=TR[draft.track].qs[step-1];if(q.t==="nums"){if(e.key==="Enter")advance();return}
+  if(/^[1-9]$/.test(e.key)&&!e.metaKey&&!e.ctrlKey){const o=q.o[+e.key-1];if(o){draft.a[q.k]=o[0];renderWizard();setTimeout(advance,160)}}});
+function meter(label,frac,valText){return el("div",{class:"meter"},el("div",{class:"lab"},el("span",{text:label}),el("span",{class:"val num",text:valText})),el("div",{class:"bar"},el("b",{style:"width:"+(isN(frac)?Math.max(3,Math.min(100,frac*100)):0)+"%"})))}
+function renderSide(){const r=score(draft),T=TR[draft.track],answered=T.qs.filter((q,i)=>stepDone(i+1)).length;
+  const fitLab=draft.track==="agentic"?"Agentic fit":draft.track==="testing"?"Automatable":"Automation potential",fit=draft.track==="agentic"?r.fit:r.pot;
+  $("side").replaceChildren(el("h3",{text:"Live signals"}),el("div",{class:"small mute",text:"These fill in as you answer."}),
+    meter(fitLab,fit,isN(fit)?fmtP(fit):"waiting"),
+    meter("Hours freed per year",isN(r.hrs)?Math.min(1,r.hrs/(A.thr*4)):null,isN(r.hrs)?fmtN(r.hrs)+" h":"waiting"),
+    meter("Effort to build",r.cpx,r.level?r.level:"waiting"),
+    el("div",{class:"note",text:answered+" of "+T.qs.length+" questions answered. Press 1 to 9 to pick an option."}))}
+function finish(){const it={...draft,name:draft.name.trim(),desc:draft.desc.trim(),at:Date.now()};const i=state.items.findIndex(x=>x.id===it.id);if(i>=0)state.items[i]=it;else state.items.push(it);lastId=it.id;draft=null;persist();location.hash="capture";show("result");renderResult(it);syncIdea(it)}
+
+/* ---------- result ---------- */
+function pill(v){return el("span",{class:"pill "+(VCLASS[v]||"p-block"),text:v||"Incomplete"})}
+function renderResult(it){const r=score(it),T=TR[it.track],v=$("v-result"),route=ROUTE[r.verdict];
+  const tiles=el("div",{class:"tiles"},
+    el("div",{class:"tile"},el("div",{class:"k",text:it.track==="testing"?"Hours saved per year":"Hours freed per year"}),el("div",{class:"v",text:fmtN(r.hrs)}),el("div",{class:"s",text:isN(r.hrs)?"about "+(r.hrs/(A.days*A.hours)).toFixed(1)+" FTE":""})),
+    el("div",{class:"tile"},el("div",{class:"k",text:"Effort to build"}),el("div",{class:"v",text:r.level||"–"}),el("div",{class:"s",text:isN(r.eff)?"around "+fmtN(r.eff)+" hours":""})),
+    ...r.extra.map(x=>el("div",{class:"tile"},el("div",{class:"k",text:x[0]}),el("div",{class:"v",text:x[2]==="pct"?fmtP(x[1]):x[2]==="n"?fmtN(x[1]):x[2]==="mo"?(isN(x[1])?x[1].toFixed(1)+" mo":"–"):(x[1]||"–")}))));
+  v.replaceChildren(el("div",{class:"result",style:"--tc:"+T.color},
+    el("div",{class:"eyebrow",text:T.label+(it.func?" · "+it.func:"")}),el("h2",{text:it.name}),
+    el("div",{style:"display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px"},pill(r.verdict)),
+    tiles,el("h3",{style:"font-size:16px;margin-bottom:6px",text:"Why"}),el("ul",{class:"why"},r.why.map(w=>el("li",{text:w}))),
+    el("div",{class:"actions"},route?el("button",{class:"btn primary",text:route==="rpa"?"Assess it as an RPA process":"Assess it as an agentic use case",onclick:()=>begin(route,it)}):null,
+      el("button",{class:route?"btn":"btn primary",text:"Capture another idea",onclick:()=>show("start")}),el("a",{class:"btn",href:"#map",style:"text-decoration:none",text:"See it on the map"}),
+      el("button",{class:"btn ghost",text:"Edit answers",onclick:()=>edit(it.id)}))));
+}
+function edit(id){const it=state.items.find(x=>x.id===id);if(!it)return;draft=JSON.parse(JSON.stringify(it));step=0;location.hash="capture";show("wizard");renderWizard()}
+function removeItem(id){const it=state.items.find(x=>x.id===id);if(cloud&&it&&it.rid)cloud.withdraw(it.rid).catch(()=>{});state.items=state.items.filter(x=>x.id!==id);persist();renderMap()}
+
+/* ---------- opportunity map ---------- */
+const NS="http://www.w3.org/2000/svg";
+function svg(tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}
+const YT=[0,250,500,1000,2500,5000,10000,20000];
+function yFrac(h){if(h<=1000)return h/1000*.5;return .5+.5*Math.min(1,Math.log(h/1000)/Math.log(20))}
+function renderMap(){
+  const real=state.items,items=real.length?real:SAMPLES,scored=items.map(it=>({it,r:score(it)}));
+  $("sample-note").replaceChildren();if(!real.length)$("sample-note").append(el("span",{class:"sample",text:"Sample ideas shown"})," Capture your own to replace them.");
+  const eff=scored.reduce((s,x)=>s+(isN(x.r.eff)?x.r.eff:0),0),hrs=scored.reduce((s,x)=>s+(plottable(x.r)?x.r.hrs:0),0);
+  $("sumrow").replaceChildren(...[["Ideas captured",items.length],["Hours saved per year",fmtN(hrs)],["Build effort (hours)",fmtN(eff)]].map(x=>el("div",{class:"tile"},el("div",{class:"k",text:x[0]}),el("div",{class:"v",text:String(x[1])}))));
+  const m=$("map");m.replaceChildren();const X0=70,X1=740,Y0=20,Y1=360,W=X1-X0,H=Y1-Y0,x=c=>X0+c*W,y=h=>Y1-yFrac(h)*H;
+  const css=getComputedStyle(document.documentElement),ink=css.getPropertyValue("--ink").trim(),mute=css.getPropertyValue("--mute").trim(),line=css.getPropertyValue("--line").trim(),soft=css.getPropertyValue("--soft").trim();
+  for(const t of YT){m.append(svg("line",{x1:X0,x2:X1,y1:y(t),y2:y(t),stroke:line,"stroke-width":.6,"stroke-dasharray":"3 4"}),svg("text",{x:X0-8,y:y(t)+4,"text-anchor":"end","font-size":12,fill:mute},t>=1000?(t/1000)+"k":String(t)))}
+  for(const c of [0,.35,.65,1]){m.append(svg("line",{x1:x(c),x2:x(c),y1:Y0,y2:Y1,stroke:line,"stroke-width":.6,"stroke-dasharray":"3 4"}),svg("text",{x:x(c),y:Y1+18,"text-anchor":"middle","font-size":12,fill:mute},Math.round(c*100)+"%"))}
+  m.append(svg("text",{x:(X0+X1)/2,y:Y1+56,"text-anchor":"middle","font-size":13,fill:mute},"Build effort (complexity) →"),
+    svg("text",{x:16,y:(Y0+Y1)/2,"text-anchor":"middle","font-size":13,fill:mute,transform:"rotate(-90 16 "+(Y0+Y1)/2+")"},"Hours saved per year →"),
+    svg("text",{x:x(.35),y:Y1+33,"text-anchor":"middle","font-size":11,fill:mute},"low | medium"),svg("text",{x:x(.65),y:Y1+33,"text-anchor":"middle","font-size":11,fill:mute},"medium | high"));
+  scored.forEach((s,i)=>{if(!plottable(s.r))return;const T=TR[s.it.track],cx=x(s.r.cpx),cy=y(Math.min(s.r.hrs,20000)),g=svg("g",{});
+    g.append(svg("title",{},s.it.name+": "+fmtN(s.r.hrs)+" hours per year, "+s.r.level+" effort"),svg("circle",{cx,cy,r:13,fill:T.color,opacity:s.it.sample?.55:.95,stroke:css.getPropertyValue("--card").trim(),"stroke-width":2}),
+      svg("text",{x:cx,y:cy+4.5,"text-anchor":"middle","font-size":12,"font-weight":700,fill:"#fff"},T.letter),
+      svg("text",{x:cx>X1-190?cx-18:cx+18,y:cy+4,"text-anchor":cx>X1-190?"end":"start","font-size":12.5,fill:ink},s.it.name.length>34?s.it.name.slice(0,33)+"…":s.it.name));m.append(g)});
+  const tb=$("mine");tb.replaceChildren(el("tr",null,...["Track","Idea","Hours / year saved","Build effort",""].map((h,i)=>el("th",{class:i===2?"r":"",text:h}))));
+  for(const s of scored){const T=TR[s.it.track];tb.append(el("tr",null,el("td",null,el("span",{class:"tt",style:"color:"+T.color,text:T.tag})),
+    el("td",null,el("strong",{text:s.it.name}),s.it.sample?el("span",{class:"sample",text:"Sample"}):null,el("div",{class:"small mute",text:s.it.desc||""})),
+    el("td",{class:"r",text:fmtN(s.r.hrs)}),el("td",{text:s.r.level||"–"}),
+    el("td",null,s.it.sample?null:el("span",{style:"display:flex;gap:12px"},el("button",{class:"linkbtn",text:"Edit",onclick:()=>edit(s.it.id)}),el("button",{class:"linkbtn",text:"Remove",onclick:()=>removeItem(s.it.id)})))))}
+}
+
+/* ---------- export ---------- */
+const csvCell=v=>{v=v==null?"":String(v);if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+function qCols(t){const out=[];for(const q of TR[t].qs){if(q.f)for(const f of q.f)out.push([f.k,f.l]);else out.push([q.k,q.h])}return out}
+function toCSV(rows){// rows: [{org,unit,who,it}] ; one block per track, answers in the same order as the workbook's white cells
+  const lines=[];for(const t of ["agentic","testing","rpa"]){const rs=rows.filter(r=>r.it.track===t);if(!rs.length)continue;const qc=qCols(t),ab=TR[t].about;
+    lines.push(csvCell(TR[t].label.toUpperCase()));
+    lines.push(["Organisation","Business unit","Submitted by",ab.func,ab.name,"Description","FTEs",...qc.map(c=>c[1]),"Assessment","Hours per year saved","Complexity %","Build effort level","Build effort hours","Recommended pattern","Suggested UiPath capabilities"].map(csvCell).join(","));
+    for(const r of rs){const s=score(r.it);lines.push([r.org,r.unit,r.who,r.it.func,r.it.name,r.it.desc,r.it.ftes,...qc.map(c=>r.it.a[c[0]]),s.verdict,isN(s.hrs)?Math.round(s.hrs):"",isN(s.cpx)?Math.round(s.cpx*100):"",s.level,isN(s.eff)?Math.round(s.eff):"",s.pattern||"",s.caps].map(csvCell).join(","))}
+    lines.push("")}
+  return "﻿"+lines.join("\r\n")}
+async function saveCSV(rows,btn,name){if(!rows.length){flash(btn,"Nothing to export yet");return}const data=toCSV(rows);
+  if(downloads){try{await downloads.save({filename:name,data});flash(btn,"Saved");return}catch(e){if(e&&e.code==="declined")return}}
+  try{await navigator.clipboard.writeText(data);flash(btn,"Copied as CSV text")}catch(e){flash(btn,"Could not export here")}}
+function flash(btn,t){const o=btn.dataset.o||(btn.dataset.o=btn.textContent);btn.textContent=t;setTimeout(()=>btn.textContent=o,1800)}
+const mineRows=()=>state.items.map(it=>({org:state.org,unit:state.unit,who:"",it}));
+$("exp-mine").addEventListener("click",e=>saveCSV(mineRows(),e.currentTarget,"discovery-ideas.csv"));
+$("copy-mine").addEventListener("click",async e=>{const b=e.currentTarget;if(!state.items.length){flash(b,"Nothing to copy yet");return}
+  const txt=state.items.map(it=>{const s=score(it);return TR[it.track].label+": "+it.name+"\n  Assessment: "+(s.verdict||"incomplete")+" | Hours/year saved: "+fmtN(s.hrs)+" | Build effort: "+(s.level||"–")+"\n"+qCols(it.track).map(c=>"  "+c[1]+": "+(it.a[c[0]]??"")).join("\n")}).join("\n\n");
+  try{await navigator.clipboard.writeText((state.org?state.org+"\n\n":"")+txt);flash(b,"Copied")}catch(err){flash(b,"Copy not allowed here")}});
+
+/* ---------- inbox (editors only) ---------- */
+let inboxRows=[];
+async function loadInbox(){if(cloud&&canEdit)return loadCloudInbox();const tb=$("all"),note=$("inbox-note");if(!db||!canEdit){tb.replaceChildren();note.textContent="The inbox needs shared storage, which is not available in this view.";return}
+  note.textContent="Loading…";let snap;try{snap=await Promise.race([db.collection("intake").get(),new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),10000))])}catch(e){note.textContent="Could not load submissions. Try Refresh.";return}
+  const docs=snap.docs.map(d=>({id:d.id,data:d.data()})).filter(d=>d.data&&Array.isArray(d.data.items));
+  let names={};try{if(user&&user.profiles)names=await user.profiles(docs.map(d=>d.id))}catch(e){}
+  inboxRows=[];for(const d of docs)for(const it of d.data.items)if(it&&TR[it.track]&&it.a)inboxRows.push({org:d.data.org||"",unit:d.data.unit||"",who:(names[d.id]&&names[d.id].name)||"",it});
+  inboxRows.sort((a,b)=>(b.it.at||0)-(a.it.at||0));
+  tb.replaceChildren(el("tr",null,...["Customer","Track","Idea","Assessment","Hours / year saved","Build effort","Suggested UiPath capabilities"].map((h,i)=>el("th",{class:i===4?"r":"",text:h}))));
+  for(const r of inboxRows){const s=score(r.it),T=TR[r.it.track];tb.append(el("tr",null,
+    el("td",null,el("strong",{text:r.org||"Not given"}),el("div",{class:"small mute",text:[r.who,r.unit].filter(Boolean).join(" · ")})),
+    el("td",null,el("span",{class:"tt",style:"color:"+T.color,text:T.tag})),
+    el("td",null,el("strong",{text:String(r.it.name||"")}),el("div",{class:"small mute",text:String(r.it.desc||"")}),s.pattern?el("div",{class:"small",text:s.pattern}):null),
+    el("td",null,pill(s.verdict)),el("td",{class:"r",text:fmtN(s.hrs)}),el("td",{text:s.level?s.level+(isN(s.eff)?" · "+fmtN(s.eff)+" h":""):"–"}),el("td",{class:"caps",text:s.caps||"–"})))}
+  note.textContent=inboxRows.length?inboxRows.length+" ideas from "+docs.length+" people. The CSV lists answers in the same order as the workbook's question columns.":"Nothing has been sent yet. Share this page with a customer as a contributor to start collecting."}
+$("exp-all").addEventListener("click",e=>{if(cloud&&canEdit){if(!cloudRecs.length){flash(e.currentTarget,"Nothing to export yet");return}dlCSV("discovery-inbox.csv",recCSV());flash(e.currentTarget,"Downloaded");return}saveCSV(inboxRows,e.currentTarget,"discovery-inbox.csv")});
+$("refresh").addEventListener("click",loadInbox);
+
+/* ---------- UiPath: Data Fabric + assessment agent ---------- */
+function payloadOf(it){const s=score(it),ans={};if(it.ftes)ans["FTEs on this work"]=it.ftes;
+  for(const [k,l] of qCols(it.track)){const v=it.a[k];if(v!=null&&v!=="")ans[l]=v}
+  return {ideaKey:it.id,track:it.track,ideaName:it.name||"",businessFunction:it.func||"",description:it.desc||"",organisation:state.org||"",businessUnit:state.unit||"",answers:ans,
+    rule:{verdict:s.verdict,hoursPerYear:isN(s.hrs)?Math.round(s.hrs):null,complexityPct:isN(s.cpx)?Math.round(s.cpx*100):null,effortLevel:s.level,pattern:s.pattern||"",capabilities:s.caps||"",why:s.why}}}
+const syncing=new Set();
+async function syncIdea(it){if(!cloud||!it||it.sample||syncing.has(it.id))return;syncing.add(it.id);setStatus("Sending “"+(it.name||"your idea")+"” to the team…");
+  try{const r=await cloud.saveIdea(payloadOf(it),it.rid);const cur=state.items.find(x=>x.id===it.id);if(cur){cur.rid=r.recordId;cur.sent=Date.now()}
+    try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}
+    setStatus(r.status==="Failed"?"Sent to the team. The AI review could not start, so the team will run it for you.":"Sent to the team. A UiPath agent is reviewing it to prepare your scoping session.")}
+  catch(e){console.error(e);setStatus("Could not send this idea. It is kept in this browser; use Download CSV on the My ideas tab to share it.")}
+  finally{syncing.delete(it.id)}}
+
+const PRIO={"Quick win":"p-quick","Strategic bet":"p-strat","Consider later":"p-low","Park":"p-block"};
+const STAT={Submitted:"Waiting for the agent",Assessing:"Agent is reviewing",Assessed:"Reviewed",Failed:"Review failed",Withdrawn:"Withdrawn by customer"};
+const who=r=>(r.RecordOwner&&r.RecordOwner.Name)||(r.CreatedBy&&r.CreatedBy.Name)||"";
+const recTrack=r=>TR[r.Track]?r.Track:"rpa";
+function detailBlock(r){const sec=(h,t)=>t?el("div",{class:"dsec"},el("h4",{text:h}),el("div",{class:"pre",text:t})):null;
+  return el("details",{class:"brief"},el("summary",{text:"Agent brief and reasoning"}),
+    sec("Rationale",r.AgentRationale),sec("Recommended approach",r.AgentApproach),sec("Suggested UiPath capabilities",r.AgentCapabilities),
+    sec("Scoping brief",r.AgentBrief),sec("Open questions for the session",r.AgentOpenQuestions),
+    r.AgentAgrees===false?sec("Where the agent disagrees with the scorecard",r.AgentDivergence):null)}
+function agentCell(r){const st=r.Status||"Submitted";
+  if(st!=="Assessed")return el("td",null,el("div",{class:"small "+(st==="Failed"?"err":"mute"),text:STAT[st]||st}),st==="Failed"&&r.AssessmentError?el("div",{class:"small mute",text:r.AssessmentError}):null);
+  return el("td",null,el("div",{style:"display:flex;gap:8px;flex-wrap:wrap;align-items:center"},el("span",{class:"pill "+(PRIO[r.AgentPriority]||"p-dep"),text:r.AgentPriority||"–"}),el("strong",{class:"small",text:r.AgentClassification||""})),
+    el("div",{class:"small mute num",style:"margin-top:4px",text:"Value "+(r.AgentValueScore??"–")+"/5 · Feasibility "+(r.AgentFeasibilityScore??"–")+"/5 · Risk "+(r.AgentRiskScore??"–")+"/5 · "+(r.AgentConfidence||"?")+" confidence"}),
+    el("div",{class:"small",style:"margin-top:6px",text:r.AgentSummary||""}),detailBlock(r))}
+function renderCloudInbox(){const tb=$("all"),note=$("inbox-note"),PS=25;
+  const rows=cloudRecs.filter(r=>r.Status!=="Withdrawn").sort((a,b)=>String(b.CreateTime||"").localeCompare(String(a.CreateTime||"")));
+  const pages=Math.max(1,Math.ceil(rows.length/PS));inboxPage=Math.min(inboxPage,pages-1);const slice=rows.slice(inboxPage*PS,inboxPage*PS+PS);
+  tb.replaceChildren(el("tr",null,...["Customer","Idea","Scorecard","Agent assessment",""].map(h=>el("th",{text:h}))));
+  for(const r of slice){const T=TR[recTrack(r)];
+    tb.append(el("tr",null,
+      el("td",null,el("strong",{text:r.Organisation||"Not given"}),el("div",{class:"small mute",text:[who(r),r.BusinessUnit].filter(Boolean).join(" · ")})),
+      el("td",null,el("span",{class:"tt",style:"color:"+T.color,text:T.tag}),el("div",null,el("strong",{text:r.IdeaName||""})),el("div",{class:"small mute clamp",text:r.Description||""})),
+      el("td",null,pill(r.RuleVerdict||null),el("div",{class:"small mute num",style:"margin-top:4px",text:fmtN(r.HoursPerYear)+" h/yr · "+(r.EffortLevel||"–")+" effort"})),
+      agentCell(r),
+      el("td",null,el("button",{class:"linkbtn",text:r.Status==="Assessed"||r.Status==="Failed"?"Re-run agent":"Run agent",onclick:async e=>{const b=e.currentTarget;b.disabled=true;b.textContent="Starting…";
+        const res=await cloud.reassess(r);Object.assign(r,res.status==="Assessing"?{Status:"Assessing",AgentJobKey:res.jobKey}:{Status:"Failed",AssessmentError:res.error||""});renderCloudInbox()}}))))}
+  const pager=$("inbox-pager");pager.replaceChildren();
+  if(rows.length>PS){pager.append(el("button",{class:"btn ghost",text:"← Previous",disabled:inboxPage===0,onclick:()=>{inboxPage--;renderCloudInbox()}}),
+    el("span",{class:"small mute num",text:"Showing "+(inboxPage*PS+1)+"–"+Math.min(rows.length,inboxPage*PS+PS)+" of "+rows.length}),
+    el("button",{class:"btn ghost",text:"Next →",disabled:inboxPage>=pages-1,onclick:()=>{inboxPage++;renderCloudInbox()}}))}
+  const busy=rows.filter(r=>r.Status==="Assessing"||r.Status==="Submitted").length,orgs=new Set(rows.map(r=>r.Organisation||"")).size;
+  note.textContent=rows.length?rows.length+" ideas from "+orgs+" organisation"+(orgs===1?"":"s")+" in Data Fabric (Discovery Idea)."+(busy?" "+busy+" still waiting for the agent; press Refresh in a minute.":""):"Nothing has been sent yet. Share this page with customers to start collecting ideas."}
+async function loadCloudInbox(){const note=$("inbox-note");note.textContent="Loading ideas from UiPath…";
+  try{cloudRecs=await cloud.listIdeas()}catch(e){note.textContent="Could not load ideas. You may not have access to the Discovery Idea table.";return}
+  renderCloudInbox();
+  const open=cloudRecs.filter(r=>r.Status==="Assessing"&&r.AgentJobKey);if(!open.length)return;
+  for(const r of open){try{const u=await cloud.collect(r);Object.assign(r,u)}catch(e){console.error(e)}}
+  renderCloudInbox()}
+const recCSV=()=>{const cols=[["Organisation","Organisation"],["Business unit","BusinessUnit"],["Submitted by",who],["Track","Track"],["Idea","IdeaName"],["Business function","BusinessFunction"],["Description","Description"],
+  ["Scorecard verdict","RuleVerdict"],["Hours per year saved","HoursPerYear"],["Complexity %","ComplexityPct"],["Build effort","EffortLevel"],["Status","Status"],
+  ["Agent classification","AgentClassification"],["Agent priority","AgentPriority"],["Value (1-5)","AgentValueScore"],["Feasibility (1-5)","AgentFeasibilityScore"],["Risk (1-5)","AgentRiskScore"],["Confidence","AgentConfidence"],
+  ["Summary","AgentSummary"],["Rationale","AgentRationale"],["Recommended approach","AgentApproach"],["UiPath capabilities","AgentCapabilities"],["Open questions","AgentOpenQuestions"],["Scoping brief","AgentBrief"],["Answers (JSON)","AnswersJson"]];
+  const lines=[cols.map(c=>csvCell(c[0])).join(",")];for(const r of cloudRecs.filter(r=>r.Status!=="Withdrawn"))lines.push(cols.map(c=>csvCell(typeof c[1]==="function"?c[1](r):r[c[1]])).join(","));return "﻿"+lines.join("\r\n")};
+function dlCSV(name,data){const a=el("a",{href:URL.createObjectURL(new Blob([data],{type:"text/csv"})),download:name});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+cloudReady.then(async api=>{
+  if(!api){if(cloudErr)setStatus("Not connected to UiPath ("+cloudErr+"). Your answers are kept in this browser; use Download CSV to share them.");return}
+  setStatus("Connected to UiPath. Each idea you finish is sent to the team that shared this page.");
+  for(const it of [...state.items])if(!it.sample&&(!it.sent||(it.at||0)>it.sent))await syncIdea(it);
+  try{cloudRecs=await api.listIdeas();canEdit=true;$("nav-inbox").hidden=false;if(location.hash==="#inbox")show("inbox")}catch(e){}
+});
+
+/* ---------- routing ---------- */
+function show(name){for(const v of ["start","wizard","result","map","inbox"])$("v-"+v).hidden=v!==name;
+  const tab=name==="map"?"map":name==="inbox"?"inbox":"capture";for(const t of ["capture","map","inbox"])$("nav-"+t).toggleAttribute("aria-current",false);$("nav-"+tab).setAttribute("aria-current","page");
+  if(name==="start")renderStart();if(name==="map")renderMap();if(name==="inbox")loadInbox();window.scrollTo(0,0)}
+function route(){const h=location.hash.replace("#","");if(h==="map")show("map");else if(h==="inbox"&&canEdit)show("inbox");else if(draft){show("wizard")}else if(!$("v-result").hidden&&lastId){}else show("start")}
+window.addEventListener("hashchange",route);
+$("nav-capture").addEventListener("click",()=>{if(!draft)show("start")});
+$("nav-count").textContent=state.items.length?state.items.length:"";
+route();
+new MutationObserver(()=>{if(!$("v-map").hidden)renderMap()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+
+/* ---------- shared storage: lights up when available ---------- */
+(async()=>{
+  if(!window.claude||!window.claude.use){setStatus("Your answers are kept in this browser. Use Download CSV or Copy as text on the My ideas tab to share them.");return}
+  try{[db,user,downloads]=await Promise.all([claude.use("db"),claude.use("user"),claude.use("downloads")])}catch(e){}
+  try{canEdit=(await (user&&user.canEdit()))??false}catch(e){}
+  if(canEdit){$("nav-inbox").hidden=false;if(location.hash==="#inbox")show("inbox")}
+  if(!db||!user){setStatus("Your answers are kept in this browser. Use Download CSV or Copy as text on the My ideas tab to share them.");return}
+  try{myId=await user.id()}catch(e){}
+  if(!myId){setStatus("Your answers are kept in this browser. Use Download CSV or Copy as text on the My ideas tab to share them.");return}
+  try{const snap=await Promise.race([db.doc("intake/"+myId).get(),new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")),10000))]);
+    if(snap.metadata&&snap.metadata.fromCache&&!snap.exists)throw new Error("cache only");
+    if(snap.exists){const d=snap.data()||{},remote=Array.isArray(d.items)?d.items:[],byId=new Map(remote.map(x=>[x.id,x]));
+      for(const it of state.items){const o=byId.get(it.id);if(!o||(it.at||0)>(o.at||0))byId.set(it.id,it)}
+      state={org:state.org||d.org||"",unit:state.unit||d.unit||"",items:[...byId.values()].map(x=>JSON.parse(JSON.stringify(x)))}}
+    synced=true;const local=state.items.length;try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}
+    $("nav-count").textContent=local?local:"";setStatus("Connected. Each idea is saved and shared with the team that sent you this page.");
+    if(!$("v-start").hidden)renderStart();if(!$("v-map").hidden)renderMap();
+    if(local&&(!snap.exists||(snap.data().items||[]).length!==local))persist();
+  }catch(e){setStatus("Working offline. Your answers are kept in this browser; use Download CSV to share them.")}
+})();
+</script>
+</body>
+</html>

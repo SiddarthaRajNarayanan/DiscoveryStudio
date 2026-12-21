@@ -1,0 +1,23 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "DiscoveryIdeaAssessor",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "c736b228-027d-4092-9b7e-c9da3698e2dc",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "DiscoveryIdeaAssessor"
+    },
+    "locks": [],
+    "key": "de08a11b-940a-4016-9bea-9d233994e2ba",
+    "files": []
+  }
+}

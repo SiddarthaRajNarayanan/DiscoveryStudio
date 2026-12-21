@@ -1,0 +1,164 @@
+{
+  "$schema": "https://cloud.uipath.com/draft/2024-12/entry-point",
+  "$id": "entry-points.json",
+  "entryPoints": [
+    {
+      "filePath": "/content/agent.json",
+      "uniqueId": "18242d91-95fc-4b29-a33d-b3e4366277b6",
+      "type": "agent",
+      "input": {
+        "type": "object",
+        "properties": {
+          "track": {
+            "type": "string",
+            "enum": [
+              "agentic",
+              "testing",
+              "rpa"
+            ],
+            "description": "Discovery Studio track the idea was captured under: agentic = AI agent use case, testing = test automation scope, rpa = rule-based robot process"
+          },
+          "ideaName": {
+            "type": "string",
+            "description": "Name of the idea, process or test suite"
+          },
+          "businessFunction": {
+            "type": "string",
+            "description": "Business function or application area"
+          },
+          "description": {
+            "type": "string",
+            "description": "Free-text description written by the submitter"
+          },
+          "organisation": {
+            "type": "string",
+            "description": "Submitting organisation"
+          },
+          "businessUnit": {
+            "type": "string",
+            "description": "Business unit or team (optional, may be empty)"
+          },
+          "answers": {
+            "type": "string",
+            "description": "JSON string: object mapping question label to the submitter's chosen answer or number"
+          },
+          "ruleAssessment": {
+            "type": "string",
+            "description": "JSON string: the app's deterministic score {verdict, hoursPerYear, complexityPct, effortLevel, pattern, capabilities, why[]}"
+          }
+        },
+        "required": [
+          "track",
+          "ideaName",
+          "businessFunction",
+          "description",
+          "organisation",
+          "answers",
+          "ruleAssessment"
+        ]
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "classification": {
+            "type": "string",
+            "enum": [
+              "Classic RPA",
+              "Agentic automation",
+              "Hybrid: agent + robots",
+              "API / integration",
+              "Test automation",
+              "Not a good candidate yet"
+            ],
+            "description": "Best-fit automation approach"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "Quick win",
+              "Strategic bet",
+              "Consider later",
+              "Park"
+            ],
+            "description": "Quick win = high value, high feasibility, low/medium risk; Strategic bet = high value but harder or riskier; Consider later = moderate; Park = low value or blocked"
+          },
+          "valueScore": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Business value, 1 = minimal, 5 = very high"
+          },
+          "feasibilityScore": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Ease and readiness to build, 1 = very hard or blocked, 5 = straightforward"
+          },
+          "riskScore": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Delivery and operational risk, 1 = low, 5 = highest risk"
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "High",
+              "Medium",
+              "Low"
+            ],
+            "description": "Confidence given how complete and consistent the input is"
+          },
+          "summary": {
+            "type": "string",
+            "description": "At most 2 sentences: what the idea is and the recommendation"
+          },
+          "rationale": {
+            "type": "string",
+            "description": "3-6 short bullet lines, each starting with '- ', explaining the scores"
+          },
+          "recommendedApproach": {
+            "type": "string",
+            "description": "Solution pattern plus human-in-the-loop design"
+          },
+          "uipathCapabilities": {
+            "type": "string",
+            "description": "Comma-separated current UiPath products that fit"
+          },
+          "brief": {
+            "type": "string",
+            "description": "Markdown one-pager for a CoE scoping session with sections: Problem, Current process, Proposed solution, Expected benefit, Risks & controls, Prerequisites"
+          },
+          "openQuestions": {
+            "type": "string",
+            "description": "3-6 questions for the scoping session, one per line"
+          },
+          "agreesWithRuleScore": {
+            "type": "boolean",
+            "description": "true if the assessment agrees with the rule-based verdict"
+          },
+          "divergenceNote": {
+            "type": "string",
+            "description": "Why the assessment differs from the rule-based verdict; empty string if it agrees"
+          }
+        },
+        "required": [
+          "classification",
+          "priority",
+          "valueScore",
+          "feasibilityScore",
+          "riskScore",
+          "confidence",
+          "summary",
+          "rationale",
+          "recommendedApproach",
+          "uipathCapabilities",
+          "brief",
+          "openQuestions",
+          "agreesWithRuleScore",
+          "divergenceNote"
+        ]
+      }
+    }
+  ]
+}

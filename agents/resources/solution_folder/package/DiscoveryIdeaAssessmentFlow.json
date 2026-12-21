@@ -1,0 +1,23 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "DiscoveryIdeaAssessmentFlow",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "1604bf68-361d-47fd-899b-76d49956839e",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "DiscoveryIdeaAssessmentFlow"
+    },
+    "locks": [],
+    "key": "3235b32d-061a-495a-8c64-e5821b2f40b2",
+    "files": []
+  }
+}

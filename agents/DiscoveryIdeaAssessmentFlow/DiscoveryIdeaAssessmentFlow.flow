@@ -1,0 +1,1135 @@
+{
+  "id": "f441c8b7-9ca4-4fc7-baab-7a934c531d17",
+  "version": "1.9",
+  "name": "DiscoveryIdeaAssessmentFlow",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "core.trigger.manual",
+      "typeVersion": "1.0",
+      "ui": {
+        "position": {
+          "x": 256,
+          "y": 144
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false,
+        "placeholder": {
+          "x": 256,
+          "y": 144
+        }
+      },
+      "display": {
+        "label": "Manual trigger",
+        "icon": "play"
+      },
+      "model": {
+        "type": "bpmn:StartEvent",
+        "entryPointId": true
+      },
+      "outputs": {
+        "output": {
+          "type": "object",
+          "description": "Data passed when manually triggering the process.",
+          "source": "null",
+          "var": "output"
+        }
+      },
+      "inputs": {
+        "entryPointId": "8f3c9de8-0102-4008-8000-8e3ed2af0102",
+        "isDefaultEntryPoint": true
+      }
+    },
+    {
+      "id": "assess",
+      "type": "uipath.core.agent.4d26c5f3-1647-4c66-aca9-78ae88a9c651",
+      "typeVersion": "1.0.0",
+      "ui": {
+        "position": {
+          "x": 448,
+          "y": 144
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false,
+        "placeholder": {
+          "x": 448,
+          "y": 144
+        }
+      },
+      "display": {
+        "label": "assess",
+        "icon": "autonomous-agent"
+      },
+      "outputs": {
+        "output": {
+          "type": "object",
+          "source": "=this",
+          "var": "output",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "classification": {
+                "type": "string"
+              },
+              "priority": {
+                "type": "string"
+              },
+              "valueScore": {
+                "type": "integer"
+              },
+              "feasibilityScore": {
+                "type": "integer"
+              },
+              "riskScore": {
+                "type": "integer"
+              },
+              "confidence": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "rationale": {
+                "type": "string"
+              },
+              "recommendedApproach": {
+                "type": "string"
+              },
+              "uipathCapabilities": {
+                "type": "string"
+              },
+              "brief": {
+                "type": "string"
+              },
+              "openQuestions": {
+                "type": "string"
+              },
+              "agreesWithRuleScore": {
+                "type": "boolean"
+              },
+              "divergenceNote": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error"
+        }
+      },
+      "inputs": {
+        "track": {
+          "type": "jsExpression",
+          "expression": "$vars.start.output.track",
+          "fieldType": "string"
+        },
+        "ideaName": {
+          "type": "jsExpression",
+          "expression": "$vars.start.output.ideaName",
+          "fieldType": "string"
+        },
+        "businessFunction": {
+          "type": "jsExpression",
+          "expression": "$vars.start.output.businessFunction",
+          "fieldType": "string"
+        },
+        "description": {
+          "type": "jsExpression",
+          "expression": "$vars.start.output.description",
+          "fieldType": "string"
+        },
+        "organisation": {
+          "type": "jsExpression",
+          "expression": "$vars.start.output.organisation",
+          "fieldType": "string"
+        },
+        "businessUnit": {
+          "type": "jsExpression",
+          "expression": "$vars.start.output.businessUnit",
+          "fieldType": "string"
+        },
+        "answers": {
+          "type": "jsExpression",
+          "expression": "$vars.start.output.answers",
+          "fieldType": "string"
+        },
+        "ruleAssessment": {
+          "type": "jsExpression",
+          "expression": "$vars.start.output.ruleAssessment",
+          "fieldType": "string"
+        },
+        "errorHandlingEnabled": true
+      }
+    },
+    {
+      "id": "markFailed",
+      "type": "core.datafabric.update",
+      "typeVersion": "1.0",
+      "ui": {
+        "position": {
+          "x": 640,
+          "y": 320
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false,
+        "placeholder": {
+          "x": 640,
+          "y": 320
+        }
+      },
+      "display": {
+        "label": "markFailed",
+        "icon": "layers-arrow-up-right"
+      },
+      "outputs": {
+        "output": {
+          "type": "jsonSchema",
+          "description": "Entity record after the update",
+          "source": "=response",
+          "var": "output"
+        }
+      },
+      "inputs": {
+        "entityConfig": {
+          "entityName": "DiscoveryIdea",
+          "recordSource": "byId",
+          "recordId": "=js:$vars.start.output.recordId",
+          "fieldUpdates": [
+            {
+              "field": "Status",
+              "value": "Failed"
+            },
+            {
+              "field": "AssessmentError",
+              "value": "=js:`Agent failed: ${$vars.assess.error.message} ${$vars.assess.error.detail}`"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "end",
+      "type": "core.control.end",
+      "typeVersion": "1.0.0",
+      "ui": {
+        "position": {
+          "x": 832,
+          "y": 320
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false,
+        "placeholder": {
+          "x": 832,
+          "y": 320
+        }
+      },
+      "display": {
+        "label": "End",
+        "icon": "circle-check"
+      },
+      "model": {
+        "type": "bpmn:EndEvent"
+      },
+      "inputs": {},
+      "outputs": {
+        "status": {
+          "type": "string",
+          "description": "",
+          "source": {
+            "type": "jsExpression",
+            "expression": "\"Failed\"",
+            "fieldType": "string"
+          },
+          "var": "status"
+        }
+      }
+    },
+    {
+      "id": "saveAssessment",
+      "type": "core.datafabric.update",
+      "typeVersion": "1.0",
+      "ui": {
+        "position": {
+          "x": 640,
+          "y": 128
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false,
+        "placeholder": {
+          "x": 640,
+          "y": 128
+        }
+      },
+      "display": {
+        "label": "saveAssessment",
+        "icon": "layers-arrow-up-right"
+      },
+      "outputs": {
+        "output": {
+          "type": "jsonSchema",
+          "description": "Entity record after the update",
+          "source": "=response",
+          "var": "output"
+        }
+      },
+      "inputs": {
+        "entityConfig": {
+          "entityName": "DiscoveryIdea",
+          "recordSource": "byId",
+          "recordId": "=js:$vars.start.output.recordId",
+          "fieldUpdates": [
+            {
+              "field": "Status",
+              "value": "Assessed"
+            },
+            {
+              "field": "AgentClassification",
+              "value": "=js:$vars.assess.output.classification"
+            },
+            {
+              "field": "AgentPriority",
+              "value": "=js:$vars.assess.output.priority"
+            },
+            {
+              "field": "AgentValueScore",
+              "value": "=js:$vars.assess.output.valueScore"
+            },
+            {
+              "field": "AgentFeasibilityScore",
+              "value": "=js:$vars.assess.output.feasibilityScore"
+            },
+            {
+              "field": "AgentRiskScore",
+              "value": "=js:$vars.assess.output.riskScore"
+            },
+            {
+              "field": "AgentConfidence",
+              "value": "=js:$vars.assess.output.confidence"
+            },
+            {
+              "field": "AgentSummary",
+              "value": "=js:$vars.assess.output.summary"
+            },
+            {
+              "field": "AgentRationale",
+              "value": "=js:$vars.assess.output.rationale"
+            },
+            {
+              "field": "AgentApproach",
+              "value": "=js:$vars.assess.output.recommendedApproach"
+            },
+            {
+              "field": "AgentCapabilities",
+              "value": "=js:$vars.assess.output.uipathCapabilities"
+            },
+            {
+              "field": "AgentBrief",
+              "value": "=js:$vars.assess.output.brief"
+            },
+            {
+              "field": "AgentOpenQuestions",
+              "value": "=js:$vars.assess.output.openQuestions"
+            },
+            {
+              "field": "AgentAgrees",
+              "value": "=js:$vars.assess.output.agreesWithRuleScore"
+            },
+            {
+              "field": "AgentDivergence",
+              "value": "=js:$vars.assess.output.divergenceNote"
+            },
+            {
+              "field": "AssessedAt",
+              "value": "=js:new Date().toISOString()"
+            },
+            {
+              "field": "AssessmentError",
+              "value": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "end2",
+      "type": "core.control.end",
+      "typeVersion": "1.0.0",
+      "ui": {
+        "position": {
+          "x": 832,
+          "y": 128
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false,
+        "placeholder": {
+          "x": 832,
+          "y": 128
+        }
+      },
+      "display": {
+        "label": "End",
+        "icon": "circle-check"
+      },
+      "model": {
+        "type": "bpmn:EndEvent"
+      },
+      "inputs": {},
+      "outputs": {
+        "status": {
+          "type": "string",
+          "description": "",
+          "source": {
+            "type": "jsExpression",
+            "expression": "\"Assessed\"",
+            "fieldType": "string"
+          },
+          "var": "status"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge_0",
+      "sourceNodeId": "start",
+      "sourcePort": "output",
+      "targetNodeId": "assess",
+      "targetPort": "input"
+    },
+    {
+      "id": "edge_1",
+      "sourceNodeId": "assess",
+      "sourcePort": "error",
+      "targetNodeId": "markFailed",
+      "targetPort": "input"
+    },
+    {
+      "id": "edge_2",
+      "sourceNodeId": "markFailed",
+      "sourcePort": "output",
+      "targetNodeId": "end",
+      "targetPort": "input"
+    },
+    {
+      "id": "edge_3",
+      "sourceNodeId": "assess",
+      "sourcePort": "output",
+      "targetNodeId": "saveAssessment",
+      "targetPort": "input"
+    },
+    {
+      "id": "edge_4",
+      "sourceNodeId": "saveAssessment",
+      "sourcePort": "output",
+      "targetNodeId": "end2",
+      "targetPort": "input"
+    }
+  ],
+  "definitions": [
+    {
+      "nodeType": "core.trigger.manual",
+      "version": "1.0",
+      "category": "trigger",
+      "description": "Start the process manually",
+      "tags": [
+        "trigger",
+        "start",
+        "manual"
+      ],
+      "sortOrder": 80,
+      "display": {
+        "label": "Manual trigger",
+        "icon": "play",
+        "shape": "circle"
+      },
+      "handleConfiguration": [
+        {
+          "position": "right",
+          "handles": [
+            {
+              "id": "output",
+              "type": "source",
+              "handleType": "output",
+              "showButton": true,
+              "constraints": {
+                "forbiddenTargetCategories": [
+                  "trigger"
+                ]
+              }
+            }
+          ],
+          "visible": true
+        }
+      ],
+      "model": {
+        "type": "bpmn:StartEvent",
+        "entryPointId": true
+      },
+      "outputDefinition": {
+        "output": {
+          "type": "object",
+          "description": "Data passed when manually triggering the process.",
+          "source": "null",
+          "var": "output"
+        }
+      },
+      "toolbarExtensions": {
+        "design": {
+          "actions": [
+            {
+              "id": "change-trigger-type",
+              "icon": "square-mouse-pointer",
+              "label": "Change trigger type"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "nodeType": "uipath.core.agent.4d26c5f3-1647-4c66-aca9-78ae88a9c651",
+      "version": "1.0.0",
+      "category": "agent",
+      "runtimeConstraints": {
+        "exclude": [
+          "api-function"
+        ]
+      },
+      "description": "(In-solution) DiscoveryIdeaAssessor",
+      "tags": [
+        "in-solution",
+        "local"
+      ],
+      "sortOrder": 510,
+      "supportsErrorHandling": true,
+      "display": {
+        "label": "DiscoveryIdeaAssessor",
+        "icon": "autonomous-agent"
+      },
+      "handleConfiguration": [
+        {
+          "position": "left",
+          "handles": [
+            {
+              "id": "input",
+              "type": "target",
+              "handleType": "input"
+            }
+          ]
+        },
+        {
+          "position": "right",
+          "handles": [
+            {
+              "id": "output",
+              "type": "source",
+              "handleType": "output"
+            }
+          ]
+        }
+      ],
+      "toolbarExtensions": {
+        "design": {
+          "actions": [
+            {
+              "id": "open-workflow",
+              "icon": "external-link",
+              "label": "Open"
+            }
+          ]
+        }
+      },
+      "projectId": "c736b228-027d-4092-9b7e-c9da3698e2dc",
+      "model": {
+        "type": "bpmn:ServiceTask",
+        "serviceType": "Orchestrator.StartAgentJob",
+        "version": "v2",
+        "bindings": {
+          "resource": "process",
+          "resourceSubType": "Agent",
+          "resourceKey": "4d26c5f3-1647-4c66-aca9-78ae88a9c651",
+          "orchestratorType": "agent",
+          "values": [
+            {
+              "name": "name",
+              "propertyAttribute": "name",
+              "default": "DiscoveryIdeaAssessor"
+            },
+            {
+              "name": "folderPath",
+              "propertyAttribute": "folderPath",
+              "default": ""
+            }
+          ]
+        },
+        "projectId": "c736b228-027d-4092-9b7e-c9da3698e2dc",
+        "projectName": "DiscoveryIdeaAssessor",
+        "isInSolution": true,
+        "context": [
+          {
+            "name": "name",
+            "type": "string",
+            "value": "<bindings.name>"
+          },
+          {
+            "name": "folderPath",
+            "type": "string",
+            "value": "<bindings.folderPath>"
+          },
+          {
+            "name": "_label",
+            "type": "string",
+            "value": "DiscoveryIdeaAssessor"
+          }
+        ]
+      },
+      "inputDefinition": {
+        "type": "object",
+        "properties": {
+          "track": {
+            "type": "string"
+          },
+          "ideaName": {
+            "type": "string"
+          },
+          "businessFunction": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "organisation": {
+            "type": "string"
+          },
+          "businessUnit": {
+            "type": "string"
+          },
+          "answers": {
+            "type": "string"
+          },
+          "ruleAssessment": {
+            "type": "string"
+          }
+        }
+      },
+      "inputDefaults": {
+        "track": "",
+        "ideaName": "",
+        "businessFunction": "",
+        "description": "",
+        "organisation": "",
+        "businessUnit": "",
+        "answers": "",
+        "ruleAssessment": ""
+      },
+      "outputDefinition": {
+        "output": {
+          "type": "object",
+          "source": "=this",
+          "var": "output",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "classification": {
+                "type": "string"
+              },
+              "priority": {
+                "type": "string"
+              },
+              "valueScore": {
+                "type": "integer"
+              },
+              "feasibilityScore": {
+                "type": "integer"
+              },
+              "riskScore": {
+                "type": "integer"
+              },
+              "confidence": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "rationale": {
+                "type": "string"
+              },
+              "recommendedApproach": {
+                "type": "string"
+              },
+              "uipathCapabilities": {
+                "type": "string"
+              },
+              "brief": {
+                "type": "string"
+              },
+              "openQuestions": {
+                "type": "string"
+              },
+              "agreesWithRuleScore": {
+                "type": "boolean"
+              },
+              "divergenceNote": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error"
+        }
+      },
+      "debug": {
+        "runtime": "bpmnEngine"
+      }
+    },
+    {
+      "nodeType": "core.datafabric.update",
+      "version": "1.0",
+      "category": "data",
+      "description": "Update an entity record in Data Fabric",
+      "tags": [
+        "datafabric",
+        "entity",
+        "data",
+        "update",
+        "write"
+      ],
+      "sortOrder": 36,
+      "display": {
+        "label": "Update entity",
+        "canvasLabel": "Update entity",
+        "icon": "layers-arrow-up-right"
+      },
+      "handleConfiguration": [
+        {
+          "position": "left",
+          "handles": [
+            {
+              "id": "input",
+              "type": "target",
+              "handleType": "input"
+            }
+          ]
+        },
+        {
+          "position": "right",
+          "handles": [
+            {
+              "id": "output",
+              "type": "source",
+              "handleType": "output"
+            }
+          ]
+        }
+      ],
+      "model": {
+        "type": "bpmn:Task",
+        "debug": {
+          "runtime": "bpmnEngine"
+        }
+      },
+      "runtimeConstraints": {
+        "exclude": [
+          "api-function"
+        ]
+      },
+      "inputDefinition": {
+        "type": "object",
+        "properties": {
+          "entityConfig": {
+            "type": "object",
+            "properties": {
+              "entityName": {
+                "type": "string",
+                "minLength": 1,
+                "errorMessage": "An entity must be selected"
+              },
+              "recordId": {
+                "type": "string"
+              },
+              "readEntityNodeId": {
+                "type": "string"
+              },
+              "fieldUpdates": {
+                "type": "array",
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "field"
+                  ]
+                },
+                "errorMessage": "Select a field to update"
+              }
+            },
+            "required": [
+              "entityName",
+              "fieldUpdates"
+            ],
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "recordSource": {
+                      "const": "byId"
+                    }
+                  },
+                  "required": [
+                    "recordSource"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "recordId"
+                  ],
+                  "properties": {
+                    "recordId": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "errorMessage": "A record ID is required"
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "recordSource": {
+                      "const": "fromRead"
+                    }
+                  },
+                  "required": [
+                    "recordSource"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "readEntityNodeId"
+                  ],
+                  "properties": {
+                    "readEntityNodeId": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "errorMessage": "A Read entity node must be selected"
+                }
+              }
+            ],
+            "errorMessage": {
+              "required": {
+                "entityName": "An entity must be selected",
+                "fieldUpdates": "Select a field to update"
+              }
+            }
+          }
+        },
+        "required": [
+          "entityConfig"
+        ]
+      },
+      "inputDefaults": {
+        "entityConfig": {}
+      },
+      "outputDefinition": {
+        "output": {
+          "type": "jsonSchema",
+          "description": "Entity record after the update",
+          "source": "=response",
+          "var": "output"
+        }
+      },
+      "form": {
+        "id": "update-entity-properties",
+        "title": "Update entity configuration",
+        "sections": [
+          {
+            "id": "entity-config",
+            "title": "Entity configuration",
+            "collapsible": true,
+            "defaultExpanded": true,
+            "fields": [
+              {
+                "name": "inputs.entityConfig",
+                "type": "custom",
+                "component": "update-entity-config",
+                "label": ""
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeType": "core.control.end",
+      "version": "1.0.0",
+      "category": "control-flow",
+      "tags": [
+        "control-flow",
+        "end",
+        "finish",
+        "complete"
+      ],
+      "sortOrder": 20,
+      "display": {
+        "label": "End",
+        "icon": "circle-check",
+        "shape": "circle"
+      },
+      "handleConfiguration": [
+        {
+          "position": "left",
+          "handles": [
+            {
+              "id": "input",
+              "type": "target",
+              "handleType": "input"
+            }
+          ]
+        }
+      ],
+      "model": {
+        "type": "bpmn:EndEvent"
+      }
+    }
+  ],
+  "variables": {
+    "globals": [
+      {
+        "id": "recordId",
+        "name": "recordId",
+        "direction": "in",
+        "type": "string",
+        "triggerNodeId": "start"
+      },
+      {
+        "id": "track",
+        "name": "track",
+        "direction": "in",
+        "type": "string",
+        "triggerNodeId": "start"
+      },
+      {
+        "id": "ideaName",
+        "name": "ideaName",
+        "direction": "in",
+        "type": "string",
+        "triggerNodeId": "start"
+      },
+      {
+        "id": "businessFunction",
+        "name": "businessFunction",
+        "direction": "in",
+        "type": "string",
+        "triggerNodeId": "start"
+      },
+      {
+        "id": "description",
+        "name": "description",
+        "direction": "in",
+        "type": "string",
+        "triggerNodeId": "start"
+      },
+      {
+        "id": "organisation",
+        "name": "organisation",
+        "direction": "in",
+        "type": "string",
+        "triggerNodeId": "start"
+      },
+      {
+        "id": "businessUnit",
+        "name": "businessUnit",
+        "direction": "in",
+        "type": "string",
+        "triggerNodeId": "start"
+      },
+      {
+        "id": "answers",
+        "name": "answers",
+        "direction": "in",
+        "type": "string",
+        "triggerNodeId": "start"
+      },
+      {
+        "id": "ruleAssessment",
+        "name": "ruleAssessment",
+        "direction": "in",
+        "type": "string",
+        "triggerNodeId": "start"
+      },
+      {
+        "id": "status",
+        "name": "status",
+        "direction": "out",
+        "type": "string"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "start.output",
+        "type": "object",
+        "description": "Data passed when manually triggering the process.",
+        "binding": {
+          "nodeId": "start",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "assess.output",
+        "type": "object",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "classification": {
+              "type": "string"
+            },
+            "priority": {
+              "type": "string"
+            },
+            "valueScore": {
+              "type": "integer"
+            },
+            "feasibilityScore": {
+              "type": "integer"
+            },
+            "riskScore": {
+              "type": "integer"
+            },
+            "confidence": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "recommendedApproach": {
+              "type": "string"
+            },
+            "uipathCapabilities": {
+              "type": "string"
+            },
+            "brief": {
+              "type": "string"
+            },
+            "openQuestions": {
+              "type": "string"
+            },
+            "agreesWithRuleScore": {
+              "type": "boolean"
+            },
+            "divergenceNote": {
+              "type": "string"
+            }
+          }
+        },
+        "binding": {
+          "nodeId": "assess",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "assess.error",
+        "type": "object",
+        "description": "Error information if the node fails",
+        "binding": {
+          "nodeId": "assess",
+          "outputId": "error"
+        }
+      },
+      {
+        "id": "markFailed.output",
+        "type": "jsonSchema",
+        "description": "Entity record after the update",
+        "binding": {
+          "nodeId": "markFailed",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "end.status",
+        "type": "string",
+        "description": "",
+        "binding": {
+          "nodeId": "end",
+          "outputId": "status"
+        }
+      },
+      {
+        "id": "saveAssessment.output",
+        "type": "jsonSchema",
+        "description": "Entity record after the update",
+        "binding": {
+          "nodeId": "saveAssessment",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "end2.status",
+        "type": "string",
+        "description": "",
+        "binding": {
+          "nodeId": "end2",
+          "outputId": "status"
+        }
+      }
+    ],
+    "variableUpdates": {}
+  },
+  "subflows": {},
+  "bindings": [
+    {
+      "id": "bDiscoveryIdeaAssessorName",
+      "name": "name",
+      "type": "string",
+      "resource": "process",
+      "resourceKey": "4d26c5f3-1647-4c66-aca9-78ae88a9c651",
+      "default": "DiscoveryIdeaAssessor",
+      "propertyAttribute": "name",
+      "resourceSubType": "Agent"
+    },
+    {
+      "id": "bDiscoveryIdeaAssessorFolderPath",
+      "name": "folderPath",
+      "type": "string",
+      "resource": "process",
+      "resourceKey": "4d26c5f3-1647-4c66-aca9-78ae88a9c651",
+      "default": "",
+      "propertyAttribute": "folderPath",
+      "resourceSubType": "Agent"
+    }
+  ],
+  "solutionId": "",
+  "projectId": ""
+}

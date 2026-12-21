@@ -1,0 +1,48 @@
+# UiPath Discovery Studio: Coded App
+
+Source: `index.html` (page + plain JS) and `src/cloud.ts` (UiPath SDK bridge). `npm run build` writes `dist/`; never edit `dist/` by hand.
+
+## Agentic back end (since 1.1.0)
+- **Data Fabric** entity `DiscoveryIdea` (tenant level, record-level access on), id `2fdc8089-1dfd-f111-b1a0-000d3ab35e43`. Status: Submitted → Assessing → Assessed / Failed / Withdrawn.
+- **Agent** `DiscoveryIdeaAssessor` (low-code, Claude Sonnet 5.5), solution in `~/discovery-studio-agents`, deployed to folder `Shared/DiscoveryStudioAgents` (key 12cde8d0-11dd-44e4-b2b7-7b7e6fb6b04d, id 561956).
+- **Maestro flow** `DiscoveryIdeaAssessmentFlow` (same solution and folder, source in `agents/DiscoveryIdeaAssessmentFlow/`): runs the agent and writes the result onto the record (or Status Failed + AssessmentError). Inputs: `recordId` + the 8 agent inputs, all strings. Rebuilding it needs Node 22.6 or newer.
+- **Runtime flow**: on save the app inserts/updates the record and starts the flow as the signed-in user; the result lands in Data Fabric with no one opening the app. The Inbox (shown only to people who can read the entity) re-reads records still marked Assessing, marks dead jobs Failed, and offers Run / Re-run agent.
+- **OAuth client** "Discovery Studio (coded app)", id `83ea7f2d-8799-4c2a-83a7-24b4eb9154d4`, scopes DataFabric.Data.Read/Write, OR.Jobs, OR.Execution.Read, OR.Folders.Read.
+- **Access needed**: contributors need DF create/update on DiscoveryIdea + folder role **Discovery Agent Runner** (Jobs.Create, Jobs.View, Processes.View; key efbc6b0b-fa15-4fc8-9360-1360fcd1a256) in Shared/DiscoveryStudioAgents; the delivery team also needs DF read. Data Fabric roles are set in the portal (Data Fabric → Manage access).
+
+## Repo layout
+- `index.html`, `src/cloud.ts`: the coded app (Vite). `npm install && npm run build`.
+- `agents/`: UiPath solution DiscoveryStudioAgents (agent + flow). Ship with `uip solution pack/publish/deploy` from that folder.
+
+## Live deployments
+| Where | Org / Tenant / Folder | URL |
+|---|---|---|
+| Cloud (main) | ILTTrainings / UiPathDefault / Shared (key baef009e-689d-4ef9-8325-58bc17a5c8a1) | https://ILTTrainings.uipath.host/discovery-studio |
+| Staging | ps_india / ProfServ / Sid_Test (key d7f56794-62c1-4613-bcf5-0fe24ecb7f47) | https://ps-india.staging.uipath.host/discovery-studio |
+
+Package name `discovery-studio`, display name "UiPath Discovery Studio", current version 1.1.1 (deployed 2026-12-21 to ILTTrainings; staging still on 1.0.0, without the agent).
+
+## Access (ILTTrainings)
+Custom folder role **App Viewer** (key e5fc89d1-1a56-461c-ad4b-64ab10095385, only `Apps.View`), granted on Shared to:
+- two delivery-team colleagues (see Orchestrator → Shared → Assign accounts)
+
+Add someone:
+```
+uip admin users invite --email "<email>"
+uip or users import --username <email> --type DirectoryUser \
+  --folder-key baef009e-689d-4ef9-8325-58bc17a5c8a1 --role-keys e5fc89d1-1a56-461c-ad4b-64ab10095385
+```
+
+## Ship an update (bump the version each time)
+```
+cd ~/discovery-studio
+uip login --authority https://cloud.uipath.com --organization ilttrainings --tenant UiPathDefault
+npm run build
+uip codedapp pack ./dist --name discovery-studio --display-name "UiPath Discovery Studio" --version 1.1.2 --output-dir ./.uipath
+uip codedapp publish --name discovery-studio --version 1.1.2 --type Web --folder-key baef009e-689d-4ef9-8325-58bc17a5c8a1 --uipath-dir ./.uipath
+uip codedapp deploy --name discovery-studio --display-name "UiPath Discovery Studio" --path-name discovery-studio --version 1.1.2 --folder-key baef009e-689d-4ef9-8325-58bc17a5c8a1
+```
+
+## Notes
+- The page is a standalone HTML file built as a Claude artifact. Outside Claude, `window.claude` is missing, so answers stay in each browser's localStorage and are shared through Download CSV or Copy as text. The team inbox only works inside Claude.
+- Your account lacks publish rights in psindiacoe (Development). A leftover 1.0.0 package sits in your Personal Workspace feed there.

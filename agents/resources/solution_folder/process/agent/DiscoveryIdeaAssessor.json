@@ -1,0 +1,41 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "DiscoveryIdeaAssessor",
+    "kind": "process",
+    "type": "agent",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "c736b228-027d-4092-9b7e-c9da3698e2dc",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "kind": "package",
+        "name": "DiscoveryIdeaAssessor"
+      }
+    ],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "type": "Agent",
+      "name": "DiscoveryIdeaAssessor",
+      "package": {
+        "key": "de08a11b-940a-4016-9bea-9d233994e2ba"
+      },
+      "targetFrameworkValue": "Portable",
+      "retentionAction": "Delete",
+      "retentionPeriod": 30,
+      "staleRetentionAction": "Delete",
+      "staleRetentionPeriod": 180,
+      "entryPoints": "{\n  \"$schema\": \"https://cloud.uipath.com/draft/2024-12/entry-point\",\n  \"$id\": \"entry-points.json\",\n  \"entryPoints\": [\n    {\n      \"filePath\": \"/content/agent.json\",\n      \"uniqueId\": \"18242d91-95fc-4b29-a33d-b3e4366277b6\",\n      \"type\": \"agent\",\n      \"input\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"track\": {\n            \"type\": \"string\",\n            \"enum\": [\n              \"agentic\",\n              \"testing\",\n              \"rpa\"\n            ],\n            \"description\": \"Discovery Studio track the idea was captured under: agentic = AI agent use case, testing = test automation scope, rpa = rule-based robot process\"\n          },\n          \"ideaName\": {\n            \"type\": \"string\",\n            \"description\": \"Name of the idea, process or test suite\"\n          },\n          \"businessFunction\": {\n            \"type\": \"string\",\n            \"description\": \"Business function or application area\"\n          },\n          \"description\": {\n            \"type\": \"string\",\n            \"description\": \"Free-text description written by the submitter\"\n          },\n          \"organisation\": {\n            \"type\": \"string\",\n            \"description\": \"Submitting organisation\"\n          },\n          \"businessUnit\": {\n            \"type\": \"string\",\n            \"description\": \"Business unit or team (optional, may be empty)\"\n          },\n          \"answers\": {\n            \"type\": \"string\",\n            \"description\": \"JSON string: object mapping question label to the submitter's chosen answer or number\"\n          },\n          \"ruleAssessment\": {\n            \"type\": \"string\",\n            \"description\": \"JSON string: the app's deterministic score {verdict, hoursPerYear, complexityPct, effortLevel, pattern, capabilities, why[]}\"\n          }\n        },\n        \"required\": [\n          \"track\",\n          \"ideaName\",\n          \"businessFunction\",\n          \"description\",\n          \"organisation\",\n          \"answers\",\n          \"ruleAssessment\"\n        ]\n      },\n      \"output\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"classification\": {\n            \"type\": \"string\",\n            \"enum\": [\n              \"Classic RPA\",\n              \"Agentic automation\",\n              \"Hybrid: agent + robots\",\n              \"API / integration\",\n              \"Test automation\",\n              \"Not a good candidate yet\"\n            ],\n            \"description\": \"Best-fit automation approach\"\n          },\n          \"priority\": {\n            \"type\": \"string\",\n            \"enum\": [\n              \"Quick win\",\n              \"Strategic bet\",\n              \"Consider later\",\n              \"Park\"\n            ],\n            \"description\": \"Quick win = high value, high feasibility, low/medium risk; Strategic bet = high value but harder or riskier; Consider later = moderate; Park = low value or blocked\"\n          },\n          \"valueScore\": {\n            \"type\": \"integer\",\n            \"minimum\": 1,\n            \"maximum\": 5,\n            \"description\": \"Business value, 1 = minimal, 5 = very high\"\n          },\n          \"feasibilityScore\": {\n            \"type\": \"integer\",\n            \"minimum\": 1,\n            \"maximum\": 5,\n            \"description\": \"Ease and readiness to build, 1 = very hard or blocked, 5 = straightforward\"\n          },\n          \"riskScore\": {\n            \"type\": \"integer\",\n            \"minimum\": 1,\n            \"maximum\": 5,\n            \"description\": \"Delivery and operational risk, 1 = low, 5 = highest risk\"\n          },\n          \"confidence\": {\n            \"type\": \"string\",\n            \"enum\": [\n              \"High\",\n              \"Medium\",\n              \"Low\"\n            ],\n            \"description\": \"Confidence given how complete and consistent the input is\"\n          },\n          \"summary\": {\n            \"type\": \"string\",\n            \"description\": \"At most 2 sentences: what the idea is and the recommendation\"\n          },\n          \"rationale\": {\n            \"type\": \"string\",\n            \"description\": \"3-6 short bullet lines, each starting with '- ', explaining the scores\"\n          },\n          \"recommendedApproach\": {\n            \"type\": \"string\",\n            \"description\": \"Solution pattern plus human-in-the-loop design\"\n          },\n          \"uipathCapabilities\": {\n            \"type\": \"string\",\n            \"description\": \"Comma-separated current UiPath products that fit\"\n          },\n          \"brief\": {\n            \"type\": \"string\",\n            \"description\": \"Markdown one-pager for a CoE scoping session with sections: Problem, Current process, Proposed solution, Expected benefit, Risks & controls, Prerequisites\"\n          },\n          \"openQuestions\": {\n            \"type\": \"string\",\n            \"description\": \"3-6 questions for the scoping session, one per line\"\n          },\n          \"agreesWithRuleScore\": {\n            \"type\": \"boolean\",\n            \"description\": \"true if the assessment agrees with the rule-based verdict\"\n          },\n          \"divergenceNote\": {\n            \"type\": \"string\",\n            \"description\": \"Why the assessment differs from the rule-based verdict; empty string if it agrees\"\n          }\n        },\n        \"required\": [\n          \"classification\",\n          \"priority\",\n          \"valueScore\",\n          \"feasibilityScore\",\n          \"riskScore\",\n          \"confidence\",\n          \"summary\",\n          \"rationale\",\n          \"recommendedApproach\",\n          \"uipathCapabilities\",\n          \"brief\",\n          \"openQuestions\",\n          \"agreesWithRuleScore\",\n          \"divergenceNote\"\n        ]\n      }\n    }\n  ]\n}\n",
+      "entryPointName": "/content/agent.json",
+      "entryPointUniqueId": "18242d91-95fc-4b29-a33d-b3e4366277b6"
+    },
+    "locks": [],
+    "key": "4d26c5f3-1647-4c66-aca9-78ae88a9c651",
+    "files": []
+  }
+}
