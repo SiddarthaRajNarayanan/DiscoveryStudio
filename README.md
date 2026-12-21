@@ -35,6 +35,10 @@ uip codedapp deploy --name discovery-studio --display-name "UiPath Discovery Stu
 - `index.html`, `src/cloud.ts`: the coded app (Vite). `npm install && npm run build`.
 - `agents/`: UiPath solution DiscoveryStudioAgents (agent + flow). Ship with `uip solution pack/publish/deploy` from that folder.
 
+## Troubleshooting
+
+- The app starts the flow with `runAsMe: true`. The flow's Data Fabric save runs as the job's identity. Without RunAsMe, Orchestrator may pick another robot in the folder (for example one inherited from Shared) that has no DiscoveryIdea access, and the save then fails with 403 (incident 300208).
+
 ## Live deployments
 | Where | Org / Tenant / Folder | URL |
 |---|---|---|
@@ -43,7 +47,7 @@ uip codedapp deploy --name discovery-studio --display-name "UiPath Discovery Stu
 
 Both environments run the same version (1.2.0) with their own Data Fabric table, agent + flow and OAuth client.
 
-Package name `discovery-studio`, display name "UiPath Discovery Studio", current version 1.2.0 (deployed 2026-12-21 to ILTTrainings and to staging).
+Package name `discovery-studio`, display name "UiPath Discovery Studio", current version 1.2.1 (deployed 2026-12-21 to ILTTrainings and to staging).
 
 ## Access (ILTTrainings)
 Custom folder role **App Viewer** (key e5fc89d1-1a56-461c-ad4b-64ab10095385, only `Apps.View`), granted on Shared to:
@@ -61,9 +65,9 @@ uip or users import --username <email> --type DirectoryUser \
 cd ~/discovery-studio
 uip login --authority https://cloud.uipath.com --organization ilttrainings --tenant UiPathDefault
 npm run build
-uip codedapp pack ./dist --name discovery-studio --display-name "UiPath Discovery Studio" --version 1.2.1 --output-dir ./.uipath
-uip codedapp publish --name discovery-studio --version 1.2.1 --type Web --folder-key baef009e-689d-4ef9-8325-58bc17a5c8a1 --uipath-dir ./.uipath
-uip codedapp deploy --name discovery-studio --display-name "UiPath Discovery Studio" --path-name discovery-studio --version 1.2.1 --folder-key baef009e-689d-4ef9-8325-58bc17a5c8a1
+uip codedapp pack ./dist --name discovery-studio --display-name "UiPath Discovery Studio" --version <v> --output-dir ./.uipath
+uip codedapp publish --name discovery-studio --version <v> --type Web --folder-key baef009e-689d-4ef9-8325-58bc17a5c8a1 --uipath-dir ./.uipath
+uip codedapp deploy --name discovery-studio --display-name "UiPath Discovery Studio" --path-name discovery-studio --version <v> --folder-key baef009e-689d-4ef9-8325-58bc17a5c8a1
 ```
 
 ## Notes

@@ -152,7 +152,13 @@ async function init() {
   const jobs = new Jobs(sdk);
 
   async function startAgent(input: Record<string, string>) {
-    const started = await processes.start({ name: AGENT_PROCESS }, { folderPath: FOLDER_PATH, inputArguments: JSON.stringify(input) });
+    const started = await processes.start({ name: AGENT_PROCESS }, {
+      folderPath: FOLDER_PATH,
+      inputArguments: JSON.stringify(input),
+      // Run as the signed-in user, never as some other robot in the folder: the flow's
+      // Data Fabric save uses the job's identity, and only users with the DiscoveryIdea role may write.
+      runAsMe: true,
+    });
     const key = started?.[0]?.key;
     if (!key) throw new Error('The agent did not start');
     return key;
