@@ -510,15 +510,18 @@ const STAT={Submitted:"Waiting for the agent",Assessing:"Agent is reviewing",Ass
 const who=r=>(r.RecordOwner&&r.RecordOwner.Name)||(r.CreatedBy&&r.CreatedBy.Name)||"";
 const recTrack=r=>TR[r.Track]?r.Track:"rpa";
 function detailBlock(r){const sec=(h,t)=>t?el("div",{class:"dsec"},el("h4",{text:h}),el("div",{class:"pre",text:t})):null;
-  return el("details",{class:"brief"},el("summary",{text:"Agent brief and reasoning"}),
-    sec("Rationale",r.AgentRationale),sec("Recommended approach",r.AgentApproach),sec("Suggested UiPath capabilities",r.AgentCapabilities),
-    sec("Scoping brief",r.AgentBrief),sec("Open questions for the session",r.AgentOpenQuestions),
-    r.AgentAgrees===false?sec("Where the agent disagrees with the scorecard",r.AgentDivergence):null)}
+  return el("details",{class:"brief"},el("summary",{text:"More detail"}),
+    sec("Approach",r.AgentApproach),sec("Suggested UiPath capabilities",r.AgentCapabilities),
+    sec("Scoping brief",r.AgentBrief),sec("Open questions for the session",r.AgentOpenQuestions))}
 function agentCell(r){const st=r.Status||"Submitted";
   if(st!=="Assessed")return el("td",null,el("div",{class:"small "+(st==="Failed"?"err":"mute"),text:STAT[st]||st}),st==="Failed"&&r.AssessmentError?el("div",{class:"small mute",text:r.AssessmentError}):null);
-  return el("td",null,el("div",{style:"display:flex;gap:8px;flex-wrap:wrap;align-items:center"},el("span",{class:"pill "+(PRIO[r.AgentPriority]||"p-dep"),text:r.AgentPriority||"–"}),el("strong",{class:"small",text:r.AgentClassification||""})),
-    el("div",{class:"small mute num",style:"margin-top:4px",text:"Value "+(r.AgentValueScore??"–")+"/5 · Feasibility "+(r.AgentFeasibilityScore??"–")+"/5 · Risk "+(r.AgentRiskScore??"–")+"/5 · "+(r.AgentConfidence||"?")+" confidence"}),
-    el("div",{class:"small",style:"margin-top:6px",text:r.AgentSummary||""}),detailBlock(r))}
+  return el("td",null,r.AgentRationale?el("div",{class:"small pre",text:r.AgentRationale}):null,detailBlock(r))}
+function scoreCell(r){let a={};try{a=JSON.parse(r.RuleAssessmentJson||"{}")||{}}catch(e){}
+  const why=Array.isArray(a.why)?a.why:[];
+  return el("td",null,el("div",{class:"small num",text:[fmtN(r.HoursPerYear)+" h/yr",isN(r.ComplexityPct)?r.ComplexityPct+"% complexity":"",(r.EffortLevel||"–")+" effort"].filter(Boolean).join(" · ")}),
+    a.pattern?el("div",{class:"small mute",style:"margin-top:4px",text:a.pattern}):null,
+    a.capabilities?el("div",{class:"small mute",style:"margin-top:2px",text:a.capabilities}):null,
+    why.length?el("ul",{class:"small",style:"margin:6px 0 0 16px;padding:0"},...why.map(w=>el("li",{text:w}))):null)}
 function renderCloudInbox(){const tb=$("all"),note=$("inbox-note"),PS=25;
   const rows=cloudRecs.filter(r=>r.Status!=="Withdrawn").sort((a,b)=>String(b.CreateTime||"").localeCompare(String(a.CreateTime||"")));
   const pages=Math.max(1,Math.ceil(rows.length/PS));inboxPage=Math.min(inboxPage,pages-1);const slice=rows.slice(inboxPage*PS,inboxPage*PS+PS);
@@ -527,7 +530,7 @@ function renderCloudInbox(){const tb=$("all"),note=$("inbox-note"),PS=25;
     tb.append(el("tr",null,
       el("td",null,el("strong",{text:r.Organisation||"Not given"}),el("div",{class:"small mute",text:[who(r),r.BusinessUnit].filter(Boolean).join(" · ")})),
       el("td",null,el("span",{class:"tt",style:"color:"+T.color,text:T.tag}),el("div",null,el("strong",{text:r.IdeaName||""})),el("div",{class:"small mute clamp",text:r.Description||""})),
-      el("td",null,pill(r.RuleVerdict||null),el("div",{class:"small mute num",style:"margin-top:4px",text:fmtN(r.HoursPerYear)+" h/yr · "+(r.EffortLevel||"–")+" effort"})),
+      scoreCell(r),
       agentCell(r),
       el("td",null,el("button",{class:"linkbtn",text:r.Status==="Assessed"||r.Status==="Failed"?"Re-run agent":"Run agent",onclick:async e=>{const b=e.currentTarget;b.disabled=true;b.textContent="Starting…";
         const res=await cloud.reassess(r);Object.assign(r,res.status==="Assessing"?{Status:"Assessing",AgentJobKey:res.jobKey}:{Status:"Failed",AssessmentError:res.error||""});renderCloudInbox()}})),
@@ -545,9 +548,8 @@ async function loadCloudInbox(){const note=$("inbox-note");note.textContent="Loa
   for(const r of open){try{const u=await cloud.collect(r);Object.assign(r,u)}catch(e){console.error(e)}}
   renderCloudInbox()}
 const recCSV=()=>{const cols=[["Organisation","Organisation"],["Business unit","BusinessUnit"],["Submitted by",who],["Track","Track"],["Idea","IdeaName"],["Business function","BusinessFunction"],["Description","Description"],
-  ["Scorecard verdict","RuleVerdict"],["Hours per year saved","HoursPerYear"],["Complexity %","ComplexityPct"],["Build effort","EffortLevel"],["Status","Status"],
-  ["Agent classification","AgentClassification"],["Agent priority","AgentPriority"],["Value (1-5)","AgentValueScore"],["Feasibility (1-5)","AgentFeasibilityScore"],["Risk (1-5)","AgentRiskScore"],["Confidence","AgentConfidence"],
-  ["Summary","AgentSummary"],["Rationale","AgentRationale"],["Recommended approach","AgentApproach"],["UiPath capabilities","AgentCapabilities"],["Open questions","AgentOpenQuestions"],["Scoping brief","AgentBrief"],["Answers (JSON)","AnswersJson"],["Approx. ARR (USD, indicative)","EstimatedARR"],["ARR breakdown","ArrBreakdown"]];
+  ["Hours per year saved","HoursPerYear"],["Complexity %","ComplexityPct"],["Build effort","EffortLevel"],["Status","Status"],
+  ["Scorecard reasons",r=>{try{return (JSON.parse(r.RuleAssessmentJson||"{}").why||[]).join(" | ")}catch(e){return ""}}],["Rationale","AgentRationale"],["Approach","AgentApproach"],["UiPath capabilities","AgentCapabilities"],["Open questions","AgentOpenQuestions"],["Scoping brief","AgentBrief"],["Answers (JSON)","AnswersJson"],["Approx. ARR (USD, indicative)","EstimatedARR"],["ARR breakdown","ArrBreakdown"]];
   const lines=[cols.map(c=>csvCell(c[0])).join(",")];for(const r of cloudRecs.filter(r=>r.Status!=="Withdrawn"))lines.push(cols.map(c=>csvCell(typeof c[1]==="function"?c[1](r):r[c[1]])).join(","));return "﻿"+lines.join("\r\n")};
 function dlCSV(name,data){const a=el("a",{href:URL.createObjectURL(new Blob([data],{type:"text/csv"})),download:name});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 cloudReady.then(async api=>{
