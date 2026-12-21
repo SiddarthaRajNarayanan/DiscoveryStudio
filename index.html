@@ -292,6 +292,43 @@ const ROUTE={"Agentic Candidate":"agentic","Better Fit for RPA":"rpa"};
 const VCLASS={"Feasible":"p-quick","Strong Agentic Fit":"p-quick","Hybrid: Agent + Automation":"p-strat"};
 const BLOCK=new Set(["Agentic Candidate","Better Fit for RPA","Postpone","Digitize First","Environment First","Low Feasibility"]);
 const plottable=r=>r.verdict&&!BLOCK.has(r.verdict)&&isN(r.cpx)&&isN(r.hrs);
+/* ---------- Approx. ARR: potential UiPath licence revenue (delivery team only) ----------
+   PLACEHOLDER PRICES. Indicative list prices in USD per year, NOT UiPath's price book.
+   Replace with your real figures before quoting, then rebuild and redeploy. */
+const PRICE={
+  unattendedRobot:8000,     // per unattended robot / year
+  testRobot:6000,           // per test robot / year
+  actionCenterUser:1200,    // per Action Center (human-in-the-loop) user / year
+  testManagerUser:1500,     // per Test Manager user / year
+  agentRun:0.40,            // per agent run (agent units consumed per case)
+  ixpPer1000Pages:120,      // document / IXP processing per 1,000 pages
+  minArr:5000               // floor: smallest deal worth quoting
+};
+const SIZE={robotHoursPerYear:4000,robotSpeedup:2,testRobotHoursPerYear:2000,testSpeedup:3,pagesPerDoc:2,reviewMinutes:3,reviewerHoursPerYear:1500};
+const usd=n=>"$"+Math.round(n).toLocaleString("en-US");
+function arrOf(it){const r=score(it),a=it.a,lines=[];let t=0;
+  const num=k=>{const v=parseFloat(a[k]);return isFinite(v)&&v>=0?v:null};
+  const add=(qty,unit,price,label)=>{if(!(qty>0))return;const c=qty*price;t+=c;lines.push(label+": "+(Number.isInteger(qty)?qty.toLocaleString("en-US"):qty.toFixed(1))+" "+(qty===1&&/s$/.test(unit)&&!/pages$/.test(unit)?unit.slice(0,-1):unit)+" × "+(price<1?"$"+price.toFixed(2):usd(price))+" = "+usd(c))};
+  const robotsFor=h=>Math.max(1,Math.ceil(h/SIZE.robotSpeedup/SIZE.robotHoursPerYear));
+  if(!plottable(r))return {value:null,breakdown:r.verdict?"Not sized: scorecard verdict is "+r.verdict+".":"Not sized: answers incomplete."};
+  const caps=r.caps||"";
+  if(it.track==="rpa"){const fr=sc(it,"freq"),tx=all(fr,num("vol"))?fr*num("vol"):0;
+    add(robotsFor(r.hrs),"unattended robots",PRICE.unattendedRobot,"Robots");
+    if(/IXP|Document Understanding/.test(caps)&&tx)add(Math.ceil(tx*SIZE.pagesPerDoc/1000),"× 1,000 pages",PRICE.ixpPer1000Pages,"Document processing");
+    if(/Action Center/.test(caps))add(Math.max(1,Math.ceil(tx*(sc(it,"exc")||.1)*SIZE.reviewMinutes/60/SIZE.reviewerHoursPerYear)),"users",PRICE.actionCenterUser,"Action Center");
+  }else if(it.track==="agentic"){const fr=sc(it,"freq"),cases=all(fr,num("vol"))?fr*num("vol"):0,h=sc(it,"hitl")??.65;
+    add(Math.round(cases),"agent runs",PRICE.agentRun,"Agent");
+    if(/robots/i.test(caps))add(robotsFor(r.hrs||0),"unattended robots",PRICE.unattendedRobot,"Robots for UI steps");
+    if(/IXP/.test(caps)&&cases)add(Math.ceil(cases*SIZE.pagesPerDoc/1000),"× 1,000 pages",PRICE.ixpPer1000Pages,"Document processing");
+    if(/Action Center/.test(caps))add(Math.max(1,Math.ceil(cases*(1-h)*SIZE.reviewMinutes/60/SIZE.reviewerHoursPerYear)),"users",PRICE.actionCenterUser,"Action Center");
+  }else{const nc=r.ncase||0,cy=sc(it,"cyc")||12,m=num("mins")||10;
+    add(Math.max(1,Math.ceil(nc*cy*m/60/SIZE.testSpeedup/SIZE.testRobotHoursPerYear)),"test robots",PRICE.testRobot,"Test robots");
+    add(2+Math.ceil(nc/250),"users",PRICE.testManagerUser,"Test Manager");
+  }
+  if(t<PRICE.minArr){lines.push("Raised to the "+usd(PRICE.minArr)+" minimum");t=PRICE.minArr}
+  const v=Math.round(t/1000)*1000;
+  return {value:v,breakdown:lines.join("\n")+"\nTotal ≈ "+usd(v)+" / year (indicative placeholder prices)"}}
+
 
 /* ---------- tiny DOM helpers (values are always set as text) ---------- */
 const $=id=>document.getElementById(id);
@@ -459,7 +496,7 @@ $("refresh").addEventListener("click",loadInbox);
 function payloadOf(it){const s=score(it),ans={};if(it.ftes)ans["FTEs on this work"]=it.ftes;
   for(const [k,l] of qCols(it.track)){const v=it.a[k];if(v!=null&&v!=="")ans[l]=v}
   return {ideaKey:it.id,track:it.track,ideaName:it.name||"",businessFunction:it.func||"",description:it.desc||"",organisation:state.org||"",businessUnit:state.unit||"",answers:ans,
-    rule:{verdict:s.verdict,hoursPerYear:isN(s.hrs)?Math.round(s.hrs):null,complexityPct:isN(s.cpx)?Math.round(s.cpx*100):null,effortLevel:s.level,pattern:s.pattern||"",capabilities:s.caps||"",why:s.why}}}
+    arr:arrOf(it),rule:{verdict:s.verdict,hoursPerYear:isN(s.hrs)?Math.round(s.hrs):null,complexityPct:isN(s.cpx)?Math.round(s.cpx*100):null,effortLevel:s.level,pattern:s.pattern||"",capabilities:s.caps||"",why:s.why}}}
 const syncing=new Set();
 async function syncIdea(it){if(!cloud||!it||it.sample||syncing.has(it.id))return;syncing.add(it.id);setStatus("Sending “"+(it.name||"your idea")+"” to the team…");
   try{const r=await cloud.saveIdea(payloadOf(it),it.rid);const cur=state.items.find(x=>x.id===it.id);if(cur){cur.rid=r.recordId;cur.sent=Date.now()}
@@ -485,7 +522,7 @@ function agentCell(r){const st=r.Status||"Submitted";
 function renderCloudInbox(){const tb=$("all"),note=$("inbox-note"),PS=25;
   const rows=cloudRecs.filter(r=>r.Status!=="Withdrawn").sort((a,b)=>String(b.CreateTime||"").localeCompare(String(a.CreateTime||"")));
   const pages=Math.max(1,Math.ceil(rows.length/PS));inboxPage=Math.min(inboxPage,pages-1);const slice=rows.slice(inboxPage*PS,inboxPage*PS+PS);
-  tb.replaceChildren(el("tr",null,...["Customer","Idea","Scorecard","Agent assessment",""].map(h=>el("th",{text:h}))));
+  tb.replaceChildren(el("tr",null,...["Customer","Idea","Scorecard","Agent assessment","","Approx. ARR*"].map((h,i)=>el("th",{class:i===5?"r":"",text:h}))));
   for(const r of slice){const T=TR[recTrack(r)];
     tb.append(el("tr",null,
       el("td",null,el("strong",{text:r.Organisation||"Not given"}),el("div",{class:"small mute",text:[who(r),r.BusinessUnit].filter(Boolean).join(" · ")})),
@@ -493,13 +530,14 @@ function renderCloudInbox(){const tb=$("all"),note=$("inbox-note"),PS=25;
       el("td",null,pill(r.RuleVerdict||null),el("div",{class:"small mute num",style:"margin-top:4px",text:fmtN(r.HoursPerYear)+" h/yr · "+(r.EffortLevel||"–")+" effort"})),
       agentCell(r),
       el("td",null,el("button",{class:"linkbtn",text:r.Status==="Assessed"||r.Status==="Failed"?"Re-run agent":"Run agent",onclick:async e=>{const b=e.currentTarget;b.disabled=true;b.textContent="Starting…";
-        const res=await cloud.reassess(r);Object.assign(r,res.status==="Assessing"?{Status:"Assessing",AgentJobKey:res.jobKey}:{Status:"Failed",AssessmentError:res.error||""});renderCloudInbox()}}))))}
+        const res=await cloud.reassess(r);Object.assign(r,res.status==="Assessing"?{Status:"Assessing",AgentJobKey:res.jobKey}:{Status:"Failed",AssessmentError:res.error||""});renderCloudInbox()}})),
+      el("td",{class:"r num",title:r.ArrBreakdown||""},el("strong",{text:isN(r.EstimatedARR)?usd(r.EstimatedARR):"–"}),r.ArrBreakdown?el("div",{class:"small mute",style:"max-width:22ch;margin-left:auto",text:isN(r.EstimatedARR)?"Hover for breakdown":r.ArrBreakdown}):null)))}
   const pager=$("inbox-pager");pager.replaceChildren();
   if(rows.length>PS){pager.append(el("button",{class:"btn ghost",text:"← Previous",disabled:inboxPage===0,onclick:()=>{inboxPage--;renderCloudInbox()}}),
     el("span",{class:"small mute num",text:"Showing "+(inboxPage*PS+1)+"–"+Math.min(rows.length,inboxPage*PS+PS)+" of "+rows.length}),
     el("button",{class:"btn ghost",text:"Next →",disabled:inboxPage>=pages-1,onclick:()=>{inboxPage++;renderCloudInbox()}}))}
   const busy=rows.filter(r=>r.Status==="Assessing"||r.Status==="Submitted").length,orgs=new Set(rows.map(r=>r.Organisation||"")).size;
-  note.textContent=rows.length?rows.length+" ideas from "+orgs+" organisation"+(orgs===1?"":"s")+" in Data Fabric (Discovery Idea)."+(busy?" "+busy+" still waiting for the agent; press Refresh in a minute.":""):"Nothing has been sent yet. Share this page with customers to start collecting ideas."}
+  note.textContent=rows.length?rows.length+" ideas from "+orgs+" organisation"+(orgs===1?"":"s")+" in Data Fabric (Discovery Idea)."+(busy?" "+busy+" still waiting for the agent; press Refresh in a minute.":"")+" *Approx. ARR is potential UiPath licence revenue from placeholder list prices: indicative only, update the prices before quoting.":"Nothing has been sent yet. Share this page with customers to start collecting ideas."}
 async function loadCloudInbox(){const note=$("inbox-note");note.textContent="Loading ideas from UiPath…";
   try{cloudRecs=await cloud.listIdeas()}catch(e){note.textContent="Could not load ideas. You may not have access to the Discovery Idea table.";return}
   renderCloudInbox();
@@ -509,7 +547,7 @@ async function loadCloudInbox(){const note=$("inbox-note");note.textContent="Loa
 const recCSV=()=>{const cols=[["Organisation","Organisation"],["Business unit","BusinessUnit"],["Submitted by",who],["Track","Track"],["Idea","IdeaName"],["Business function","BusinessFunction"],["Description","Description"],
   ["Scorecard verdict","RuleVerdict"],["Hours per year saved","HoursPerYear"],["Complexity %","ComplexityPct"],["Build effort","EffortLevel"],["Status","Status"],
   ["Agent classification","AgentClassification"],["Agent priority","AgentPriority"],["Value (1-5)","AgentValueScore"],["Feasibility (1-5)","AgentFeasibilityScore"],["Risk (1-5)","AgentRiskScore"],["Confidence","AgentConfidence"],
-  ["Summary","AgentSummary"],["Rationale","AgentRationale"],["Recommended approach","AgentApproach"],["UiPath capabilities","AgentCapabilities"],["Open questions","AgentOpenQuestions"],["Scoping brief","AgentBrief"],["Answers (JSON)","AnswersJson"]];
+  ["Summary","AgentSummary"],["Rationale","AgentRationale"],["Recommended approach","AgentApproach"],["UiPath capabilities","AgentCapabilities"],["Open questions","AgentOpenQuestions"],["Scoping brief","AgentBrief"],["Answers (JSON)","AnswersJson"],["Approx. ARR (USD, indicative)","EstimatedARR"],["ARR breakdown","ArrBreakdown"]];
   const lines=[cols.map(c=>csvCell(c[0])).join(",")];for(const r of cloudRecs.filter(r=>r.Status!=="Withdrawn"))lines.push(cols.map(c=>csvCell(typeof c[1]==="function"?c[1](r):r[c[1]])).join(","));return "﻿"+lines.join("\r\n")};
 function dlCSV(name,data){const a=el("a",{href:URL.createObjectURL(new Blob([data],{type:"text/csv"})),download:name});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 cloudReady.then(async api=>{

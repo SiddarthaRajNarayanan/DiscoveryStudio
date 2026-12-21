@@ -23,6 +23,7 @@ export interface IdeaPayload {
   organisation: string;
   businessUnit: string;
   answers: Record<string, unknown>;
+  arr?: { value: number | null; breakdown: string };
   rule: {
     verdict: string | null;
     hoursPerYear: number | null;
@@ -62,6 +63,8 @@ function recordFields(p: IdeaPayload) {
     ComplexityPct: n(p.rule.complexityPct),
     EffortLevel: p.rule.effortLevel || '',
     RuleAssessmentJson: JSON.stringify(p.rule).slice(0, 10000),
+    EstimatedARR: p.arr ? p.arr.value : null,
+    ArrBreakdown: p.arr ? (p.arr.breakdown || '').slice(0, 2000) : '',
   };
 }
 

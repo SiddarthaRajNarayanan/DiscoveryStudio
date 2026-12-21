@@ -10,6 +10,13 @@ Source: `index.html` (page + plain JS) and `src/cloud.ts` (UiPath SDK bridge). `
 - **OAuth client** "Discovery Studio (coded app)", id `83ea7f2d-8799-4c2a-83a7-24b4eb9154d4`, scopes DataFabric.Data.Read/Write, OR.Jobs, OR.Execution.Read, OR.Folders.Read.
 - **Access needed**: contributors need DF create/update on DiscoveryIdea + folder role **Discovery Agent Runner** (Jobs.Create, Jobs.View, Processes.View; key efbc6b0b-fa15-4fc8-9360-1360fcd1a256) in Shared/DiscoveryStudioAgents; the delivery team also needs DF read. Data Fabric roles are set in the portal (Data Fabric → Manage access).
 
+## Approx. ARR (since 1.2.0)
+Potential UiPath licence revenue per idea, computed by fixed rules in `index.html` (`arrOf`) from the answers and scorecard, saved as `EstimatedARR` + `ArrBreakdown` on the record, and shown only in the Inbox and CSV (never to customers).
+- RPA: unattended robots (hours automated ÷ 2 speed-up ÷ 4,000 robot hours) + document pages if IXP is suggested + Action Center users for exceptions.
+- Agentic: agent runs (cases per year) + robots for UI steps + document pages + Action Center reviewers.
+- Testing: test robots (executions × minutes ÷ 3 ÷ 2,000) + Test Manager users.
+- **The prices in the `PRICE` block are placeholders, not UiPath's price book.** Edit `PRICE` / `SIZE` at the top of the ARR section, then build and redeploy. Ideas keep the ARR they were saved with until they are saved again.
+
 ## Repo layout
 - `index.html`, `src/cloud.ts`: the coded app (Vite). `npm install && npm run build`.
 - `agents/`: UiPath solution DiscoveryStudioAgents (agent + flow). Ship with `uip solution pack/publish/deploy` from that folder.
@@ -20,7 +27,7 @@ Source: `index.html` (page + plain JS) and `src/cloud.ts` (UiPath SDK bridge). `
 | Cloud (main) | ILTTrainings / UiPathDefault / Shared (key baef009e-689d-4ef9-8325-58bc17a5c8a1) | https://ILTTrainings.uipath.host/discovery-studio |
 | Staging | ps_india / ProfServ / Sid_Test (key d7f56794-62c1-4613-bcf5-0fe24ecb7f47) | https://ps-india.staging.uipath.host/discovery-studio |
 
-Package name `discovery-studio`, display name "UiPath Discovery Studio", current version 1.1.1 (deployed 2026-12-21 to ILTTrainings; staging still on 1.0.0, without the agent).
+Package name `discovery-studio`, display name "UiPath Discovery Studio", current version 1.2.0 (deployed 2026-12-21 to ILTTrainings; staging still on 1.0.0, without the agent).
 
 ## Access (ILTTrainings)
 Custom folder role **App Viewer** (key e5fc89d1-1a56-461c-ad4b-64ab10095385, only `Apps.View`), granted on Shared to:
@@ -38,9 +45,9 @@ uip or users import --username <email> --type DirectoryUser \
 cd ~/discovery-studio
 uip login --authority https://cloud.uipath.com --organization ilttrainings --tenant UiPathDefault
 npm run build
-uip codedapp pack ./dist --name discovery-studio --display-name "UiPath Discovery Studio" --version 1.1.2 --output-dir ./.uipath
-uip codedapp publish --name discovery-studio --version 1.1.2 --type Web --folder-key baef009e-689d-4ef9-8325-58bc17a5c8a1 --uipath-dir ./.uipath
-uip codedapp deploy --name discovery-studio --display-name "UiPath Discovery Studio" --path-name discovery-studio --version 1.1.2 --folder-key baef009e-689d-4ef9-8325-58bc17a5c8a1
+uip codedapp pack ./dist --name discovery-studio --display-name "UiPath Discovery Studio" --version 1.2.1 --output-dir ./.uipath
+uip codedapp publish --name discovery-studio --version 1.2.1 --type Web --folder-key baef009e-689d-4ef9-8325-58bc17a5c8a1 --uipath-dir ./.uipath
+uip codedapp deploy --name discovery-studio --display-name "UiPath Discovery Studio" --path-name discovery-studio --version 1.2.1 --folder-key baef009e-689d-4ef9-8325-58bc17a5c8a1
 ```
 
 ## Notes
