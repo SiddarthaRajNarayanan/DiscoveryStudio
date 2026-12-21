@@ -17,6 +17,20 @@ Potential UiPath licence revenue per idea, computed by fixed rules in `index.htm
 - Testing: test robots (executions × minutes ÷ 3 ÷ 2,000) + Test Manager users.
 - **The prices in the `PRICE` block are placeholders, not UiPath's price book.** Edit `PRICE` / `SIZE` at the top of the ARR section, then build and redeploy. Ideas keep the ARR they were saved with until they are saved again.
 
+## Staging (ps_india / ProfServ on staging.uipath.com)
+- CLI profile `staging`: `uip login --profile staging --authority https://staging.uipath.com --organization ps_india --tenant ProfServ`
+- Data Fabric `DiscoveryIdea` id `0c1e6e88-26fd-f111-98e5-6045bdd87857`; agents solution deployed to `Sid_Test/DiscoveryStudioAgents` (key 39d27dfe-728d-4498-a696-33152c384fd0, id 97525).
+- OAuth client "Discovery Studio (coded app)" id `6663490a-0060-42e2-bc6a-7e258e3113e3`; config in `uipath.staging.json`. IDs per environment live in `ENVS` in `src/cloud.ts`.
+- Ship staging (use the same version as production):
+```
+npm run build:staging
+uip codedapp pack ./dist-staging --name discovery-studio --display-name "UiPath Discovery Studio" --version <v> --output-dir ./.uipath-staging --profile staging
+uip codedapp publish --name discovery-studio --version <v> --type Web --folder-key d7f56794-62c1-4613-bcf5-0fe24ecb7f47 --uipath-dir ./.uipath-staging --profile staging
+uip codedapp deploy --name discovery-studio --display-name "UiPath Discovery Studio" --path-name discovery-studio --version <v> --folder-key d7f56794-62c1-4613-bcf5-0fe24ecb7f47 --client-id 6663490a-0060-42e2-bc6a-7e258e3113e3 --profile staging
+```
+- Caution: `publish` writes `.uipath/app.config.json` even with `--uipath-dir`, and `deploy` reads it. Ship one environment at a time: publish then deploy, and after a staging deploy move `.uipath/app.config.json` into `.uipath-staging/`.
+- Agents solution: `uip solution publish agents/dist/<zip> --wait --profile staging`, then `uip solution deploy run ... --parent-folder-key d7f56794-62c1-4613-bcf5-0fe24ecb7f47 --profile staging` (first install) or upgrade the existing deployment.
+
 ## Repo layout
 - `index.html`, `src/cloud.ts`: the coded app (Vite). `npm install && npm run build`.
 - `agents/`: UiPath solution DiscoveryStudioAgents (agent + flow). Ship with `uip solution pack/publish/deploy` from that folder.
@@ -27,7 +41,9 @@ Potential UiPath licence revenue per idea, computed by fixed rules in `index.htm
 | Cloud (main) | ILTTrainings / UiPathDefault / Shared (key baef009e-689d-4ef9-8325-58bc17a5c8a1) | https://ILTTrainings.uipath.host/discovery-studio |
 | Staging | ps_india / ProfServ / Sid_Test (key d7f56794-62c1-4613-bcf5-0fe24ecb7f47) | https://ps-india.staging.uipath.host/discovery-studio |
 
-Package name `discovery-studio`, display name "UiPath Discovery Studio", current version 1.2.0 (deployed 2026-12-21 to ILTTrainings; staging still on 1.0.0, without the agent).
+Both environments run the same version (1.2.0) with their own Data Fabric table, agent + flow and OAuth client.
+
+Package name `discovery-studio`, display name "UiPath Discovery Studio", current version 1.2.0 (deployed 2026-12-21 to ILTTrainings and to staging).
 
 ## Access (ILTTrainings)
 Custom folder role **App Viewer** (key e5fc89d1-1a56-461c-ad4b-64ab10095385, only `Apps.View`), granted on Shared to:

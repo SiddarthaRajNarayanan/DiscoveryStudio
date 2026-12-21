@@ -7,9 +7,15 @@ import { Entities } from '@uipath/uipath-typescript/entities';
 import { Processes } from '@uipath/uipath-typescript/processes';
 import { Jobs } from '@uipath/uipath-typescript/jobs';
 
-const ENTITY_ID = '2fdc8089-1dfd-f111-b1a0-000d3ab35e43'; // DiscoveryIdea (tenant level)
-const FOLDER_PATH = 'Shared/DiscoveryStudioAgents'; // where the agent solution is deployed
-const FOLDER_ID = 561956; // Shared/DiscoveryStudioAgents, ILTTrainings / UiPathDefault
+// Per-environment IDs. Production = ILTTrainings / UiPathDefault, staging = ps_india / ProfServ.
+const ENVS = {
+  production: { entityId: '2fdc8089-1dfd-f111-b1a0-000d3ab35e43', folderPath: 'Shared/DiscoveryStudioAgents', folderId: 561956 },
+  staging: { entityId: '0c1e6e88-26fd-f111-98e5-6045bdd87857', folderPath: 'Sid_Test/DiscoveryStudioAgents', folderId: 97525 },
+};
+const ENV = import.meta.env.MODE === 'staging' ? ENVS.staging : ENVS.production;
+const ENTITY_ID = ENV.entityId; // DiscoveryIdea (tenant level)
+const FOLDER_PATH = ENV.folderPath; // where the agent solution is deployed
+const FOLDER_ID = ENV.folderId;
 // Maestro flow: runs the DiscoveryIdeaAssessor agent and writes its result onto the record server-side.
 const AGENT_PROCESS = 'DiscoveryIdeaAssessmentFlow';
 const DONE_BAD = new Set(['Faulted', 'Stopped', 'Cancelled']);

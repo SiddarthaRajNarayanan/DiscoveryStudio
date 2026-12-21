@@ -1,9 +1,12 @@
 node_modules/
 dist/
+dist-staging/
 .uipath/
+.uipath-staging/
 .env*
 .DS_Store
 # agents solution build output and Studio Web user profile
 agents/dist/
+dist-staging/
 agents/userProfile/
 agents/**/.uipath/

@@ -1,0 +1,8 @@
+{
+  "scope": "DataFabric.Data.Read DataFabric.Data.Write OR.Jobs OR.Execution.Read OR.Folders.Read",
+  "clientId": "6663490a-0060-42e2-bc6a-7e258e3113e3",
+  "orgName": "ps_india",
+  "tenantName": "ProfServ",
+  "baseUrl": "https://staging.api.uipath.com",
+  "redirectUri": "http://localhost:5173"
+}
